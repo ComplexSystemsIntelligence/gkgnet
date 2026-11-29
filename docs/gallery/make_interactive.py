@@ -97,8 +97,10 @@ for g in range(1, 18):
                                 colorbar=dict(title="log2 RAI"), visible=(g == 7), marker_line_color="white", marker_line_width=.4))
 buttons = [dict(label=f"SDG {g} {SDG_NAMES[g]}", method="update", args=[{"visible": [h == g for h in range(1, 18)]}]) for g in range(1, 18)]
 fig.update_layout(updatemenus=[dict(buttons=buttons, x=0.0, xanchor="left", y=1.02, active=6)],
-                  geo=dict(showframe=False, showcoastlines=False, projection_type="natural earth", bgcolor="white"))
-layout(fig, "Relative attention to a goal in news mentioning each country (red: over-, blue: under-represented)", 600)
+                  geo=dict(showframe=False, showcoastlines=False, bgcolor="white", fitbounds=False,
+                           projection=dict(type="natural earth", rotation=dict(lon=10)),
+                           lonaxis=dict(range=[-170, 190]), lataxis=dict(range=[-56, 84])))
+layout(fig, "Relative attention to a goal by country (red: over-, blue: under-represented)", 600)
 write(fig, "relative_attention_map")
 
 # 4 goal networks, threshold slider, world vs Hungary
