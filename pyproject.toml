@@ -34,7 +34,7 @@ Documentation = "https://complexsystemsintelligence.github.io/gkgnet/"
 [project.optional-dependencies]
 bigquery = ["google-cloud-bigquery>=3.20", "db-dtypes>=1.2", "pyarrow>=14"]
 plot = ["matplotlib>=3.7", "plotly>=5.18"]
-dev = ["pytest>=8", "sqlglot>=25", "duckdb>=1.0", "matplotlib>=3.7"]
+dev = ["pytest>=8", "sqlglot>=25", "duckdb>=1.0", "matplotlib>=3.7", "pyarrow>=14"]
 docs = ["sphinx>=7", "furo", "myst-parser", "matplotlib>=3.7", "plotly>=5.18"]
 
 [tool.setuptools.packages.find]
