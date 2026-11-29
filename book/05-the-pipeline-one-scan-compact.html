@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>5 The pipeline: one scan, compact tables, verified aggregates · Networks of News Attention in Python</title>
+<meta name="description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor, Gergely Honti, Viktor Sebestyén" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/gkgnet/book/05-the-pipeline-one-scan-compact.html" />
+<meta property="og:title" content="5 The pipeline: one scan, compact tables, verified aggregates · Networks of News Attention in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/gkgnet/book/05-the-pipeline-one-scan-compact.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/gkgnet/book/cover.png" />
+<meta property="og:description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Networks of News Attention in Python</b><small>Monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph. The gkgnet toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../gkgnet-book.pdf'>PDF</a><a href='../gkgnet-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-news-attention-as-a-sustainability.html'><span class='num'>1</span>News attention as a sustainability signal</a></li><li><a href='02-the-global-knowledge-graph-on.html'><span class='num'>2</span>The Global Knowledge Graph on BigQuery</a></li><li><a href='03-lenses-from-thousands-of-themes.html'><span class='num'>3</span>Lenses: from thousands of themes to a few goals</a></li><li><a href='04-where-the-news-is-about.html'><span class='num'>4</span>Where the news is about: locations and regions</a></li><li class='current'><a href='05-the-pipeline-one-scan-compact.html'><span class='num'>5</span>The pipeline: one scan, compact tables, verified aggregates</a></li><li><a href='06-attention-over-time.html'><span class='num'>6</span>Attention over time</a></li><li><a href='07-interlinkages-between-the-goals.html'><span class='num'>7</span>Interlinkages between the goals</a></li><li><a href='08-countries-and-layers.html'><span class='num'>8</span>Countries and layers</a></li><li><a href='09-beyond-pairs-goal-combinations-as.html'><span class='num'>9</span>Beyond pairs: goal combinations as hypergraphs</a></li><li><a href='10-topic-networks-and-taxonomy-implied.html'><span class='num'>10</span>Topic networks and taxonomy-implied edges</a></li><li><a href='11-validity-reproduction-and-limits.html'><span class='num'>11</span>Validity, reproduction and limits</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesbigqueryplotpandastwinpy"></span><span id="examplesbigqueryplotsqlbuilderspy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="the-pipeline-one-scan-compact-tables-verified-aggregates"><span class="titlemark">Chapter 5</span><br/> <a id="x7-290005"></a>The pipeline: one scan, compact tables, verified aggregates</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   This chapter follows the data from the public table to the long-format
+aggregates that every analysis reads. It shows the extraction query, explains why
+aggregation groups articles by their bitmask before it expands any goal, lists
+the seven kinds of output, and reports how the BigQuery and pandas
+implementations were checked against each other on real data. A closing study
+asks how large an article sample must be – and finds that its design matters as
+much as its size.
+</p>
+</div>
+<h3 class="sectionHead" id="overview"><span class="titlemark">5.1   </span> <a id="x7-300005.1"></a>Overview</h3>
+<!-- l. 9 --><p class="noindent">The pipeline has two stages in BigQuery and one on the analyst’s computer
+(fig. <a href="#the-pipeline">5.1</a>). The public table is scanned once; everything else runs on a compact
+table in the user’s project and, after aggregation, on a few megabytes of long
+tables. The pandas twin produces the same long tables from raw GKG files or
+from article samples, without BigQuery.
+</p>
+<figure class="figure">
+<!-- l. 12 --><p class="noindent" id="the-pipeline"><img alt="Figure 5.1" src="main_web8x.svg"/>
+<a id="x7-30001r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.1.  </span></span><span class="content"><span class="ec-lmr-10">The  pipeline  of  </span><span class="ec-lmtt-10">gkgnet</span><span class="ec-lmr-10">.  The  public  table  is  scanned  once  into  a
+compact table; aggregation produces small long-format tables; the pandas twin
+produces the same tables from raw files or samples. Byte counts are those of the
+bundled data.</span>
+</span></figcaption><!-- tex4ht:label?: x7-30001r1  -->
+</figure>
+<h3 class="sectionHead" id="extraction"><span class="titlemark">5.2   </span> <a id="x7-310005.2"></a>Extraction</h3>
+<!-- l. 37 --><p class="noindent"><span class="ec-lmtt-10x-x-109">sql.lens_extract_sql </span>builds a single query that reads <span class="ec-lmtt-10x-x-109">Themes</span>, <span class="ec-lmtt-10x-x-109">Locations </span>and
+<span class="ec-lmtt-10x-x-109">V2Tone </span>for a date range, keeps the lens codes of each article, looks up
+their goal masks in a constant array indexed by the code, and computes
+<!-- l. 37 --><math display="inline"><mstyle class="text"><mtext>sm</mtext></mstyle></math>,
+<!-- l. 37 --><math display="inline"><mstyle class="text"><mtext>tw</mtext></mstyle></math> and
+<!-- l. 37 --><math display="inline"><mstyle class="text"><mtext>uu</mtext></mstyle></math> as in
+algorithm <a href="03-lenses-from-thousands-of-themes.html#x5-23005r1">3.1</a>. Articles without any lens code are dropped. <span class="ec-lmtt-10x-x-109">lens_materialize_sql</span>
+wraps the query into a <span class="ec-lmtt-10x-x-109">CREATE TABLE … CLUSTER BY d</span>. The result has six
+columns: the date <span class="ec-lmtt-10x-x-109">d</span>, the <span class="ec-lmtt-10x-x-109">tone</span>, the codes <span class="ec-lmtt-10x-x-109">k</span>, the countries <span class="ec-lmtt-10x-x-109">cs</span>, and the masks <span class="ec-lmtt-10x-x-109">sm</span>
+and <span class="ec-lmtt-10x-x-109">uu</span>. For the bundled window it holds 79.9 million articles in 7.3 GB, on
+average 4.85 goals and 1.75 countries per article.
+</p>
+<!-- l. 39 --><pre class="lstinputlisting" id="listing-9"><span class="label"><a id="x7-31001r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">q</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sql.lens_materialize_sql(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">my</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">project</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">gkg</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">sdg_week</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lens,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-11-01</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-11-08</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-31002r25"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">re</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sub</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">r</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">\[(\</span></span><span style="color:#008662"><span class="ec-lmtt-9">d</span></span><span style="color:#008662"><span class="ec-lmtt-9">+,)</span></span><span style="color:#008662"><span class="ec-lmtt-9">{20,}\</span></span><span style="color:#008662"><span class="ec-lmtt-9">d</span></span><span style="color:#008662"><span class="ec-lmtt-9">+\]</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">[...]</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">q))</span>   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">the two long inline arrays elided</span></span>
+   </pre><p>
+   Every value interpolated into SQL passes through a validator first –
+dates, table identifiers, prefixes, codes and region members – so that the
+builders cannot be used to inject SQL. The query built by the package is
+byte-identical to the one that produced the bundled data, which is shipped in
+<span class="ec-lmtt-10x-x-109">gkgnet/data/sql</span>.
+   
+   </p><h3 class="sectionHead" id="twostage-aggregation"><span class="titlemark">5.3   </span> <a id="x7-320005.3"></a>Two-stage aggregation</h3>
+<!-- l. 45 --><p class="noindent">A naive aggregation expands every article into its goals, goal pairs and
+country pairs, which multiplies 80 million rows by the number of goals
+or pairs. <span class="ec-lmtt-10x-x-109">sql.lens_aggregate_sql </span>instead groups articles by period,
+unit and bitmask first, summing counts and tones, and expands the bits
+only for the distinct masks (algorithm <a href="#x7-32001r1">5.1</a>). The number of distinct
+                                                                     
+
+                                                                     
+masks per month and unit is orders of magnitude smaller than the
+number of articles, and the cost of the query no longer depends on how
+many goals the lens has. The content-supported pair count needs the
+<!-- l. 45 --><math display="inline"><mstyle class="text"><mtext>uu</mtext></mstyle></math> masks as well, so
+pairs are grouped by <!-- l. 45 --><math display="inline"><mrow><mo>(</mo><mstyle class="text"><mtext>sm</mtext></mstyle><mo>,</mo><mstyle class="text"><mtext>uu</mtext></mstyle><mo>)</mo></mrow></math>.
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web9x.svg"/><a id="x7-32001r1"></a><a id="x7-32002r3"></a><a id="x7-32003r1"></a><a id="x7-32004r2"></a><a id="x7-32005r3"></a><a id="x7-32006r4"></a><a id="x7-32007r5"></a><a id="x7-32008r6"></a>
+<!-- l. 62 --></p><p class="indent">   Seven kinds of output share one long format with the columns <span class="ec-lmtt-10x-x-109">kind, p, a,
+b, c, n, m, x </span>(table <a href="#the-seven-kinds-of-longformat-output">5.1</a>). Thresholds keep the output small – for example, goal
+sets with at least 1000 articles worldwide; they are parameters and are recorded
+in the manifest of the bundled data.
+</p>
+<div class="table">
+<!-- l. 64 --><p class="indent"> </p><figure class="float" id="x7-32009r1"><span id="the-seven-kinds-of-longformat-output"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 5.1. </span></span><span class="content"><span class="ec-lmr-10">The seven kinds of long-format output.</span> </span></figcaption><!-- tex4ht:label?: x7-32009r1  -->
+<table class="tabular" id="TBL-6"><colgroup id="TBL-6-1g"><col id="TBL-6-1"/><col id="TBL-6-2"/><col id="TBL-6-3"/></colgroup><tr id="TBL-6-1-"><td class="td01" id="TBL-6-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">kind   </span></td><td class="td11" id="TBL-6-1-2" style="text-align:left;"> <!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">content</span> </p></td><td class="td10" id="TBL-6-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">rows (bundled)</span></td>
+</tr><tr id="TBL-6-2-"><td class="td01" id="TBL-6-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">cm    </span></td><td class="td11" id="TBL-6-2-2" style="text-align:left;"> <!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">month</span>
+<!-- l. 74 --><math display="inline"><mo>×</mo></math>
+<span class="ec-lmr-10">country                     or                     region</span>
+<!-- l. 74 --><math display="inline"><mo>×</mo></math>
+<span class="ec-lmr-10">goal: articles, mean tone, negative articles</span> </p></td><td class="td10" id="TBL-6-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">59 871</span></td>
+</tr><tr id="TBL-6-3-"><td class="td01" id="TBL-6-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">dd    </span></td><td class="td11" id="TBL-6-3-2" style="text-align:left;"> <!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">day</span>
+<!-- l. 74 --><math display="inline"><mo>×</mo></math>
+<span class="ec-lmr-10">region</span>
+<!-- l. 74 --><math display="inline"><mo>×</mo></math>
+<span class="ec-lmr-10">goal</span> </p></td><td class="td10" id="TBL-6-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">28 296</span></td>
+</tr><tr id="TBL-6-4-"><td class="td01" id="TBL-6-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">hs    </span></td><td class="td11" id="TBL-6-4-2" style="text-align:left;"> <!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">goal sets (bitmasks) per region over the window</span> </p></td><td class="td10" id="TBL-6-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">12 249</span></td>
+</tr><tr id="TBL-6-5-"><td class="td01" id="TBL-6-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">pc    </span></td><td class="td11" id="TBL-6-5-2" style="text-align:left;"> <!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">month</span>
+<!-- l. 74 --><math display="inline"><mo>×</mo></math>
+<span class="ec-lmr-10">region</span>
+<!-- l. 74 --><math display="inline"><mo>×</mo></math>
+<span class="ec-lmr-10">goal                                                    pair:</span>
+<!-- l. 74 --><math display="inline"><mi>n</mi></math>
+<span class="ec-lmr-10">and</span>
+<!-- l. 74 --><math display="inline"><mrow><mi>n</mi><mstyle mathvariant="normal"><mtext mathvariant="normal">sup</mtext></mstyle></mrow></math> </p></td><td class="td10" id="TBL-6-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">7 072</span></td>
+</tr><tr id="TBL-6-6-"><td class="td01" id="TBL-6-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">tn</span><span class="ec-lmr-10">, </span><span class="ec-lmtt-10">te </span></td><td class="td11" id="TBL-6-6-2" style="text-align:left;"> <!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">topic nodes; topic edges among the codes of the
+  focus goals</span> </p></td><td class="td10" id="TBL-6-6-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">852, 7 428</span></td>
+</tr><tr id="TBL-6-7-"><td class="td01" id="TBL-6-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">ce    </span></td><td class="td11" id="TBL-6-7-2" style="text-align:left;"> <!-- l. 74 --><p class="noindent"><span class="ec-lmr-10">country co-mention edges, for all SDG news and
+  for selected goals</span> </p></td><td class="td10" id="TBL-6-7-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">30 514</span></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 76 --><pre class="lstinputlisting" id="listing-10"><span class="label"><a id="x7-32010r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">agg</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= sql.lens_aggregate_sql(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">my</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">project</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">gkg</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">sdg_week</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">lens, kinds=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">cm</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">dd</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hs</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">pc</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span> 
+<span class="label"><a id="x7-32011r36"></a></span><span style="color:#000000">                             <span class="ec-lmtt-9">thresholds={</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hs_world</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">1000,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">hs_region</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000"> <span class="ec-lmtt-9">100})</span> 
+</span><span class="label"><a id="x7-32012r37"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">sql</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">KINDS</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-32013r38"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">agg</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">count</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">GROUP</span></span><span style="color:#008662"> <span class="ec-lmtt-9">BY"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">GROUP</span></span><span style="color:#008662"> <span class="ec-lmtt-9">BY clauses,"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">agg</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">characters</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre><p>
+   Of the thresholds, the one of the goal sets matters most, because the number
+of distinct sets grows combinatorially with the number of goals an article touches.
+On the article sample of one day (fig. <a href="#the-goalset-threshold">5.2</a>), 2863 distinct sets occur; keeping
+those with at least ten articles leaves 313 sets that still represent three
+quarters of the articles. Section <a href="11-validity-reproduction-and-limits.html#provenance">11.2</a> repeats the study on the twelve-month
+table.
+   </p><figure class="figure">
+<!-- l. 80 --><p class="noindent" id="the-goalset-threshold"><img alt="Figure 5.2" class="exfig" src="figures/02_bigquery/plot_02_sql_builders_1.png"/> <a id="x7-32016r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.2.   </span></span><span class="content"><span class="ec-lmr-10">Distinct   goal   sets   kept   (left)   and   share   of   articles   they
+represent  (right)  as  a  function  of  the  minimum  number  of  articles  per  set;
+pandas  twin  on  the  article  sample  of  25  November  2026.   Produced  by
+</span><span class="ec-lmtt-10">examples/02_bigquery/plot_02_sql_builders.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x7-32016r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/gkgnet/blob/gh-pages/notebooks/auto_examples/02_bigquery/plot_02_sql_builders.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_bigquery/plot_02_sql_builders.html" target="_blank" rel="noopener">Example <code>plot_02_sql_builders.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="the-pandas-twin-and-its-verification"><span class="titlemark">5.4   </span> <a id="x7-330005.4"></a>The pandas twin and its verification</h3>
+<!-- l. 84 --><p class="noindent"><span class="ec-lmtt-10x-x-109">local.aggregate </span>implements the same definitions in pandas. It reads article
+frames built from raw GKG files (<span class="ec-lmtt-10x-x-109">local.articles_from_gkg</span>) or from the
+bundled sample. To verify that the two implementations agree, we drew a
+deterministic 10 % sample of the SDG-coded articles of 25 November 2026 (23 309
+articles), exported it together with its BigQuery aggregates computed
+with all thresholds set to one, and recomputed the aggregates locally.
+All 40 338 aggregate rows matched: counts exactly, mean tones within
+<!-- l. 84 --><math display="inline"><mrow><mn>1.4</mn><mo>×</mo><mn>1</mn><msup><mrow><mn>0</mn></mrow><mrow><mo>−</mo><mn>14</mn></mrow></msup></mrow></math>
+(fig. <a href="#bigquery-and-the-pandas-twin">5.3</a>); the per-article masks agreed for every article. The SQL builders of the
+package reproduce the executed extraction query byte for byte, and the
+aggregation builder, run again on the sample in BigQuery, returned identical
+row counts and sums for every kind. These checks are part of the test
+suite.
+</p>
+<!-- l. 86 --><pre class="lstinputlisting" id="listing-11"><span class="label"><a id="x7-33001r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">art</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ds.articles()</span> 
+</span><span class="label"><a id="x7-33002r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ref</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ds.sample_reference()</span> 
+</span><span class="label"><a id="x7-33003r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ones</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">hs_world</span></span><span style="color:#000000"><span class="ec-lmtt-9">=1,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">hs_region=1, te=1, ce_all=1, ce_group=1)</span> 
+</span><span class="label"><a id="x7-33004r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">mine</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= local.aggregate(art, lens, thresholds=ones)</span> 
+</span><span class="label"><a id="x7-33005r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">key</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">kind</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">p</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">a</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">b</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">c</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x7-33006r27"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ref</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">b</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ref[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">b</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">astype</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-33007r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">both</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ref.merge(mine, on=key, suffixes=(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">_bq</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">_py</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-33008r29"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ref</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">BigQuery</span></span><span style="color:#008662"> <span class="ec-lmtt-9">rows,"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">mine</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">local</span></span><span style="color:#008662"> <span class="ec-lmtt-9">rows,"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(both.n_bq == both.n_py).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">identical</span></span><span style="color:#008662"> <span class="ec-lmtt-9">counts"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x7-33009r30"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">largest</span></span><span style="color:#008662"> <span class="ec-lmtt-9">difference of mean tones:"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">float</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">np</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">abs</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">both</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">m_bq</span></span><span style="color:#000000"> <span class="ec-lmtt-9">- both.m_py).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">max</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 88 --><p class="noindent" id="bigquery-and-the-pandas-twin"><img alt="Figure 5.3" class="exfig" src="figures/02_bigquery/plot_03_pandas_twin_1.png"/> <a id="x7-33012r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.3. </span></span><span class="content"><span class="ec-lmr-10">Aggregate counts of the article sample computed by the pandas twin
+against those computed in BigQuery: all 40 338 rows are identical. Produced by
+</span><span class="ec-lmtt-10">examples/02_bigquery/plot_03_pandas_twin.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x7-33012r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/gkgnet/blob/gh-pages/notebooks/auto_examples/02_bigquery/plot_03_pandas_twin.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_bigquery/plot_03_pandas_twin.html" target="_blank" rel="noopener">Example <code>plot_03_pandas_twin.py</code> in the gallery</a></p></figure>
+<h3 class="sectionHead" id="how-large-must-a-sample-be"><span class="titlemark">5.5   </span> <a id="x7-340005.5"></a>How large must a sample be?</h3>
+<!-- l. 92 --><p class="noindent">Samples are attractive: a 10 % sample of a year costs a tenth of the full
+extraction to store and to aggregate. The daily table gives the exact
+goal shares of 25 November 2026, so the article sample of that day can
+be judged against them (fig. <a href="#sampling-error-of-the-goal-shares">5.4</a>). Subsamples of the sample show the
+error of the 17 estimated shares falling with the number of articles –
+but it levels off at about 1.2 percentage points, about twice the error of
+simple random samples of the same size (0.6 points for 23 000 articles).
+The sample was drawn deterministically with a hash function, and it
+contains groups of identical article records (up to 110 articles with the same
+codes, countries and tone). A sample that keeps or drops such groups
+together behaves like a cluster sample, whose error exceeds the binomial
+one. For estimates from samples, the design of the sample matters as
+much as its size; the bundled long tables are therefore computed from all
+articles.
+</p>
+<figure class="figure">
+<!-- l. 94 --><p class="noindent" id="sampling-error-of-the-goal-shares"><img alt="Figure 5.4" class="exfig" src="figures/02_bigquery/plot_03_pandas_twin_2.png"/> <a id="x7-34001r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 5.4.  </span></span><span class="content"><span class="ec-lmr-10">Largest  error  of  the  17  goal  shares  estimated  from  subsamples
+of  the  article  sample  of  25  November  2026  (line:  mean,  band:  range  of  20
+draws)  and  from  simulated  simple  random  samples  (dashed).  Produced  by
+</span><span class="ec-lmtt-10">examples/02_bigquery/plot_03_pandas_twin.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x7-34001r4  -->
+</figure>
+<h3 class="sectionHead" id="refreshing-the-data"><span class="titlemark">5.6   </span> <a id="x7-350005.6"></a>Refreshing the data</h3>
+<!-- l. 98 --><p class="noindent">The script <span class="ec-lmtt-10x-x-109">scripts/refresh_sample.py </span>reruns the extraction and aggregation
+for the last twelve complete months and rebuilds the bundled files and their
+manifest. With the SDG lens a refresh reads about 80 GB and stays within the
+free tier; a monitoring page updated every month would scan less than a tenth of
+the free terabyte.
+</p>
+<div class="box summarybox">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: From the Global Knowledge Graph to long tables</span>
+</p><!-- l. 101 --><p class="indent">   One query scans the public table and stores a clustered compact
+table with the date, tone, lens codes, countries and the bitmasks
+<!-- l. 101 --><math display="inline"><mstyle class="text"><mtext>sm</mtext></mstyle></math> and
+<!-- l. 101 --><math display="inline"><mstyle class="text"><mtext>uu</mtext></mstyle></math> of
+every article. The aggregation groups articles by period, unit and encoding before
+it expands any goal, so that its cost does not grow with the number
+of goals, and returns seven kinds of long-format output with recorded
+thresholds. The pandas twin computes the same tables from raw files or
+samples; on a real sample, all 40 338 aggregate rows agree exactly with
+BigQuery. In <span class="ec-lmtt-10x-x-109">gkgnet</span>: <span class="ec-lmtt-10x-x-109">sql.lens_extract_sql</span>, <span class="ec-lmtt-10x-x-109">sql.lens_materialize_sql</span>,
+<span class="ec-lmtt-10x-x-109">sql.lens_aggregate_sql</span>, <span class="ec-lmtt-10x-x-109">local.articles_from_gkg</span>, <span class="ec-lmtt-10x-x-109">local.annotate</span>,
+<span class="ec-lmtt-10x-x-109">local.aggregate</span>.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch5.html"></a> </p>
+<nav class='pager'><a class='prev' href='04-where-the-news-is-about.html'><small>Previous</small>Where the news is about: locations and regions</a><a class='next' href='06-attention-over-time.html'><small>Next</small>Attention over time</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x7-300005.1'>5.1 Overview</a></li><li><a href='#x7-310005.2'>5.2 Extraction</a></li><li><a href='#x7-320005.3'>5.3 Two-stage aggregation</a></li><li><a href='#x7-330005.4'>5.4 The pandas twin and its verification</a></li><li><a href='#x7-340005.5'>5.5 How large must a sample be?</a></li><li><a href='#x7-350005.6'>5.6 Refreshing the data</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 the authors, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../gkgnet-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">gkgnet</a> (MIT) · <code>pip install gkgnet</code></footer>
+</body>
+</html>

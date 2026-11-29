@@ -1,0 +1,12 @@
+﻿gkgnet.hypergraph.clique\_expansion
+===================================
+
+.. currentmodule:: gkgnet.hypergraph
+
+.. autofunction:: clique_expansion
+
+.. include:: gkgnet.hypergraph.clique_expansion.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_06_hypergraphs:
+
+Beyond pairs: goal combinations as hypergraphs
+----------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An article that mentions water, food and climate is one event involving three goals, not three separate links. The goal set of every article (its bitmask sm) is a hyperedge on the 17 goals, weighted by the number of articles with exactly that set.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_hypergraphs/images/thumb/sphx_glr_plot_01_goal_sets_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_hypergraphs/plot_01_goal_sets`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Goal sets as weighted hyperedges</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A set of goals is frequent when a given share of the articles contains it, and closed when no superset has the same support. Closed itemsets summarise the frequent combinations without redundancy -- the approach of our frequent-itemset study of climate news.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_hypergraphs/images/thumb/sphx_glr_plot_02_closed_itemsets_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_hypergraphs/plot_02_closed_itemsets`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Frequent and closed itemsets of goals</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If goal pairs combined independently into triples, the support of a triple would follow from its pairs. The Kirkwood superposition approximation predicts \hat p_{abc} = p_{ab}\,p_{ac}\,p_{bc} / (p_a\,p_b\,p_c); higher_order_gain returns the observed support divided by this prediction. Values below one mean that the three goals appear together less often than their pairwise links suggest.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_hypergraphs/images/thumb/sphx_glr_plot_03_higher_order_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_hypergraphs/plot_03_higher_order`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Do triples of goals compose from pairs?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/06_hypergraphs/plot_01_goal_sets
+   /auto_examples/06_hypergraphs/plot_02_closed_itemsets
+   /auto_examples/06_hypergraphs/plot_03_higher_order
+

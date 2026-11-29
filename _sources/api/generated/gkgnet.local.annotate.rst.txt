@@ -1,0 +1,12 @@
+﻿gkgnet.local.annotate
+=====================
+
+.. currentmodule:: gkgnet.local
+
+.. autofunction:: annotate
+
+.. include:: gkgnet.local.annotate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

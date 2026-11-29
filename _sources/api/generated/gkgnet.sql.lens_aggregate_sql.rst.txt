@@ -1,0 +1,12 @@
+﻿gkgnet.sql.lens\_aggregate\_sql
+===============================
+
+.. currentmodule:: gkgnet.sql
+
+.. autofunction:: lens_aggregate_sql
+
+.. include:: gkgnet.sql.lens_aggregate_sql.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

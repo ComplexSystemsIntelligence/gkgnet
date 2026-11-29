@@ -1,0 +1,12 @@
+﻿gkgnet.reference.parse\_loc
+===========================
+
+.. currentmodule:: gkgnet.reference
+
+.. autofunction:: parse_loc
+
+.. include:: gkgnet.reference.parse_loc.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

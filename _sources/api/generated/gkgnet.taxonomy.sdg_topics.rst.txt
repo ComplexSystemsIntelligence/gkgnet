@@ -1,0 +1,12 @@
+﻿gkgnet.taxonomy.sdg\_topics
+===========================
+
+.. currentmodule:: gkgnet.taxonomy
+
+.. autofunction:: sdg_topics
+
+.. include:: gkgnet.taxonomy.sdg_topics.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

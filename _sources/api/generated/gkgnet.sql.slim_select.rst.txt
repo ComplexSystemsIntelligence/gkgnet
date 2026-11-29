@@ -1,0 +1,12 @@
+﻿gkgnet.sql.slim\_select
+=======================
+
+.. currentmodule:: gkgnet.sql
+
+.. autofunction:: slim_select
+
+.. include:: gkgnet.sql.slim_select.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

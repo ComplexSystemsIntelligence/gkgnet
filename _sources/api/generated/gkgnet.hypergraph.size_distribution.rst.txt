@@ -1,0 +1,12 @@
+﻿gkgnet.hypergraph.size\_distribution
+====================================
+
+.. currentmodule:: gkgnet.hypergraph
+
+.. autofunction:: size_distribution
+
+.. include:: gkgnet.hypergraph.size_distribution.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

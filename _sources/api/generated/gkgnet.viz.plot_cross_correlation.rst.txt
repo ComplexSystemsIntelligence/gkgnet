@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_cross\_correlation
+===================================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_cross_correlation
+
+.. include:: gkgnet.viz.plot_cross_correlation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

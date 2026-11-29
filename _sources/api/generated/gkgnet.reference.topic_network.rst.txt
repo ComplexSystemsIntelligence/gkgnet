@@ -1,0 +1,12 @@
+﻿gkgnet.reference.topic\_network
+===============================
+
+.. currentmodule:: gkgnet.reference
+
+.. autofunction:: topic_network
+
+.. include:: gkgnet.reference.topic_network.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

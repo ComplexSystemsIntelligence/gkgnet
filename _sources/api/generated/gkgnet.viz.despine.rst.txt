@@ -1,0 +1,12 @@
+﻿gkgnet.viz.despine
+==================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: despine
+
+.. include:: gkgnet.viz.despine.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

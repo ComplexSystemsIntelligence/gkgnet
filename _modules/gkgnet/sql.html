@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>gkgnet.sql &#8212; gkgnet</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery.css?v=c83e6b79" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-binder.css?v=f4aeca0c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-dataframe.css?v=2082cf3c" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sg_gallery-rendered-html.css?v=1277b6f3" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=62f1d586" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../../_static/documentation_options.js?v=56dcb7b8"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/sg-tags.js?v=d80f6fa4"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=f281be69"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/gkgnet/sql';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../../_static/new-tab.js?v=4c3773f5"></script>
+    <link rel="icon" href="../../_static/favicon.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="1.1" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.svg" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.svg" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">gkgnet</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data.html">
+    The bundled data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../interactive/index.html">
+    Interactive views
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+            <li class="nav-item dropdown">
+                <button class="btn dropdown-toggle nav-item" type="button"
+                data-bs-toggle="dropdown" aria-expanded="false"
+                aria-controls="pst-nav-more-links">
+                    More
+                </button>
+                <ul id="pst-nav-more-links" class="dropdown-menu">
+                    
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../methods.html">
+    Method lineage
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class=" ">
+  <a class="nav-link dropdown-item nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+                </ul>
+            </li>
+            
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/gkgnet" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../installation.html">
+    Installation
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../data.html">
+    The bundled data
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../auto_examples/index.html">
+    Example gallery
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../interactive/index.html">
+    Interactive views
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../api/index.html">
+    API reference
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../methods.html">
+    Method lineage
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../book.html">
+    The book
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../citing.html">
+    Citing
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../changelog.html">
+    Changelog
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-external" href="https://complexsystemsintelligence.github.io/#textbooks">
+    All textbooks
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/ComplexSystemsIntelligence/gkgnet" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+</ul></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">gkgnet.sql</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for gkgnet.sql</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""Validated SQL builders for the GDELT GKG on BigQuery.</span>
+
+<span class="sd">Design rule (from the 2026-11-29 pilot): scan the public GKG **once** with the cheapest column</span>
+<span class="sd">set that carries the needed information, materialise a slim article-level table in the user's own</span>
+<span class="sd">project, and compute every statistic and network from that table.</span>
+
+<span class="sd">Measured on 2019 (BigQuery dry runs):</span>
+
+<span class="sd">* original Mendeley column set (GKGRECORDID, SourceCommonName, DocumentIdentifier, V2Themes,</span>
+<span class="sd">  V2Locations, V2Tone): ~245 GB per full-year scan;</span>
+<span class="sd">* slim V1 column set (GKGRECORDID, Themes, Locations, V2Tone [+SourceCommonName]): ~109-112 GB;</span>
+<span class="sd">* V1 vs V2 extraction differs for 0.014 % of articles (WB theme sets) and 0.4 % (type-4 location sets);</span>
+<span class="sd">* statistics and networks from the slim table cost ~0.3 GB for a 12-day sample (vs 3.1 GB raw).</span>
+
+<span class="sd">All builders return plain SQL strings (BigQuery Standard SQL). Every interpolated value is</span>
+<span class="sd">validated in :mod:`gkgnet._checks`.</span>
+<span class="sd">"""</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">_dt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">_checks</span> <span class="k">as</span> <span class="n">C</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">geo</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"GKG_TABLE"</span><span class="p">,</span> <span class="s2">"KINDS"</span><span class="p">,</span> <span class="s2">"DEFAULT_THRESHOLDS"</span><span class="p">,</span> <span class="s2">"lens_extract_sql"</span><span class="p">,</span> <span class="s2">"lens_materialize_sql"</span><span class="p">,</span> <span class="s2">"lens_aggregate_sql"</span><span class="p">,</span>
+           <span class="s2">"partition_filter"</span><span class="p">,</span> <span class="s2">"sample_days"</span><span class="p">,</span> <span class="s2">"slim_select"</span><span class="p">,</span> <span class="s2">"materialize_sql"</span><span class="p">,</span> <span class="s2">"country_topic_sql"</span><span class="p">,</span> <span class="s2">"country_group_sql"</span><span class="p">,</span>
+           <span class="s2">"country_network_sql"</span><span class="p">,</span> <span class="s2">"topic_network_sql"</span><span class="p">,</span> <span class="s2">"daily_series_sql"</span><span class="p">,</span> <span class="s2">"variants_summary_sql"</span><span class="p">]</span>
+
+<span class="n">GKG_TABLE</span> <span class="o">=</span> <span class="s2">"gdelt-bq.gdeltv2.gkg_partitioned"</span>
+
+<span class="n">_WB_RE</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"r'^WB_(\d+)_'"</span>
+<span class="n">_WB_OK</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"r'^WB_\d+_'"</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------------------------</span>
+<span class="c1"># helpers</span>
+<span class="c1"># --------------------------------------------------------------------------------------------</span>
+<div class="viewcode-block" id="partition_filter">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.partition_filter.html#gkgnet.sql.partition_filter">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">partition_filter</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">days</span><span class="p">:</span> <span class="n">Iterable</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Partition-pruning predicate on ``_PARTITIONTIME``.</span>
+
+<span class="sd">    Either a half-open interval ``[start, end)`` or an explicit list of ``days`` (sampling design).</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">days</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">ds</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">C</span><span class="o">.</span><span class="n">as_date</span><span class="p">(</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">days</span><span class="p">})</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">ds</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"days: empty"</span><span class="p">)</span>
+        <span class="n">inner</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"TIMESTAMP('</span><span class="si">{</span><span class="n">d</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span><span class="si">}</span><span class="s2">')"</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">ds</span><span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"_PARTITIONTIME IN (</span><span class="si">{</span><span class="n">inner</span><span class="si">}</span><span class="s2">)"</span>
+    <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"give start and end (half-open) or days"</span><span class="p">)</span>
+    <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">as_date</span><span class="p">(</span><span class="n">start</span><span class="p">),</span> <span class="n">C</span><span class="o">.</span><span class="n">as_date</span><span class="p">(</span><span class="n">end</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">e</span> <span class="o">&lt;=</span> <span class="n">s</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"end must be after start"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"_PARTITIONTIME &gt;= TIMESTAMP('</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span><span class="si">}</span><span class="s2">') AND _PARTITIONTIME &lt; TIMESTAMP('</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span><span class="si">}</span><span class="s2">')"</span></div>
+
+
+
+<div class="viewcode-block" id="sample_days">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.sample_days.html#gkgnet.sql.sample_days">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">sample_days</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">every</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span> <span class="n">offset</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">14</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">_dt</span><span class="o">.</span><span class="n">date</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""Systematic sample of days (e.g. one day per ~month) for cheap pilot estimates."""</span>
+    <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">as_date</span><span class="p">(</span><span class="n">start</span><span class="p">),</span> <span class="n">C</span><span class="o">.</span><span class="n">as_date</span><span class="p">(</span><span class="n">end</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">every</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"every &gt;= 1"</span><span class="p">)</span>
+    <span class="n">out</span><span class="p">,</span> <span class="n">d</span> <span class="o">=</span> <span class="p">[],</span> <span class="n">s</span> <span class="o">+</span> <span class="n">_dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">offset</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">d</span> <span class="o">&lt;</span> <span class="n">e</span><span class="p">:</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">d</span><span class="p">)</span>
+        <span class="n">d</span> <span class="o">+=</span> <span class="n">_dt</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">every</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bt</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"`</span><span class="si">{</span><span class="n">C</span><span class="o">.</span><span class="n">table_id</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="si">}</span><span class="s2">`"</span>
+
+
+<span class="c1"># --------------------------------------------------------------------------------------------</span>
+<span class="c1"># 1) slim extraction from the public GKG</span>
+<span class="c1"># --------------------------------------------------------------------------------------------</span>
+<div class="viewcode-block" id="slim_select">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.slim_select.html#gkgnet.sql.slim_select">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">slim_select</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">days</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">keep_source</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">keep_url</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+                <span class="n">extra_prefixes</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">require_wb</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+                <span class="n">table</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">GKG_TABLE</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Article-level slim extraction.</span>
+
+<span class="sd">    Output columns: ``d`` (partition date), ``id``, [``src``], [``url``], ``tone`` (V2Tone[0]),</span>
+<span class="sd">    ``wb`` (ARRAY&lt;INT64&gt; distinct World Bank topic ids), [``themes_x`` ARRAY&lt;STRING&gt; other</span>
+<span class="sd">    prefixes], ``loc`` (ARRAY&lt;STRUCT&lt;t INT64, cc STRING&gt;&gt; distinct location type + FIPS country).</span>
+<span class="sd">    """</span>
+    <span class="n">pf</span> <span class="o">=</span> <span class="n">partition_filter</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">days</span><span class="p">)</span>
+    <span class="n">cols</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"DATE(_PARTITIONTIME) AS d"</span><span class="p">,</span> <span class="s2">"GKGRECORDID AS id"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">keep_source</span><span class="p">:</span>
+        <span class="n">cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"SourceCommonName AS src"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">keep_url</span><span class="p">:</span>
+        <span class="n">cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"DocumentIdentifier AS url"</span><span class="p">)</span>
+    <span class="n">cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"SAFE_CAST(SPLIT(V2Tone, ',')[SAFE_OFFSET(0)] AS FLOAT64) AS tone"</span><span class="p">)</span>
+    <span class="n">cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="s2">"ARRAY(SELECT DISTINCT SAFE_CAST(REGEXP_EXTRACT(t, "</span> <span class="o">+</span> <span class="n">_WB_RE</span> <span class="o">+</span> <span class="s2">") AS INT64)</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"        FROM UNNEST(SPLIT(Themes, ';')) t WHERE REGEXP_CONTAINS(t, "</span> <span class="o">+</span> <span class="n">_WB_OK</span> <span class="o">+</span> <span class="s2">")) AS wb"</span>
+    <span class="p">)</span>
+    <span class="k">if</span> <span class="n">extra_prefixes</span><span class="p">:</span>
+        <span class="n">conds</span> <span class="o">=</span> <span class="s2">" OR "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"STARTS_WITH(t, '</span><span class="si">{</span><span class="n">C</span><span class="o">.</span><span class="n">prefix</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="si">}</span><span class="s2">')"</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">extra_prefixes</span><span class="p">)</span>
+        <span class="n">cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ARRAY(SELECT DISTINCT t FROM UNNEST(SPLIT(Themes, ';')) t WHERE </span><span class="si">{</span><span class="n">conds</span><span class="si">}</span><span class="s2">) AS themes_x"</span><span class="p">)</span>
+    <span class="n">cols</span><span class="o">.</span><span class="n">append</span><span class="p">(</span>
+        <span class="s2">"ARRAY(SELECT DISTINCT AS STRUCT SAFE_CAST(SPLIT(l, '#')[SAFE_OFFSET(0)] AS INT64) AS t,</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"                                SPLIT(l, '#')[SAFE_OFFSET(2)] AS cc</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"        FROM UNNEST(SPLIT(Locations, ';')) l</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"        WHERE l != '' AND SPLIT(l, '#')[SAFE_OFFSET(2)] != '') AS loc"</span>
+    <span class="p">)</span>
+    <span class="n">where</span> <span class="o">=</span> <span class="p">[</span><span class="n">pf</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">require_wb</span><span class="p">:</span>
+        <span class="n">where</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Themes LIKE '%WB</span><span class="se">\\</span><span class="s2">_%'"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"SELECT</span><span class="se">\n</span><span class="s2">  "</span> <span class="o">+</span> <span class="s2">",</span><span class="se">\n</span><span class="s2">  "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cols</span><span class="p">)</span> <span class="o">+</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">FROM </span><span class="si">{</span><span class="n">_bt</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">WHERE "</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">  AND "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">where</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="materialize_sql">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.materialize_sql.html#gkgnet.sql.materialize_sql">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">materialize_sql</span><span class="p">(</span><span class="n">dest</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">select_sql</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">cluster_by</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"d"</span><span class="p">,),</span>
+                    <span class="n">partition_by_date</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">expiration_days</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``CREATE OR REPLACE TABLE`` wrapper.</span>
+
+<span class="sd">    Note: in the BigQuery *sandbox* every partition expires 60 days after its partition date, so a</span>
+<span class="sd">    historical table partitioned by ``d`` is emptied immediately (observed in the pilot). Default is</span>
+<span class="sd">    therefore clustering, not partitioning.</span>
+<span class="sd">    """</span>
+    <span class="n">opts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">expiration_days</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">opts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"expiration_timestamp = TIMESTAMP_ADD(CURRENT_TIMESTAMP(), INTERVAL </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">expiration_days</span><span class="p">)</span><span class="si">}</span><span class="s2"> DAY)"</span><span class="p">)</span>
+    <span class="n">part</span> <span class="o">=</span> <span class="s2">"PARTITION BY d</span><span class="se">\n</span><span class="s2">"</span> <span class="k">if</span> <span class="n">partition_by_date</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">clus</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"CLUSTER BY "</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">c</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cluster_by</span> <span class="k">if</span> <span class="n">c</span><span class="o">.</span><span class="n">isidentifier</span><span class="p">())</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span> <span class="k">if</span> <span class="n">cluster_by</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">o</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"OPTIONS("</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">opts</span><span class="p">)</span> <span class="o">+</span> <span class="s2">")</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span> <span class="k">if</span> <span class="n">opts</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"CREATE OR REPLACE TABLE </span><span class="si">{</span><span class="n">_bt</span><span class="p">(</span><span class="n">dest</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">part</span><span class="si">}{</span><span class="n">clus</span><span class="si">}{</span><span class="n">o</span><span class="si">}</span><span class="s2">AS</span><span class="se">\n</span><span class="si">{</span><span class="n">select_sql</span><span class="si">}</span><span class="s2">"</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------------------------------</span>
+<span class="c1"># 2) analyses on the slim table</span>
+<span class="c1"># --------------------------------------------------------------------------------------------</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_articles_cte</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">topics</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">loc_types</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">lt</span> <span class="o">=</span> <span class="n">geo</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">loc_types</span><span class="p">)</span>
+    <span class="n">tp</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"ARRAY(SELECT w FROM UNNEST(wb) w WHERE w IN (</span><span class="si">{</span><span class="n">C</span><span class="o">.</span><span class="n">sql_in</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">int_list</span><span class="p">(</span><span class="n">topics</span><span class="p">,</span><span class="w"> </span><span class="s1">'topics'</span><span class="p">))</span><span class="si">}</span><span class="s2">))"</span>
+          <span class="k">if</span> <span class="n">topics</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"wb"</span><span class="p">)</span>
+    <span class="n">cs</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"ARRAY(SELECT DISTINCT x.cc FROM UNNEST(loc) x)"</span> <span class="k">if</span> <span class="n">lt</span> <span class="o">==</span> <span class="n">geo</span><span class="o">.</span><span class="n">PRESETS</span><span class="p">[</span><span class="s2">"all"</span><span class="p">]</span>
+          <span class="k">else</span> <span class="sa">f</span><span class="s2">"ARRAY(SELECT DISTINCT x.cc FROM UNNEST(loc) x WHERE x.t IN (</span><span class="si">{</span><span class="n">C</span><span class="o">.</span><span class="n">sql_in</span><span class="p">(</span><span class="n">lt</span><span class="p">)</span><span class="si">}</span><span class="s2">))"</span><span class="p">)</span>
+    <span class="n">where</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">as_date</span><span class="p">(</span><span class="n">start</span><span class="p">),</span> <span class="n">C</span><span class="o">.</span><span class="n">as_date</span><span class="p">(</span><span class="n">end</span><span class="p">)</span>
+        <span class="n">where</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">  WHERE d &gt;= DATE '</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span><span class="si">}</span><span class="s2">' AND d &lt; DATE '</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span><span class="si">}</span><span class="s2">'"</span>
+    <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"a AS (</span><span class="se">\n</span><span class="s2">  SELECT id, d, tone, wb,</span><span class="se">\n</span><span class="s2">    </span><span class="si">{</span><span class="n">tp</span><span class="si">}</span><span class="s2"> AS tp,</span><span class="se">\n</span><span class="s2">    </span><span class="si">{</span><span class="n">cs</span><span class="si">}</span><span class="s2"> AS cs</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="sa">f</span><span class="s2">"  FROM </span><span class="si">{</span><span class="n">_bt</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="si">}{</span><span class="n">where</span><span class="si">}</span><span class="se">\n</span><span class="s2">)"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_tone_cols</span><span class="p">(</span><span class="n">pos</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">neg</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+    <span class="n">p</span><span class="p">,</span> <span class="n">n</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">number</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="s2">"pos"</span><span class="p">),</span> <span class="n">C</span><span class="o">.</span><span class="n">number</span><span class="p">(</span><span class="n">neg</span><span class="p">,</span> <span class="s2">"neg"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">n</span> <span class="o">&gt;=</span> <span class="n">p</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"neg threshold must be below pos threshold"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"COUNTIF(tone &gt; </span><span class="si">{</span><span class="n">p</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">)"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"COUNTIF(tone &lt; </span><span class="si">{</span><span class="n">n</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">)"</span>
+
+
+<div class="viewcode-block" id="country_topic_sql">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.country_topic_sql.html#gkgnet.sql.country_topic_sql">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">country_topic_sql</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">topics</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">loc_types</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                      <span class="n">pos</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">neg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Per country x topic statistics (cf. Mendeley script 2 / ``country_topic.csv``).</span>
+
+<span class="sd">    ``TOTAL_NEWS_COUNT`` = WB-tagged articles located in the country (same location types).</span>
+<span class="sd">    Defaults ``pos=10, neg=-10`` reproduce the original definition; see the documentation for why</span>
+<span class="sd">    distribution-based thresholds are recommended.</span>
+<span class="sd">    """</span>
+    <span class="n">pc</span><span class="p">,</span> <span class="n">nc</span> <span class="o">=</span> <span class="n">_tone_cols</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">neg</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"WITH </span><span class="si">{</span><span class="n">_articles_cte</span><span class="p">(</span><span class="n">table</span><span class="p">,</span><span class="w"> </span><span class="n">topics</span><span class="p">,</span><span class="w"> </span><span class="n">loc_types</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">end</span><span class="p">)</span><span class="si">}</span><span class="s2">,</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"tot AS (SELECT cc AS COUNTRY, COUNT(*) AS TOTAL_NEWS_COUNT FROM a, UNNEST(cs) cc GROUP BY cc),</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"ct AS (</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"  SELECT cc AS COUNTRY, w AS TOPIC, COUNT(*) AS NEWS_COUNT, AVG(tone) AS AVG_TONE,</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"         </span><span class="si">{</span><span class="n">pc</span><span class="si">}</span><span class="s2"> AS POSITIVE_NEWS_COUNT, </span><span class="si">{</span><span class="n">nc</span><span class="si">}</span><span class="s2"> AS NEGATIVE_NEWS_COUNT</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"  FROM a, UNNEST(cs) cc, UNNEST(tp) w GROUP BY cc, w</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">")</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"SELECT ct.*, tot.TOTAL_NEWS_COUNT,</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"  SAFE_DIVIDE(NEWS_COUNT, TOTAL_NEWS_COUNT) AS NEWS_PERCENT,</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"  SAFE_DIVIDE(POSITIVE_NEWS_COUNT, NEWS_COUNT) AS POSITIVE_NEWS_PERCENT,</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"  SAFE_DIVIDE(NEGATIVE_NEWS_COUNT, NEWS_COUNT) AS NEGATIVE_NEWS_PERCENT</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"FROM ct JOIN tot USING (COUNTRY)"</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_groups_cte</span><span class="p">(</span><span class="n">groups</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">g</span><span class="p">,</span> <span class="n">codes</span> <span class="ow">in</span> <span class="n">groups</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="n">gl</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">gl</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">isalnum</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid group label </span><span class="si">{</span><span class="n">g</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">C</span><span class="o">.</span><span class="n">int_list</span><span class="p">(</span><span class="n">codes</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"group </span><span class="si">{</span><span class="n">g</span><span class="si">}</span><span class="s2">"</span><span class="p">):</span>
+            <span class="n">rows</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"STRUCT('</span><span class="si">{</span><span class="n">gl</span><span class="si">}</span><span class="s2">' AS grp, </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2"> AS code)"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"g AS (SELECT * FROM UNNEST(["</span> <span class="o">+</span> <span class="s2">", "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"]))"</span>
+
+
+<div class="viewcode-block" id="country_group_sql">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.country_group_sql.html#gkgnet.sql.country_group_sql">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">country_group_sql</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">groups</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]],</span> <span class="n">loc_types</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                      <span class="n">pos</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">neg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Per country x topic *group* (e.g. SDG) statistics; an article counts once per group."""</span>
+    <span class="n">pc</span><span class="p">,</span> <span class="n">nc</span> <span class="o">=</span> <span class="n">_tone_cols</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">neg</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"WITH </span><span class="si">{</span><span class="n">_articles_cte</span><span class="p">(</span><span class="n">table</span><span class="p">,</span><span class="w"> </span><span class="kc">None</span><span class="p">,</span><span class="w"> </span><span class="n">loc_types</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">end</span><span class="p">)</span><span class="si">}</span><span class="s2">,</span><span class="se">\n</span><span class="si">{</span><span class="n">_groups_cte</span><span class="p">(</span><span class="n">groups</span><span class="p">)</span><span class="si">}</span><span class="s2">,</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"ag AS (SELECT DISTINCT a.id, g.grp FROM a, UNNEST(a.wb) w JOIN g ON g.code = w),</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"tot AS (SELECT cc AS COUNTRY, COUNT(*) AS TOTAL_NEWS_COUNT FROM a, UNNEST(cs) cc GROUP BY cc),</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"cg AS (</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"  SELECT cc AS COUNTRY, ag.grp AS GRP, COUNT(*) AS NEWS_COUNT, AVG(a.tone) AS AVG_TONE,</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"         </span><span class="si">{</span><span class="n">pc</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'tone'</span><span class="p">,</span><span class="w"> </span><span class="s1">'a.tone'</span><span class="p">)</span><span class="si">}</span><span class="s2"> AS POSITIVE_NEWS_COUNT, </span><span class="si">{</span><span class="n">nc</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'tone'</span><span class="p">,</span><span class="w"> </span><span class="s1">'a.tone'</span><span class="p">)</span><span class="si">}</span><span class="s2"> AS NEGATIVE_NEWS_COUNT</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"  FROM ag JOIN a USING (id), UNNEST(a.cs) cc GROUP BY cc, ag.grp</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">")</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"SELECT cg.*, tot.TOTAL_NEWS_COUNT, SAFE_DIVIDE(NEWS_COUNT, TOTAL_NEWS_COUNT) AS NEWS_PERCENT</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"FROM cg JOIN tot USING (COUNTRY)"</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="country_network_sql">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.country_network_sql.html#gkgnet.sql.country_network_sql">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">country_network_sql</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">topics</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">loc_types</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                        <span class="n">layer_by_topic</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">10</span><span class="p">,</span> <span class="n">neg</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span>
+                        <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Country co-occurrence network (undirected, Source &lt; Target) of articles on ``topics``."""</span>
+    <span class="n">pc</span><span class="p">,</span> <span class="n">nc</span> <span class="o">=</span> <span class="n">_tone_cols</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">neg</span><span class="p">)</span>
+    <span class="n">layer_sel</span> <span class="o">=</span> <span class="s2">"w AS Layer, "</span> <span class="k">if</span> <span class="n">layer_by_topic</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">layer_from</span> <span class="o">=</span> <span class="s2">", UNNEST(tp) w"</span> <span class="k">if</span> <span class="n">layer_by_topic</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="n">layer_grp</span> <span class="o">=</span> <span class="s2">"Layer, "</span> <span class="k">if</span> <span class="n">layer_by_topic</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"WITH </span><span class="si">{</span><span class="n">_articles_cte</span><span class="p">(</span><span class="n">table</span><span class="p">,</span><span class="w"> </span><span class="n">topics</span><span class="p">,</span><span class="w"> </span><span class="n">loc_types</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">end</span><span class="p">)</span><span class="si">}</span><span class="s2">,</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"s AS (SELECT * FROM a WHERE ARRAY_LENGTH(tp) &gt; 0)</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"SELECT </span><span class="si">{</span><span class="n">layer_sel</span><span class="si">}</span><span class="s2">c1 AS Source, c2 AS Target, COUNT(*) AS Weight, AVG(tone) AS AVG_TONE,</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">pc</span><span class="si">}</span><span class="s2"> AS Weight_POS, </span><span class="si">{</span><span class="n">nc</span><span class="si">}</span><span class="s2"> AS Weight_NEG</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"FROM s, UNNEST(cs) c1, UNNEST(cs) c2</span><span class="si">{</span><span class="n">layer_from</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="sa">f</span><span class="s2">"WHERE c1 &lt; c2</span><span class="se">\n</span><span class="s2">GROUP BY </span><span class="si">{</span><span class="n">layer_grp</span><span class="si">}</span><span class="s2">Source, Target"</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="topic_network_sql">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.topic_network_sql.html#gkgnet.sql.topic_network_sql">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">topic_network_sql</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">topics</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">loc_types</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                      <span class="n">layer_by_country</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Topic co-occurrence network with node totals (``SOURCE_TOTAL``, ``TARGET_TOTAL``, ``N_DOCS``).</span>
+
+<span class="sd">    Node totals make normalisations (Jaccard, association strength, PMI/lift) and the detection</span>
+<span class="sd">    of taxonomy-implied edges possible without another query. ``loc_types=None`` keeps articles</span>
+<span class="sd">    without location; otherwise only located articles are used.</span>
+<span class="sd">    """</span>
+    <span class="n">require_loc</span> <span class="o">=</span> <span class="n">loc_types</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+    <span class="n">cte</span> <span class="o">=</span> <span class="n">_articles_cte</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">topics</span><span class="p">,</span> <span class="n">loc_types</span> <span class="k">if</span> <span class="n">require_loc</span> <span class="k">else</span> <span class="s2">"all"</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span>
+    <span class="n">filt</span> <span class="o">=</span> <span class="s2">"ARRAY_LENGTH(tp) &gt; 0"</span> <span class="o">+</span> <span class="p">(</span><span class="s2">" AND ARRAY_LENGTH(cs) &gt; 0"</span> <span class="k">if</span> <span class="n">require_loc</span> <span class="k">else</span> <span class="s2">""</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">layer_by_country</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"WITH </span><span class="si">{</span><span class="n">cte</span><span class="si">}</span><span class="s2">,</span><span class="se">\n</span><span class="s2">s AS (SELECT * FROM a WHERE </span><span class="si">{</span><span class="n">filt</span><span class="si">}</span><span class="s2">),</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="s2">"n AS (SELECT cc AS Layer, w AS node, COUNT(*) AS cnt FROM s, UNNEST(cs) cc, UNNEST(tp) w GROUP BY 1, 2),</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="s2">"nd AS (SELECT cc AS Layer, COUNT(*) AS N_DOCS FROM s, UNNEST(cs) cc GROUP BY 1),</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="s2">"e AS (SELECT cc AS Layer, t1 AS Source, t2 AS Target, COUNT(*) AS Weight, AVG(tone) AS AVG_TONE</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="s2">"      FROM s, UNNEST(cs) cc, UNNEST(tp) t1, UNNEST(tp) t2 WHERE t1 &lt; t2 GROUP BY 1, 2, 3)</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="s2">"SELECT e.*, ns.cnt AS SOURCE_TOTAL, nt.cnt AS TARGET_TOTAL, nd.N_DOCS</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="s2">"FROM e JOIN n ns ON ns.Layer = e.Layer AND ns.node = e.Source</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="s2">"       JOIN n nt ON nt.Layer = e.Layer AND nt.node = e.Target</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="s2">"       JOIN nd ON nd.Layer = e.Layer"</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"WITH </span><span class="si">{</span><span class="n">cte</span><span class="si">}</span><span class="s2">,</span><span class="se">\n</span><span class="s2">s AS (SELECT * FROM a WHERE </span><span class="si">{</span><span class="n">filt</span><span class="si">}</span><span class="s2">),</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"n AS (SELECT w AS node, COUNT(*) AS cnt FROM s, UNNEST(tp) w GROUP BY 1),</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"e AS (SELECT t1 AS Source, t2 AS Target, COUNT(*) AS Weight, AVG(tone) AS AVG_TONE</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"      FROM s, UNNEST(tp) t1, UNNEST(tp) t2 WHERE t1 &lt; t2 GROUP BY 1, 2)</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"SELECT e.*, ns.cnt AS SOURCE_TOTAL, nt.cnt AS TARGET_TOTAL, (SELECT COUNT(*) FROM s) AS N_DOCS</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"FROM e JOIN n ns ON ns.node = e.Source JOIN n nt ON nt.node = e.Target"</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="daily_series_sql">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.daily_series_sql.html#gkgnet.sql.daily_series_sql">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">daily_series_sql</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">topics</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">loc_types</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
+                     <span class="n">by_country</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Daily article counts and mean tone (per country), the basis of monitoring dashboards."""</span>
+    <span class="k">if</span> <span class="n">by_country</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"WITH </span><span class="si">{</span><span class="n">_articles_cte</span><span class="p">(</span><span class="n">table</span><span class="p">,</span><span class="w"> </span><span class="n">topics</span><span class="p">,</span><span class="w"> </span><span class="n">loc_types</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">end</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="s2">"SELECT d, cc AS COUNTRY, COUNTIF(ARRAY_LENGTH(tp) &gt; 0) AS NEWS_COUNT, COUNT(*) AS TOTAL_NEWS_COUNT,</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="s2">"  AVG(IF(ARRAY_LENGTH(tp) &gt; 0, tone, NULL)) AS AVG_TONE</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="s2">"FROM a, UNNEST(cs) cc GROUP BY d, cc"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"WITH </span><span class="si">{</span><span class="n">_articles_cte</span><span class="p">(</span><span class="n">table</span><span class="p">,</span><span class="w"> </span><span class="n">topics</span><span class="p">,</span><span class="w"> </span><span class="n">loc_types</span><span class="p">,</span><span class="w"> </span><span class="n">start</span><span class="p">,</span><span class="w"> </span><span class="n">end</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="s2">"SELECT d, COUNTIF(ARRAY_LENGTH(tp) &gt; 0) AS NEWS_COUNT, COUNT(*) AS TOTAL_NEWS_COUNT,</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="s2">"  AVG(IF(ARRAY_LENGTH(tp) &gt; 0, tone, NULL)) AS AVG_TONE</span><span class="se">\n</span><span class="s2">FROM a GROUP BY d"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="variants_summary_sql">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.variants_summary_sql.html#gkgnet.sql.variants_summary_sql">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">variants_summary_sql</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">topics</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
+                         <span class="n">variants</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">focus</span><span class="o">=</span><span class="p">(</span><span class="s2">"US"</span><span class="p">,</span> <span class="s2">"HU"</span><span class="p">))</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Compare location-type variants in one scan of the slim table (pilot query D1)."""</span>
+    <span class="n">variants</span> <span class="o">=</span> <span class="n">variants</span> <span class="ow">or</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"all"</span><span class="p">,</span> <span class="s2">"country"</span><span class="p">,</span> <span class="s2">"city"</span><span class="p">,</span> <span class="s2">"mendeley_scripts"</span><span class="p">)}</span>
+    <span class="n">tp</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"EXISTS(SELECT 1 FROM UNNEST(wb) w WHERE w IN (</span><span class="si">{</span><span class="n">C</span><span class="o">.</span><span class="n">sql_in</span><span class="p">(</span><span class="n">C</span><span class="o">.</span><span class="n">int_list</span><span class="p">(</span><span class="n">topics</span><span class="p">,</span><span class="w"> </span><span class="s1">'topics'</span><span class="p">))</span><span class="si">}</span><span class="s2">))"</span>
+          <span class="k">if</span> <span class="n">topics</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"TRUE"</span><span class="p">)</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">lt</span> <span class="ow">in</span> <span class="n">variants</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">isidentifier</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid variant name </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">cs</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"ARRAY(SELECT DISTINCT x.cc FROM UNNEST(loc) x WHERE x.t IN (</span><span class="si">{</span><span class="n">C</span><span class="o">.</span><span class="n">sql_in</span><span class="p">(</span><span class="n">geo</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">lt</span><span class="p">))</span><span class="si">}</span><span class="s2">))"</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SELECT '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">' AS variant, id, wb, sel, </span><span class="si">{</span><span class="n">cs</span><span class="si">}</span><span class="s2"> AS cs FROM f"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">cc</span> <span class="ow">in</span> <span class="n">focus</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">cc</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">cc</span><span class="o">.</span><span class="n">isalnum</span><span class="p">()</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">cc</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mi">3</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid focus country </span><span class="si">{</span><span class="n">cc</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">focus_cols</span> <span class="o">=</span> <span class="s2">",</span><span class="se">\n</span><span class="s2">  "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"MAX(IF(cc = '</span><span class="si">{</span><span class="n">cc</span><span class="si">}</span><span class="s2">', tot, NULL)) AS tot_</span><span class="si">{</span><span class="n">cc</span><span class="si">}</span><span class="s2">, MAX(IF(cc = '</span><span class="si">{</span><span class="n">cc</span><span class="si">}</span><span class="s2">', sel, NULL)) AS sel_</span><span class="si">{</span><span class="n">cc</span><span class="si">}</span><span class="s2">"</span>
+                              <span class="k">for</span> <span class="n">cc</span> <span class="ow">in</span> <span class="n">focus</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"WITH f AS (SELECT id, wb, loc, </span><span class="si">{</span><span class="n">tp</span><span class="si">}</span><span class="s2"> AS sel FROM </span><span class="si">{</span><span class="n">_bt</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="si">}</span><span class="s2">),</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"v AS (</span><span class="se">\n</span><span class="s2">  "</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">  UNION ALL "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">),</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"agg AS (SELECT variant, cc, COUNT(*) AS tot, COUNTIF(sel) AS sel FROM v, UNNEST(cs) cc GROUP BY variant, cc)</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="s2">"SELECT variant, COUNT(*) AS n_countries, SUM(tot) AS sum_tot, SUM(sel) AS sum_sel,</span><span class="se">\n</span><span class="s2">  "</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">focus_cols</span><span class="si">}</span><span class="se">\n</span><span class="s2">FROM agg GROUP BY variant ORDER BY variant"</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------------------------------</span>
+<span class="c1"># 3) lens pipeline (bitmask design, 2026): extraction -&gt; compact table -&gt; long-format aggregates</span>
+<span class="c1"># --------------------------------------------------------------------------------------------</span>
+<span class="c1">#: Long-format output kinds of :func:`lens_aggregate_sql` and :func:`gkgnet.local.aggregate`.</span>
+<span class="n">KINDS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"cm"</span><span class="p">:</span> <span class="s2">"month x unit (country or region) x group; b=0 is 'any group'"</span><span class="p">,</span>
+    <span class="s2">"dd"</span><span class="p">:</span> <span class="s2">"day x region x group; b=0 is 'any group'"</span><span class="p">,</span>
+    <span class="s2">"hs"</span><span class="p">:</span> <span class="s2">"group sets (hyperedges, b = bitmask) per region over the window"</span><span class="p">,</span>
+    <span class="s2">"pc"</span><span class="p">:</span> <span class="s2">"month x region x group pair: n = co-occurrence, m = content-supported co-occurrence"</span><span class="p">,</span>
+    <span class="s2">"tn"</span><span class="p">:</span> <span class="s2">"lens-code nodes over the window"</span><span class="p">,</span>
+    <span class="s2">"te"</span><span class="p">:</span> <span class="s2">"lens-code edges among codes of the focus groups"</span><span class="p">,</span>
+    <span class="s2">"ce"</span><span class="p">:</span> <span class="s2">"country co-mention edges; b = group (0: any)"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="n">DEFAULT_THRESHOLDS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"hs_world"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">,</span> <span class="s2">"hs_region"</span><span class="p">:</span> <span class="mi">100</span><span class="p">,</span> <span class="s2">"te"</span><span class="p">:</span> <span class="mi">2000</span><span class="p">,</span> <span class="s2">"ce_all"</span><span class="p">:</span> <span class="mi">3000</span><span class="p">,</span> <span class="s2">"ce_group"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_mask_expr</span><span class="p">(</span><span class="n">lens</span><span class="p">,</span> <span class="n">var</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">lens</span><span class="o">.</span><span class="n">numeric</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"z.lk[OFFSET(</span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2">)]"</span>
+    <span class="n">whens</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"WHEN '</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">' THEN </span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">m</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">lens</span><span class="o">.</span><span class="n">masks</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"(CASE </span><span class="si">{</span><span class="n">var</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">whens</span><span class="si">}</span><span class="s2"> ELSE 0 END)"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_z_cte</span><span class="p">(</span><span class="n">lens</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"z AS (SELECT [</span><span class="si">{</span><span class="s1">','</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span><span class="w"> </span><span class="n">lens</span><span class="o">.</span><span class="n">lookup_array</span><span class="p">()))</span><span class="si">}</span><span class="s2">] AS lk)"</span> <span class="k">if</span> <span class="n">lens</span><span class="o">.</span><span class="n">numeric</span> <span class="k">else</span> <span class="s2">""</span>
+
+
+<div class="viewcode-block" id="lens_extract_sql">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.lens_extract_sql.html#gkgnet.sql.lens_extract_sql">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lens_extract_sql</span><span class="p">(</span><span class="n">lens</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">days</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">loc_types</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">GKG_TABLE</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""One scan of the public GKG -&gt; compact lens table ``d, tone, k, cs, sm, uu``.</span>
+
+<span class="sd">    Only articles that touch the lens are kept. ``cs`` holds the distinct FIPS country codes of the</span>
+<span class="sd">    selected location types. Costs (2026, Themes + Locations + V2Tone): ~0.19 GB per day.</span>
+<span class="sd">    """</span>
+    <span class="n">pf</span> <span class="o">=</span> <span class="n">partition_filter</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">days</span><span class="p">)</span>
+    <span class="n">lt</span> <span class="o">=</span> <span class="n">geo</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="n">loc_types</span><span class="p">)</span>
+    <span class="n">pre</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">prefix</span><span class="p">(</span><span class="n">lens</span><span class="o">.</span><span class="n">prefix</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">lens</span><span class="o">.</span><span class="n">numeric</span><span class="p">:</span>
+        <span class="n">kexpr</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"ARRAY(SELECT DISTINCT c FROM UNNEST(SPLIT(Themes, ';')) t,</span><span class="se">\n</span><span class="s2">"</span>
+                 <span class="sa">f</span><span class="s2">"          UNNEST([SAFE_CAST(REGEXP_EXTRACT(t, r'^</span><span class="si">{</span><span class="n">pre</span><span class="si">}</span><span class="s2">(</span><span class="se">\\</span><span class="s2">d+)_') AS INT64)]) c</span><span class="se">\n</span><span class="s2">"</span>
+                 <span class="sa">f</span><span class="s2">"          WHERE c IN UNNEST([</span><span class="si">{</span><span class="n">C</span><span class="o">.</span><span class="n">sql_in</span><span class="p">(</span><span class="n">lens</span><span class="o">.</span><span class="n">codes</span><span class="p">)</span><span class="si">}</span><span class="s2">]))"</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">kexpr</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"ARRAY(SELECT DISTINCT t FROM UNNEST(SPLIT(Themes, ';')) t WHERE t IN ("</span>
+                 <span class="o">+</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="s2">'"</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">lens</span><span class="o">.</span><span class="n">codes</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"))"</span><span class="p">)</span>
+    <span class="n">lfilter</span> <span class="o">=</span> <span class="s2">""</span> <span class="k">if</span> <span class="n">lt</span> <span class="o">==</span> <span class="n">geo</span><span class="o">.</span><span class="n">PRESETS</span><span class="p">[</span><span class="s2">"all"</span><span class="p">]</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">" AND SPLIT(l, '#')[SAFE_OFFSET(0)] IN (</span><span class="si">{</span><span class="s1">','</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">repr</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">t</span><span class="p">))</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">t</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">lt</span><span class="p">)</span><span class="si">}</span><span class="s2">)"</span>
+    <span class="n">like</span> <span class="o">=</span> <span class="n">pre</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"_"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\\\\</span><span class="s2">_"</span><span class="p">)</span>
+    <span class="n">zc</span> <span class="o">=</span> <span class="n">_z_cte</span><span class="p">(</span><span class="n">lens</span><span class="p">)</span>
+    <span class="n">head</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"WITH </span><span class="si">{</span><span class="n">zc</span><span class="si">}</span><span class="s2">,</span><span class="se">\n</span><span class="s2">r AS ("</span> <span class="k">if</span> <span class="n">zc</span> <span class="k">else</span> <span class="s2">"WITH r AS ("</span>
+    <span class="n">cross</span> <span class="o">=</span> <span class="s2">" CROSS JOIN z"</span> <span class="k">if</span> <span class="n">zc</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"""</span><span class="si">{</span><span class="n">head</span><span class="si">}</span>
+<span class="s2">  SELECT DATE(_PARTITIONTIME) AS d,</span>
+<span class="s2">    SAFE_CAST(SPLIT(V2Tone, ',')[SAFE_OFFSET(0)] AS FLOAT64) AS tone,</span>
+<span class="s2">    </span><span class="si">{</span><span class="n">kexpr</span><span class="si">}</span><span class="s2"> AS k,</span>
+<span class="s2">    ARRAY(SELECT DISTINCT SPLIT(l, '#')[SAFE_OFFSET(2)] FROM UNNEST(SPLIT(Locations, ';')) l</span>
+<span class="s2">          WHERE l != '' AND SPLIT(l, '#')[SAFE_OFFSET(2)] != ''</span><span class="si">{</span><span class="n">lfilter</span><span class="si">}</span><span class="s2">) AS cs</span>
+<span class="s2">  FROM </span><span class="si">{</span><span class="n">_bt</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="si">}</span>
+<span class="s2">  WHERE </span><span class="si">{</span><span class="n">pf</span><span class="si">}</span>
+<span class="s2">    AND Themes LIKE '%</span><span class="si">{</span><span class="n">like</span><span class="si">}</span><span class="s2">%'</span>
+<span class="s2">),</span>
+<span class="s2">m AS (</span>
+<span class="s2">  SELECT d, tone, k, cs, ARRAY(SELECT </span><span class="si">{</span><span class="n">_mask_expr</span><span class="p">(</span><span class="n">lens</span><span class="p">,</span><span class="w"> </span><span class="s1">'kk'</span><span class="p">)</span><span class="si">}</span><span class="s2"> FROM UNNEST(k) kk) AS ms</span>
+<span class="s2">  FROM r</span><span class="si">{</span><span class="n">cross</span><span class="si">}</span><span class="s2"> WHERE ARRAY_LENGTH(k) &gt; 0</span>
+<span class="s2">),</span>
+<span class="s2">q AS (</span>
+<span class="s2">  SELECT d, tone, k, cs, ms,</span>
+<span class="s2">    (SELECT BIT_OR(x) FROM UNNEST(ms) x) AS sm,</span>
+<span class="s2">    (SELECT IFNULL(BIT_OR(x &amp; y), 0) FROM UNNEST(ms) x WITH OFFSET i, UNNEST(ms) y WITH OFFSET j WHERE i &lt; j) AS tw</span>
+<span class="s2">  FROM m</span>
+<span class="s2">)</span>
+<span class="s2">SELECT d, tone, k, cs, sm,</span>
+<span class="s2">  ARRAY(SELECT DISTINCT x &amp; (sm &amp; ~tw) FROM UNNEST(ms) x WHERE BIT_COUNT(x &amp; (sm &amp; ~tw)) &gt;= 2) AS uu</span>
+<span class="s2">FROM q"""</span></div>
+
+
+
+<div class="viewcode-block" id="lens_materialize_sql">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.lens_materialize_sql.html#gkgnet.sql.lens_materialize_sql">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lens_materialize_sql</span><span class="p">(</span><span class="n">dest</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lens</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">days</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``CREATE OR REPLACE TABLE dest CLUSTER BY d AS`` + :func:`lens_extract_sql`."""</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"CREATE OR REPLACE TABLE </span><span class="si">{</span><span class="n">_bt</span><span class="p">(</span><span class="n">dest</span><span class="p">)</span><span class="si">}</span><span class="se">\n</span><span class="s2">CLUSTER BY d AS</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">lens_extract_sql</span><span class="p">(</span><span class="n">lens</span><span class="p">,</span> <span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">days</span><span class="p">,</span> <span class="o">**</span><span class="n">kw</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_region_array</span><span class="p">(</span><span class="n">regions</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"['WORLD']"</span><span class="p">]</span>
+    <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">members</span> <span class="ow">in</span> <span class="n">regions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">name</span><span class="o">.</span><span class="n">isalnum</span><span class="p">()</span> <span class="ow">and</span> <span class="n">name</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="o">==</span> <span class="n">name</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"invalid region name </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">==</span> <span class="mi">2</span> <span class="ow">and</span> <span class="n">m</span><span class="o">.</span><span class="n">isalnum</span><span class="p">())</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">members</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"region </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">: members must be 2-character FIPS codes"</span><span class="p">)</span>
+        <span class="n">mem</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"'</span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="s2">'"</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">members</span><span class="p">)</span>
+        <span class="n">parts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"IF(EXISTS(SELECT 1 FROM UNNEST(cs) c WHERE c IN (</span><span class="si">{</span><span class="n">mem</span><span class="si">}</span><span class="s2">)), ['</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">'], [])"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"ARRAY_CONCAT("</span> <span class="o">+</span> <span class="s2">",</span><span class="se">\n</span><span class="s2">      "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">)</span> <span class="o">+</span> <span class="s2">")"</span>
+
+
+<div class="viewcode-block" id="lens_aggregate_sql">
+<a class="viewcode-back" href="../../api/generated/gkgnet.sql.lens_aggregate_sql.html#gkgnet.sql.lens_aggregate_sql">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">lens_aggregate_sql</span><span class="p">(</span><span class="n">table</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">lens</span><span class="p">,</span> <span class="n">kinds</span><span class="o">=</span><span class="p">(</span><span class="s2">"cm"</span><span class="p">,</span> <span class="s2">"dd"</span><span class="p">,</span> <span class="s2">"hs"</span><span class="p">),</span> <span class="o">*</span><span class="p">,</span> <span class="n">regions</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+                       <span class="n">focus_groups</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">13</span><span class="p">),</span> <span class="n">country_groups</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">13</span><span class="p">),</span>
+                       <span class="n">thresholds</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Long-format aggregates ``kind, p, a, b, c, n, m, x`` from a compact lens table.</span>
+
+<span class="sd">    Two-stage design: articles are first grouped by their group bitmask (and period / unit), the</span>
+<span class="sd">    bits are expanded only afterwards, so the cost is independent of the number of groups.</span>
+<span class="sd">    The pandas twin is :func:`gkgnet.local.aggregate`.</span>
+<span class="sd">    """</span>
+    <span class="n">regions</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">regions</span> <span class="k">if</span> <span class="n">regions</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">geo</span><span class="o">.</span><span class="n">DEFAULT_REGIONS</span><span class="p">)</span>
+    <span class="n">th</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="n">DEFAULT_THRESHOLDS</span><span class="p">,</span> <span class="o">**</span><span class="p">(</span><span class="n">thresholds</span> <span class="ow">or</span> <span class="p">{}))</span>
+    <span class="n">kinds</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">]</span>
+    <span class="n">bad</span> <span class="o">=</span> <span class="p">[</span><span class="n">k</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">kinds</span> <span class="k">if</span> <span class="n">k</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">KINDS</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">bad</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown kinds </span><span class="si">{</span><span class="n">bad</span><span class="si">}</span><span class="s2">; choose from </span><span class="si">{</span><span class="nb">sorted</span><span class="p">(</span><span class="n">KINDS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">G</span> <span class="o">=</span> <span class="n">lens</span><span class="o">.</span><span class="n">n_groups</span>
+    <span class="n">bits</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"ARRAY(SELECT b + 1 FROM UNNEST(GENERATE_ARRAY(0, </span><span class="si">{</span><span class="n">G</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">)) b WHERE (sm &gt;&gt; b) &amp; 1 = 1)"</span>
+    <span class="n">where</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">end</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">s</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="n">C</span><span class="o">.</span><span class="n">as_date</span><span class="p">(</span><span class="n">start</span><span class="p">),</span> <span class="n">C</span><span class="o">.</span><span class="n">as_date</span><span class="p">(</span><span class="n">end</span><span class="p">)</span>
+        <span class="n">where</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\n</span><span class="s2">  WHERE d &gt;= DATE '</span><span class="si">{</span><span class="n">s</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span><span class="si">}</span><span class="s2">' AND d &lt; DATE '</span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span><span class="si">}</span><span class="s2">'"</span>
+    <span class="n">ctes</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="s2">"te"</span> <span class="ow">in</span> <span class="n">kinds</span> <span class="ow">and</span> <span class="n">lens</span><span class="o">.</span><span class="n">numeric</span><span class="p">:</span>
+        <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">_z_cte</span><span class="p">(</span><span class="n">lens</span><span class="p">))</span>
+    <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""a AS (</span>
+<span class="s2">  SELECT d, FORMAT_DATE('%Y-%m', d) AS mo, tone, k, cs, sm, uu,</span>
+<span class="s2">    </span><span class="si">{</span><span class="n">_region_array</span><span class="p">(</span><span class="n">regions</span><span class="p">)</span><span class="si">}</span><span class="s2"> AS rg</span>
+<span class="s2">  FROM </span><span class="si">{</span><span class="n">_bt</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="si">}{</span><span class="n">where</span><span class="si">}</span>
+<span class="s2">)"""</span><span class="p">)</span>
+    <span class="n">sel</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">agg</span> <span class="o">=</span> <span class="s2">"COUNT(*) AS nr, SUM(tone) AS st, COUNT(tone) AS nt, COUNTIF(tone &lt; 0) AS nn"</span>
+    <span class="k">if</span> <span class="s2">"cm"</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+        <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""s1 AS (</span>
+<span class="s2">  SELECT mo, u, sm, </span><span class="si">{</span><span class="n">agg</span><span class="si">}</span>
+<span class="s2">  FROM a, UNNEST(ARRAY_CONCAT(cs, ARRAY(SELECT x FROM UNNEST(rg) x WHERE x NOT IN UNNEST(cs)))) u</span>
+<span class="s2">  GROUP BY mo, u, sm</span>
+<span class="s2">)"""</span><span class="p">)</span>
+        <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""cm AS (</span>
+<span class="s2">  SELECT 'cm' AS kind, mo AS p, u AS a, s AS b, '' AS c, SUM(nr) AS n, SUM(st) / SUM(nt) AS m,</span>
+<span class="s2">         CAST(SUM(nn) AS FLOAT64) AS x</span>
+<span class="s2">  FROM s1, UNNEST(ARRAY_CONCAT([0], </span><span class="si">{</span><span class="n">bits</span><span class="si">}</span><span class="s2">)) s</span>
+<span class="s2">  GROUP BY mo, u, s</span>
+<span class="s2">)"""</span><span class="p">)</span>
+        <span class="n">sel</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"cm"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"dd"</span> <span class="ow">in</span> <span class="n">kinds</span> <span class="ow">or</span> <span class="s2">"hs"</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+        <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""s2 AS (</span>
+<span class="s2">  SELECT d, r, sm, </span><span class="si">{</span><span class="n">agg</span><span class="si">}</span>
+<span class="s2">  FROM a, UNNEST(rg) r GROUP BY d, r, sm</span>
+<span class="s2">)"""</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"dd"</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+        <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""dd AS (</span>
+<span class="s2">  SELECT 'dd' AS kind, FORMAT_DATE('%Y-%m-%d', d) AS p, r AS a, s AS b, '' AS c, SUM(nr) AS n,</span>
+<span class="s2">         SUM(st) / SUM(nt) AS m, CAST(SUM(nn) AS FLOAT64) AS x</span>
+<span class="s2">  FROM s2, UNNEST(ARRAY_CONCAT([0], </span><span class="si">{</span><span class="n">bits</span><span class="si">}</span><span class="s2">)) s</span>
+<span class="s2">  GROUP BY d, r, s</span>
+<span class="s2">)"""</span><span class="p">)</span>
+        <span class="n">sel</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"dd"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"hs"</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+        <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""hs AS (</span>
+<span class="s2">  SELECT 'hs' AS kind, 'ALL' AS p, r AS a, sm AS b, '' AS c, SUM(nr) AS n, SUM(st) / SUM(nt) AS m,</span>
+<span class="s2">         CAST(SUM(nn) AS FLOAT64) AS x</span>
+<span class="s2">  FROM s2 GROUP BY r, sm</span>
+<span class="s2">  HAVING SUM(nr) &gt;= IF(r = 'WORLD', </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">th</span><span class="p">[</span><span class="s1">'hs_world'</span><span class="p">])</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">th</span><span class="p">[</span><span class="s1">'hs_region'</span><span class="p">])</span><span class="si">}</span><span class="s2">)</span>
+<span class="s2">)"""</span><span class="p">)</span>
+        <span class="n">sel</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"hs"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"pc"</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+        <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"""s3 AS (</span>
+<span class="s2">  SELECT mo, r, sm, TO_JSON_STRING(ARRAY(SELECT x FROM UNNEST(uu) x ORDER BY x)) AS uj, ANY_VALUE(uu) AS uu,</span>
+<span class="s2">         COUNT(*) AS nr, SUM(tone) AS st, COUNT(tone) AS nt</span>
+<span class="s2">  FROM a, UNNEST(rg) r GROUP BY mo, r, sm, uj</span>
+<span class="s2">)"""</span><span class="p">)</span>
+        <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""pc AS (</span>
+<span class="s2">  SELECT 'pc' AS kind, mo AS p, CAST(b1 + 1 AS STRING) AS a, b2 + 1 AS b, r AS c, SUM(nr) AS n,</span>
+<span class="s2">         CAST(SUM(IF(EXISTS(SELECT 1 FROM UNNEST(uu) u WHERE (u &gt;&gt; b1) &amp; 1 = 1 AND (u &gt;&gt; b2) &amp; 1 = 1), 0, nr)) AS FLOAT64) AS m,</span>
+<span class="s2">         SUM(st) / SUM(nt) AS x</span>
+<span class="s2">  FROM s3, UNNEST(GENERATE_ARRAY(0, </span><span class="si">{</span><span class="n">G</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">)) b1, UNNEST(GENERATE_ARRAY(0, </span><span class="si">{</span><span class="n">G</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">)) b2</span>
+<span class="s2">  WHERE b1 &lt; b2 AND (sm &gt;&gt; b1) &amp; 1 = 1 AND (sm &gt;&gt; b2) &amp; 1 = 1</span>
+<span class="s2">  GROUP BY mo, r, b1, b2</span>
+<span class="s2">)"""</span><span class="p">)</span>
+        <span class="n">sel</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"pc"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"tn"</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+        <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"""tn AS (</span>
+<span class="s2">  SELECT 'tn' AS kind, 'ALL' AS p, CAST(kk AS STRING) AS a, 0 AS b, 'WORLD' AS c, COUNT(*) AS n, AVG(tone) AS m,</span>
+<span class="s2">         CAST(COUNTIF(tone &lt; 0) AS FLOAT64) AS x</span>
+<span class="s2">  FROM a, UNNEST(k) kk GROUP BY kk</span>
+<span class="s2">)"""</span><span class="p">)</span>
+        <span class="n">sel</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"tn"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"te"</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+        <span class="n">fm</span> <span class="o">=</span> <span class="n">lens</span><span class="o">.</span><span class="n">mask_of</span><span class="p">(</span><span class="n">focus_groups</span><span class="p">)</span>
+        <span class="n">cross</span> <span class="o">=</span> <span class="s2">" CROSS JOIN z"</span> <span class="k">if</span> <span class="n">lens</span><span class="o">.</span><span class="n">numeric</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""te AS (</span>
+<span class="s2">  SELECT 'te' AS kind, 'ALL' AS p, CAST(k1 AS STRING) AS a, </span><span class="si">{</span><span class="s1">'k2'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">lens</span><span class="o">.</span><span class="n">numeric</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'0'</span><span class="si">}</span><span class="s2"> AS b,</span>
+<span class="s2">         </span><span class="si">{</span><span class="s2">"'WORLD'"</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">lens</span><span class="o">.</span><span class="n">numeric</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'k2'</span><span class="si">}</span><span class="s2"> AS c, COUNT(*) AS n, AVG(tone) AS m, CAST(COUNTIF(tone &lt; 0) AS FLOAT64) AS x</span>
+<span class="s2">  FROM (SELECT tone, ARRAY(SELECT x FROM UNNEST(k) x WHERE </span><span class="si">{</span><span class="n">_mask_expr</span><span class="p">(</span><span class="n">lens</span><span class="p">,</span><span class="w"> </span><span class="s1">'x'</span><span class="p">)</span><span class="si">}</span><span class="s2"> &amp; </span><span class="si">{</span><span class="n">fm</span><span class="si">}</span><span class="s2"> != 0) AS kn FROM a</span><span class="si">{</span><span class="n">cross</span><span class="si">}</span><span class="s2">),</span>
+<span class="s2">       UNNEST(kn) k1, UNNEST(kn) k2</span>
+<span class="s2">  WHERE k1 &lt; k2 GROUP BY k1, k2 HAVING COUNT(*) &gt;= </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">th</span><span class="p">[</span><span class="s1">'te'</span><span class="p">])</span><span class="si">}</span>
+<span class="s2">)"""</span><span class="p">)</span>
+        <span class="n">sel</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"te"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="s2">"ce"</span> <span class="ow">in</span> <span class="n">kinds</span><span class="p">:</span>
+        <span class="n">cmask</span> <span class="o">=</span> <span class="n">lens</span><span class="o">.</span><span class="n">mask_of</span><span class="p">(</span><span class="n">country_groups</span><span class="p">)</span>
+        <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""s4 AS (</span>
+<span class="s2">  SELECT c1, c2, sm &amp; </span><span class="si">{</span><span class="n">cmask</span><span class="si">}</span><span class="s2"> AS sx, </span><span class="si">{</span><span class="n">agg</span><span class="si">}</span>
+<span class="s2">  FROM a, UNNEST(cs) c1, UNNEST(cs) c2 WHERE c1 &lt; c2 GROUP BY c1, c2, sx</span>
+<span class="s2">)"""</span><span class="p">)</span>
+        <span class="n">ctes</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"""ce AS (</span>
+<span class="s2">  SELECT 'ce' AS kind, 'ALL' AS p, c1 AS a, s AS b, c2 AS c, SUM(nr) AS n, SUM(st) / SUM(nt) AS m,</span>
+<span class="s2">         CAST(SUM(nn) AS FLOAT64) AS x</span>
+<span class="s2">  FROM s4, UNNEST(ARRAY_CONCAT([0], ARRAY(SELECT b + 1 FROM UNNEST(GENERATE_ARRAY(0, </span><span class="si">{</span><span class="n">G</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2">)) b WHERE (sx &gt;&gt; b) &amp; 1 = 1))) s</span>
+<span class="s2">  GROUP BY c1, c2, s</span>
+<span class="s2">  HAVING SUM(nr) &gt;= IF(s = 0, </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">th</span><span class="p">[</span><span class="s1">'ce_all'</span><span class="p">])</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">th</span><span class="p">[</span><span class="s1">'ce_group'</span><span class="p">])</span><span class="si">}</span><span class="s2">)</span>
+<span class="s2">)"""</span><span class="p">)</span>
+        <span class="n">sel</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"ce"</span><span class="p">)</span>
+    <span class="n">body</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">UNION ALL "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"SELECT * FROM </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">sel</span><span class="p">)</span>
+    <span class="c1"># name the columns once via the first block</span>
+    <span class="k">return</span> <span class="p">(</span><span class="s2">"WITH "</span> <span class="o">+</span> <span class="s2">",</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">ctes</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">SELECT kind, p, a, b, c, n, m, x FROM (</span><span class="se">\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">body</span>
+            <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">) ORDER BY kind, p, a, b, c"</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2026, János Abonyi, Tímea Czvetkó, Attila Ficsor, Gergely Honti, Viktor Sebestyén.
+      <br/>
+    
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

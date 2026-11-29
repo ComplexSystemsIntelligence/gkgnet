@@ -1,0 +1,12 @@
+﻿gkgnet.interlink.g2
+===================
+
+.. currentmodule:: gkgnet.interlink
+
+.. autofunction:: g2
+
+.. include:: gkgnet.interlink.g2.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

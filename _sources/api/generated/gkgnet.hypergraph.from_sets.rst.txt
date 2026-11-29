@@ -1,0 +1,12 @@
+﻿gkgnet.hypergraph.from\_sets
+============================
+
+.. currentmodule:: gkgnet.hypergraph
+
+.. autofunction:: from_sets
+
+.. include:: gkgnet.hypergraph.from_sets.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

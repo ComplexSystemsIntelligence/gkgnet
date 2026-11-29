@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_lift\_comparison
+=================================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_lift_comparison
+
+.. include:: gkgnet.viz.plot_lift_comparison.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿gkgnet.datasets.manifest
+========================
+
+.. currentmodule:: gkgnet.datasets
+
+.. autofunction:: manifest
+
+.. include:: gkgnet.datasets.manifest.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

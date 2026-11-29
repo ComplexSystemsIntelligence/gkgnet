@@ -1,0 +1,12 @@
+﻿gkgnet.sql.country\_topic\_sql
+==============================
+
+.. currentmodule:: gkgnet.sql
+
+.. autofunction:: country_topic_sql
+
+.. include:: gkgnet.sql.country_topic_sql.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

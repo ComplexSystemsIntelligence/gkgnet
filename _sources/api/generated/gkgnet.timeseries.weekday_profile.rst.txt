@@ -1,0 +1,12 @@
+﻿gkgnet.timeseries.weekday\_profile
+==================================
+
+.. currentmodule:: gkgnet.timeseries
+
+.. autofunction:: weekday_profile
+
+.. include:: gkgnet.timeseries.weekday_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_anomalies
+==========================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_anomalies
+
+.. include:: gkgnet.viz.plot_anomalies.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

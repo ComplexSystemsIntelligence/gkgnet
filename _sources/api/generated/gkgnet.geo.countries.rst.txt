@@ -1,0 +1,12 @@
+﻿gkgnet.geo.countries
+====================
+
+.. currentmodule:: gkgnet.geo
+
+.. autofunction:: countries
+
+.. include:: gkgnet.geo.countries.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

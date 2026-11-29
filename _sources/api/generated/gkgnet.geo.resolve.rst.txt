@@ -1,0 +1,12 @@
+﻿gkgnet.geo.resolve
+==================
+
+.. currentmodule:: gkgnet.geo
+
+.. autofunction:: resolve
+
+.. include:: gkgnet.geo.resolve.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

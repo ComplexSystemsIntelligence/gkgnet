@@ -1,0 +1,102 @@
+
+
+.. _sphx_glr_auto_examples_03_time:
+
+Attention over time: shares, weekly rhythm, anomalies, lead and lag
+-------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Daily counts of SDG-coded articles follow the production cycle of the news industry more than attention to the goals. Shares remove most of it, but not all: the composition of weekend news differs too. This example measures both profiles and removes the weekday effect multiplicatively.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_time/images/thumb/sphx_glr_plot_01_weekly_rhythm_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_time/plot_01_weekly_rhythm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The weekly rhythm of the news</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The four goals of the water-energy-food-climate nexus (SDG 6, 7, 2 and 13) as weekday-adjusted daily shares, worldwide. The two UN climate conferences of the window are shaded: COP30 in Belem (10-21 November 2025) and COP31 in Antalya (9-20 November 2026).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_time/images/thumb/sphx_glr_plot_02_nexus_year_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_time/plot_02_nexus_year`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Water, food, energy and climate over the year</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A news event or a level shift should be judged against the recent past, not against the whole year. anomalies compares each day with the median of the preceding 28 days and scales the deviation by the median absolute deviation (MAD x 1.4826, which equals the standard deviation for normal data); days with |z| &gt;= 3.5 are flagged.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_time/images/thumb/sphx_glr_plot_03_anomalies_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_time/plot_03_anomalies`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Robust anomalies against a trailing baseline</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If water news systematically preceded climate news, the past of the water share would help to predict the climate share beyond the climate share&#x27;s own past -- a Granger-type relation. lead_lag fits these tests for every ordered pair of goals on differenced log shares, selects the lag order by BIC and adjusts the p-values for multiple testing (Benjamini-Hochberg).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_time/images/thumb/sphx_glr_plot_04_lead_lag_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_time/plot_04_lead_lag`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Does attention to one goal lead another?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/03_time/plot_01_weekly_rhythm
+   /auto_examples/03_time/plot_02_nexus_year
+   /auto_examples/03_time/plot_03_anomalies
+   /auto_examples/03_time/plot_04_lead_lag
+

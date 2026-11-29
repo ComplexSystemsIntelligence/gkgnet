@@ -1,0 +1,12 @@
+﻿gkgnet.timeseries.weekday\_adjust
+=================================
+
+.. currentmodule:: gkgnet.timeseries
+
+.. autofunction:: weekday_adjust
+
+.. include:: gkgnet.timeseries.weekday_adjust.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

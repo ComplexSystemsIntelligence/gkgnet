@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_01_basics:
+
+First steps: the bundled data, the SDG lens, the bitmask encoding
+-----------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The package ships twelve complete months (and the first 28 days of November 2026) of news attention to the 17 Sustainable Development Goals, extracted from the GDELT Global Knowledge Graph with the SDG lens. This example loads the monthly table, reads the provenance record and draws the share of SDG-coded articles that mention each goal, month by month.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_first_look_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_first_look`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A first look at the bundled data</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A lens maps GKG themes to a few analytical groups. The bundled SDG lens is the expert mapping of 1120 World Bank topics to the 17 goals (Honti et al., 2021). One topic may belong to several goals, and goals differ widely in the number of their topics -- two facts that shape every later statistic. The example also builds a small custom lens.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_02_sdg_lens_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_02_sdg_lens`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The SDG lens</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An article is reduced to three values: its lens codes k, the bitmask sm of the goals it touches and the list uu of mapping-induced goal sets -- goals explained by one single topic that is mapped to all of them. A goal pair whose two bits fall into one uu mask co-occurs only because of the mapping, not because of the article&#x27;s content.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_03_bitmask_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_03_bitmask`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bitmask encoding and mapping-induced links</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/01_basics/plot_01_first_look
+   /auto_examples/01_basics/plot_02_sdg_lens
+   /auto_examples/01_basics/plot_03_bitmask
+

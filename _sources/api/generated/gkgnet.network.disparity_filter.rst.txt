@@ -1,0 +1,12 @@
+﻿gkgnet.network.disparity\_filter
+================================
+
+.. currentmodule:: gkgnet.network
+
+.. autofunction:: disparity_filter
+
+.. include:: gkgnet.network.disparity_filter.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

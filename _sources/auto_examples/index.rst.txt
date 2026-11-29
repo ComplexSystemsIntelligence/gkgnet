@@ -1,0 +1,641 @@
+:orphan:
+
+Example gallery
+===============
+
+Every example works on the data bundled with the package -- twelve months (and the latest weeks)
+of news attention to the 17 Sustainable Development Goals, extracted from the GDELT Global
+Knowledge Graph on Google BigQuery: 79.9 million SDG-coded articles between 1 November 2025 and
+28 November 2026, with an article-level sample of one day and the published 2019 tables of the
+2021 data article. No example needs a Google account. Each one explains its method, draws the
+result and ends with a short study of the main parameter. The same scripts produce the figures of
+the book; the code printed in the book is extracted from them.
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+First steps: the bundled data, the SDG lens, the bitmask encoding
+-----------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The package ships twelve complete months (and the first 28 days of November 2026) of news attention to the 17 Sustainable Development Goals, extracted from the GDELT Global Knowledge Graph with the SDG lens. This example loads the monthly table, reads the provenance record and draws the share of SDG-coded articles that mention each goal, month by month.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_01_first_look_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_01_first_look`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A first look at the bundled data</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A lens maps GKG themes to a few analytical groups. The bundled SDG lens is the expert mapping of 1120 World Bank topics to the 17 goals (Honti et al., 2021). One topic may belong to several goals, and goals differ widely in the number of their topics -- two facts that shape every later statistic. The example also builds a small custom lens.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_02_sdg_lens_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_02_sdg_lens`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The SDG lens</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An article is reduced to three values: its lens codes k, the bitmask sm of the goals it touches and the list uu of mapping-induced goal sets -- goals explained by one single topic that is mapped to all of them. A goal pair whose two bits fall into one uu mask co-occurs only because of the mapping, not because of the article&#x27;s content.">
+
+.. only:: html
+
+  .. image:: /auto_examples/01_basics/images/thumb/sphx_glr_plot_03_bitmask_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/01_basics/plot_03_bitmask`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Bitmask encoding and mapping-induced links</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+BigQuery: cost model, SQL builders and the pandas twin
+------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="BigQuery bills the bytes of the columns a query reads in the partitions it touches -- not the rows that survive the filters. The cost of a design is therefore decided by its column set and by how often it scans the public table. The numbers come from free dry runs on the public table gdelt-bq.gdeltv2.gkg_partitioned (2019 volumes).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_bigquery/images/thumb/sphx_glr_plot_01_cost_model_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_bigquery/plot_01_cost_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What a scan of the Global Knowledge Graph costs</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The BigQuery side of the package is a set of SQL builders. lens_materialize_sql writes one query that scans the public table once and stores a compact table (date, tone, lens codes, countries and the two bitmasks) in your project; lens_aggregate_sql computes every statistic from that table in a two-stage design. Building SQL needs no Google account -- running it does (see gkgnet.bq.GKGSession).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_bigquery/images/thumb/sphx_glr_plot_02_sql_builders_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_bigquery/plot_02_sql_builders`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SQL builders: one scan, compact tables, long aggregates</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="gkgnet.local implements the definitions of the BigQuery pipeline in pandas. It runs on raw GKG files, on article samples and in the tests. The bundled sample (a deterministic 10 % of the SDG-coded articles of 25 November 2026) was aggregated in BigQuery with all thresholds set to one; recomputing the aggregates locally must give exactly the same rows.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_bigquery/images/thumb/sphx_glr_plot_03_pandas_twin_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_bigquery/plot_03_pandas_twin`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The pandas twin and how large a sample must be</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Attention over time: shares, weekly rhythm, anomalies, lead and lag
+-------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Daily counts of SDG-coded articles follow the production cycle of the news industry more than attention to the goals. Shares remove most of it, but not all: the composition of weekend news differs too. This example measures both profiles and removes the weekday effect multiplicatively.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_time/images/thumb/sphx_glr_plot_01_weekly_rhythm_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_time/plot_01_weekly_rhythm`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The weekly rhythm of the news</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The four goals of the water-energy-food-climate nexus (SDG 6, 7, 2 and 13) as weekday-adjusted daily shares, worldwide. The two UN climate conferences of the window are shaded: COP30 in Belem (10-21 November 2025) and COP31 in Antalya (9-20 November 2026).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_time/images/thumb/sphx_glr_plot_02_nexus_year_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_time/plot_02_nexus_year`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Water, food, energy and climate over the year</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A news event or a level shift should be judged against the recent past, not against the whole year. anomalies compares each day with the median of the preceding 28 days and scales the deviation by the median absolute deviation (MAD x 1.4826, which equals the standard deviation for normal data); days with |z| &gt;= 3.5 are flagged.">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_time/images/thumb/sphx_glr_plot_03_anomalies_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_time/plot_03_anomalies`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Robust anomalies against a trailing baseline</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If water news systematically preceded climate news, the past of the water share would help to predict the climate share beyond the climate share&#x27;s own past -- a Granger-type relation. lead_lag fits these tests for every ordered pair of goals on differenced log shares, selects the lag order by BIC and adjusts the p-values for multiple testing (Benjamini-Hochberg).">
+
+.. only:: html
+
+  .. image:: /auto_examples/03_time/images/thumb/sphx_glr_plot_04_lead_lag_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/03_time/plot_04_lead_lag`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Does attention to one goal lead another?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Interlinkages between the goals
+-------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two goals co-occur in an article when both are mentioned. When the only reason is one World Bank topic mapped to both goals, the co-occurrence is mapping-induced. The pair tables carry both the raw count n and the content-supported count n_supported; every association measure exists in both versions.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_interlinks/images/thumb/sphx_glr_plot_01_mapping_induced_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_interlinks/plot_01_mapping_induced`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How much co-occurrence does the mapping create?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The normalised pointwise mutual information (NPMI) measures how much more often two goals appear together than under independence, on a scale from -1 to 1 that does not depend on how frequent the goals are. Computed from content-supported co-occurrence it gives the interlinkage map of the news.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_interlinks/images/thumb/sphx_glr_plot_02_npmi_map_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_interlinks/plot_02_npmi_map`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The interlinkage map of the goals</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The same measures for the news that mentions a region: here Hungary against the world and the European Union. Goal networks keep the pairs above an NPMI threshold; contrast lists the pairs whose association differs most between two regions.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_interlinks/images/thumb/sphx_glr_plot_03_world_and_hungary_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_interlinks/plot_03_world_and_hungary`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The nexus in the world and in Hungary</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which goal pairs gained attention in a given month? emerging compares the rate at which a pair appears (the share of SDG-coded articles that mention both goals) with a baseline period, using a two-proportion z statistic and the log rate ratio. Here the summer of 2026 is compared with November 2025 -- May 2026.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_interlinks/images/thumb/sphx_glr_plot_04_emerging_pairs_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_interlinks/plot_04_emerging_pairs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Emerging pairs</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Countries and layers: relative attention, similar profiles, multiplex networks
+------------------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The goal profile of a unit is the vector of shares of its SDG-coded articles that mention each goal. Dividing by the world profile gives a Balassa-type relative attention index: above one, the goal is over-represented in the news about the unit.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_countries/images/thumb/sphx_glr_plot_01_relative_attention_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_countries/plot_01_relative_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Relative attention: which goals does the news about a country emphasise?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two countries are similar when the news that mentions them is distributed over the goals in the same way. Profiles are centred on the mean profile before the cosine similarity is taken, so that the similarity reflects deviations from the common pattern rather than the pattern itself.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_countries/images/thumb/sphx_glr_plot_02_similar_profiles_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_countries/plot_02_similar_profiles`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Countries with similar news profiles</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two countries are linked in a layer when articles on that goal mention both. The bundled data contain one layer for all SDG-coded news and one each for SDG 2, 6, 7 and 13. Treating them as a multiplex network, the overlap of the strongest links shows how far goals share their geography of news, and the participation coefficient how evenly a country&#x27;s links spread over the layers.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_countries/images/thumb/sphx_glr_plot_03_goal_layers_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_countries/plot_03_goal_layers`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Goal layers of the country network</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Beyond pairs: goal combinations as hypergraphs
+----------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="An article that mentions water, food and climate is one event involving three goals, not three separate links. The goal set of every article (its bitmask sm) is a hyperedge on the 17 goals, weighted by the number of articles with exactly that set.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_hypergraphs/images/thumb/sphx_glr_plot_01_goal_sets_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_hypergraphs/plot_01_goal_sets`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Goal sets as weighted hyperedges</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="A set of goals is frequent when a given share of the articles contains it, and closed when no superset has the same support. Closed itemsets summarise the frequent combinations without redundancy -- the approach of our frequent-itemset study of climate news.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_hypergraphs/images/thumb/sphx_glr_plot_02_closed_itemsets_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_hypergraphs/plot_02_closed_itemsets`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Frequent and closed itemsets of goals</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="If goal pairs combined independently into triples, the support of a triple would follow from its pairs. The Kirkwood superposition approximation predicts \hat p_{abc} = p_{ab}\,p_{ac}\,p_{bc} / (p_a\,p_b\,p_c); higher_order_gain returns the observed support divided by this prediction. Values below one mean that the three goals appear together less often than their pairwise links suggest.">
+
+.. only:: html
+
+  .. image:: /auto_examples/06_hypergraphs/images/thumb/sphx_glr_plot_03_higher_order_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/06_hypergraphs/plot_03_higher_order`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Do triples of goals compose from pairs?</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Topic networks: taxonomy-implied edges and backbones
+----------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="GDELT tags parent topics together with their children: an article tagged with Sanitation Technologies is almost always tagged with Sanitation and Water Supply and Sanitation as well. For an edge between topics a and b, the maximal confidence w / min(n_a, n_b) is close to one when one topic (almost) always implies the other. Such edges restate the taxonomy, not the news.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_topics/images/thumb/sphx_glr_plot_01_implied_edges_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_topics/plot_01_implied_edges`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Taxonomy-implied edges</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="After the implied edges are set aside, the remaining co-occurrence counts are normalised by the cosine measure w / sqrt(n_a n_b) and every topic keeps its two strongest links. The result is a small, readable network of the problems and solutions that the water news connects.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_topics/images/thumb/sphx_glr_plot_02_topic_backbone_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_topics/plot_02_topic_backbone`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A readable backbone of the water topics</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+Validation: reproduction of the 2021 tables and provenance of the data
+----------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before the package was built, the published 2019 country table of the 2021 data article (Honti et al., 2021) was re-extracted from a systematic sample of twelve days -- the 15th of every month -- and scaled by 365/12. validate.compare_totals reports the aggregate ratio, rank and log correlations and the spread of the per-country ratios.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_validation/images/thumb/sphx_glr_plot_01_reproduction_2019_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_validation/plot_01_reproduction_2019`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reproducing the 2019 country table of the 2021 package</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every bundled table comes with a manifest: the source table and window, the lens and the checksum of its mapping, the thresholds of the aggregation, the bytes scanned, SHA-256 checksums of the files and the results of the validation runs. The executed SQL is shipped with the package.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_validation/images/thumb/sphx_glr_plot_02_provenance_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_validation/plot_02_provenance`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Provenance of the bundled data</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+   :includehidden:
+
+
+   /auto_examples/01_basics/index.rst
+   /auto_examples/02_bigquery/index.rst
+   /auto_examples/03_time/index.rst
+   /auto_examples/04_interlinks/index.rst
+   /auto_examples/05_countries/index.rst
+   /auto_examples/06_hypergraphs/index.rst
+   /auto_examples/07_topics/index.rst
+   /auto_examples/08_validation/index.rst
+
+
+.. only:: html
+
+  .. container:: sphx-glr-footer sphx-glr-footer-gallery
+
+    .. container:: sphx-glr-download sphx-glr-download-python
+
+      :download:`Download all examples in Python source code: auto_examples_python.zip </auto_examples/auto_examples_python.zip>`
+
+    .. container:: sphx-glr-download sphx-glr-download-jupyter
+
+      :download:`Download all examples in Jupyter notebooks: auto_examples_jupyter.zip </auto_examples/auto_examples_jupyter.zip>`
+
+
+.. only:: html
+
+ .. rst-class:: sphx-glr-signature
+
+    `Gallery generated by Sphinx-Gallery <https://sphinx-gallery.github.io>`_

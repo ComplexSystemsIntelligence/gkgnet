@@ -1,0 +1,12 @@
+﻿gkgnet.datasets.long\_table
+===========================
+
+.. currentmodule:: gkgnet.datasets
+
+.. autofunction:: long_table
+
+.. include:: gkgnet.datasets.long_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿gkgnet.sql.daily\_series\_sql
+=============================
+
+.. currentmodule:: gkgnet.sql
+
+.. autofunction:: daily_series_sql
+
+.. include:: gkgnet.sql.daily_series_sql.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

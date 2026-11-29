@@ -1,0 +1,12 @@
+﻿gkgnet.hypergraph.coverage
+==========================
+
+.. currentmodule:: gkgnet.hypergraph
+
+.. autofunction:: coverage
+
+.. include:: gkgnet.hypergraph.coverage.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

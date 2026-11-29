@@ -1,0 +1,12 @@
+﻿gkgnet.network.to\_graph
+========================
+
+.. currentmodule:: gkgnet.network
+
+.. autofunction:: to_graph
+
+.. include:: gkgnet.network.to_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

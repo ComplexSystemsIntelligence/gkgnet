@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_05_countries:
+
+Countries and layers: relative attention, similar profiles, multiplex networks
+------------------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The goal profile of a unit is the vector of shares of its SDG-coded articles that mention each goal. Dividing by the world profile gives a Balassa-type relative attention index: above one, the goal is over-represented in the news about the unit.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_countries/images/thumb/sphx_glr_plot_01_relative_attention_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_countries/plot_01_relative_attention`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Relative attention: which goals does the news about a country emphasise?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two countries are similar when the news that mentions them is distributed over the goals in the same way. Profiles are centred on the mean profile before the cosine similarity is taken, so that the similarity reflects deviations from the common pattern rather than the pattern itself.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_countries/images/thumb/sphx_glr_plot_02_similar_profiles_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_countries/plot_02_similar_profiles`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Countries with similar news profiles</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two countries are linked in a layer when articles on that goal mention both. The bundled data contain one layer for all SDG-coded news and one each for SDG 2, 6, 7 and 13. Treating them as a multiplex network, the overlap of the strongest links shows how far goals share their geography of news, and the participation coefficient how evenly a country&#x27;s links spread over the layers.">
+
+.. only:: html
+
+  .. image:: /auto_examples/05_countries/images/thumb/sphx_glr_plot_03_goal_layers_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/05_countries/plot_03_goal_layers`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Goal layers of the country network</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/05_countries/plot_01_relative_attention
+   /auto_examples/05_countries/plot_02_similar_profiles
+   /auto_examples/05_countries/plot_03_goal_layers
+

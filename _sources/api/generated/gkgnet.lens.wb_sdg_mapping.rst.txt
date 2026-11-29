@@ -1,0 +1,12 @@
+﻿gkgnet.lens.wb\_sdg\_mapping
+============================
+
+.. currentmodule:: gkgnet.lens
+
+.. autofunction:: wb_sdg_mapping
+
+.. include:: gkgnet.lens.wb_sdg_mapping.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

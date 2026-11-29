@@ -1,0 +1,12 @@
+﻿gkgnet.reference.slim\_from\_raw
+================================
+
+.. currentmodule:: gkgnet.reference
+
+.. autofunction:: slim_from_raw
+
+.. include:: gkgnet.reference.slim_from_raw.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

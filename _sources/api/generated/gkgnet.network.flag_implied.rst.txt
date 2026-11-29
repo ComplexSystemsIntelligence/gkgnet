@@ -1,0 +1,12 @@
+﻿gkgnet.network.flag\_implied
+============================
+
+.. currentmodule:: gkgnet.network
+
+.. autofunction:: flag_implied
+
+.. include:: gkgnet.network.flag_implied.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

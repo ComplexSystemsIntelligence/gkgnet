@@ -1,0 +1,12 @@
+﻿gkgnet.datasets.daily
+=====================
+
+.. currentmodule:: gkgnet.datasets
+
+.. autofunction:: daily
+
+.. include:: gkgnet.datasets.daily.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

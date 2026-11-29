@@ -1,0 +1,12 @@
+﻿gkgnet.taxonomy.wb\_labels
+==========================
+
+.. currentmodule:: gkgnet.taxonomy
+
+.. autofunction:: wb_labels
+
+.. include:: gkgnet.taxonomy.wb_labels.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

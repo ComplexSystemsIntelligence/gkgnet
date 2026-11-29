@@ -1,0 +1,102 @@
+
+
+.. _sphx_glr_auto_examples_04_interlinks:
+
+Interlinkages between the goals
+-------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Two goals co-occur in an article when both are mentioned. When the only reason is one World Bank topic mapped to both goals, the co-occurrence is mapping-induced. The pair tables carry both the raw count n and the content-supported count n_supported; every association measure exists in both versions.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_interlinks/images/thumb/sphx_glr_plot_01_mapping_induced_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_interlinks/plot_01_mapping_induced`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">How much co-occurrence does the mapping create?</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The normalised pointwise mutual information (NPMI) measures how much more often two goals appear together than under independence, on a scale from -1 to 1 that does not depend on how frequent the goals are. Computed from content-supported co-occurrence it gives the interlinkage map of the news.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_interlinks/images/thumb/sphx_glr_plot_02_npmi_map_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_interlinks/plot_02_npmi_map`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The interlinkage map of the goals</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The same measures for the news that mentions a region: here Hungary against the world and the European Union. Goal networks keep the pairs above an NPMI threshold; contrast lists the pairs whose association differs most between two regions.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_interlinks/images/thumb/sphx_glr_plot_03_world_and_hungary_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_interlinks/plot_03_world_and_hungary`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The nexus in the world and in Hungary</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Which goal pairs gained attention in a given month? emerging compares the rate at which a pair appears (the share of SDG-coded articles that mention both goals) with a baseline period, using a two-proportion z statistic and the log rate ratio. Here the summer of 2026 is compared with November 2025 -- May 2026.">
+
+.. only:: html
+
+  .. image:: /auto_examples/04_interlinks/images/thumb/sphx_glr_plot_04_emerging_pairs_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/04_interlinks/plot_04_emerging_pairs`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Emerging pairs</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/04_interlinks/plot_01_mapping_induced
+   /auto_examples/04_interlinks/plot_02_npmi_map
+   /auto_examples/04_interlinks/plot_03_world_and_hungary
+   /auto_examples/04_interlinks/plot_04_emerging_pairs
+

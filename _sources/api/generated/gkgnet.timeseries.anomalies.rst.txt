@@ -1,0 +1,12 @@
+﻿gkgnet.timeseries.anomalies
+===========================
+
+.. currentmodule:: gkgnet.timeseries
+
+.. autofunction:: anomalies
+
+.. include:: gkgnet.timeseries.anomalies.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿gkgnet.taxonomy.load\_wb\_sdg
+=============================
+
+.. currentmodule:: gkgnet.taxonomy
+
+.. autofunction:: load_wb_sdg
+
+.. include:: gkgnet.taxonomy.load_wb_sdg.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

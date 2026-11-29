@@ -1,0 +1,12 @@
+﻿gkgnet.lens.sdg\_lens
+=====================
+
+.. currentmodule:: gkgnet.lens
+
+.. autofunction:: sdg_lens
+
+.. include:: gkgnet.lens.sdg_lens.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿gkgnet.sql.partition\_filter
+============================
+
+.. currentmodule:: gkgnet.sql
+
+.. autofunction:: partition_filter
+
+.. include:: gkgnet.sql.partition_filter.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

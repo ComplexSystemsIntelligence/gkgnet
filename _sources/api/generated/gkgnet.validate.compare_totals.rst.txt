@@ -1,0 +1,12 @@
+﻿gkgnet.validate.compare\_totals
+===============================
+
+.. currentmodule:: gkgnet.validate
+
+.. autofunction:: compare_totals
+
+.. include:: gkgnet.validate.compare_totals.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>10 Topic networks and taxonomy-implied edges · Networks of News Attention in Python</title>
+<meta name="description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor, Gergely Honti, Viktor Sebestyén" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/gkgnet/book/10-topic-networks-and-taxonomy-implied.html" />
+<meta property="og:title" content="10 Topic networks and taxonomy-implied edges · Networks of News Attention in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/gkgnet/book/10-topic-networks-and-taxonomy-implied.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/gkgnet/book/cover.png" />
+<meta property="og:description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Networks of News Attention in Python</b><small>Monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph. The gkgnet toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../gkgnet-book.pdf'>PDF</a><a href='../gkgnet-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-news-attention-as-a-sustainability.html'><span class='num'>1</span>News attention as a sustainability signal</a></li><li><a href='02-the-global-knowledge-graph-on.html'><span class='num'>2</span>The Global Knowledge Graph on BigQuery</a></li><li><a href='03-lenses-from-thousands-of-themes.html'><span class='num'>3</span>Lenses: from thousands of themes to a few goals</a></li><li><a href='04-where-the-news-is-about.html'><span class='num'>4</span>Where the news is about: locations and regions</a></li><li><a href='05-the-pipeline-one-scan-compact.html'><span class='num'>5</span>The pipeline: one scan, compact tables, verified aggregates</a></li><li><a href='06-attention-over-time.html'><span class='num'>6</span>Attention over time</a></li><li><a href='07-interlinkages-between-the-goals.html'><span class='num'>7</span>Interlinkages between the goals</a></li><li><a href='08-countries-and-layers.html'><span class='num'>8</span>Countries and layers</a></li><li><a href='09-beyond-pairs-goal-combinations-as.html'><span class='num'>9</span>Beyond pairs: goal combinations as hypergraphs</a></li><li class='current'><a href='10-topic-networks-and-taxonomy-implied.html'><span class='num'>10</span>Topic networks and taxonomy-implied edges</a></li><li><a href='11-validity-reproduction-and-limits.html'><span class='num'>11</span>Validity, reproduction and limits</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplestopicsplottopicbackbonepy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="topic-networks-and-taxonomyimplied-edges"><span class="titlemark">Chapter 10</span><br/> <a id="x12-5500010"></a>Topic networks and taxonomy-implied edges</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   Below the goals lie the World Bank topics. Topic co-occurrence networks
+show how the problems and solutions of a goal are connected in the news,
+but many of their strongest edges restate the taxonomy: a parent topic
+is tagged whenever one of its children is. This chapter shows how to
+detect such edges, how much of a network they account for, and how to
+extract a readable backbone from the rest, with water (SDG 6) as the
+example.
+</p>
+</div>
+<h3 class="sectionHead" id="implied-edges"><span class="titlemark">10.1   </span> <a id="x12-5600010.1"></a>Implied edges</h3>
+<!-- l. 9 --><p class="noindent">GDELT tags parent topics together with their children: an article tagged with
+<span class="ec-lmri-10x-x-109">Sanitation Technologies </span>is usually also tagged with <span class="ec-lmri-10x-x-109">Sanitation </span>and with <span class="ec-lmri-10x-x-109">Water
+Supply and Sanitation </span>(fig. <a href="#taxonomyimplied-edges">10.1</a>). The co-occurrence of a child with its parent is
+then a property of the tagging, not of the article. For an edge between topics
+<!-- l. 9 --><math display="inline"><mi>a</mi></math> and
+<!-- l. 9 --><math display="inline"><mi>b</mi></math> with weight
+<!-- l. 9 --><math display="inline"><msub><mrow><mi>w</mi></mrow><mrow><mi>ab</mi></mrow></msub></math> and topic
+totals <!-- l. 9 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub></math>,
+<!-- l. 9 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>b</mi></mrow></msub></math>, the
+<span class="ec-lmri-10x-x-109">maximal confidence</span> </p><table class="equation"><tr><td>
+<!-- l. 10 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x12-56001r1"></mstyle><!-- endlabel --><msub><mrow><mi>conf</mi><!-- nolimits --></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>=</mo><mfrac><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>ab</mi></mrow></msub></mrow>
+<mrow><mi>min</mi><mo>(</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub><mo>,</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>b</mi></mrow></msub><mo>)</mo></mrow></mfrac>
+</mrow></math></td><td class="eq-no">(10.1)</td></tr></table>
+<!-- l. 12 --><p class="noindent">is the probability that the rarer topic appears together with the other; it is close to
+one when one topic (almost) always implies the other. <span class="ec-lmtt-10x-x-109">network.flag_implied </span>marks
+edges with <!-- l. 13 --><math display="inline"><mrow><msub><mrow><mi>conf</mi><!-- nolimits --></mrow><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">max</mtext></mstyle></mrow></msub><mo>≥</mo><mi>𝜃</mi></mrow></math>
+and gives their direction, from the child (the rarer topic) to the parent; two
+topics with equal totals that always appear together are indistinguishable in the
+data.
+</p>
+<figure class="figure">
+<!-- l. 16 --><p class="noindent" id="taxonomyimplied-edges"><img alt="Figure 10.1" src="main_web20x.svg"/> <a id="x12-56002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.1. </span></span><span class="content"><span class="ec-lmr-10">Taxonomy-implied edges among water topics (arrows from child to
+parent). GDELT tags a parent whenever it tags a child, so the edge from the child
+to the parent – and to the grandparent, dashed – has a maximal confidence close
+to one. Such edges are among the heaviest of the network and say nothing about
+the article.</span>
+</span></figcaption><!-- tex4ht:label?: x12-56002r1  -->
+</figure>
+<!-- l. 29 --><pre class="lstinputlisting" id="listing-29"><span class="label"><a id="x12-56003r21"></a></span><span style="color:#000000"><span class="ec-lmtt-9">edges</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= network.topic_edge_table(ds.topic_edges(), ds.topic_nodes(), codes=lens.group_codes([6]))</span> 
+</span><span class="label"><a id="x12-56004r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">edges</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= network.flag_implied(edges, threshold=0.9)</span> 
+</span><span class="label"><a id="x12-56005r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">share</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= edges.loc[edges.IMPLIED,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Weight</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/ edges.Weight.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x12-56006r24"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">len</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">edges</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">edges</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">edges</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">IMPLIED</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">implied</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">carrying"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">share</span></span><span style="color:#008662"><span class="ec-lmtt-9">:.1%}</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">of</span></span><span style="color:#008662"> <span class="ec-lmtt-9">the weight"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-56007r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">names</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ds.topic_nodes().set_index(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">code</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">name</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">str</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">strip</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x12-56008r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">edges[edges.IMPLIED].nlargest(3,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Weight</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">itertuples</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span><span style="color:#000000">   </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">child -&gt; parent</span> 
+</span><span class="label"><a id="x12-56009r27"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">child, parent = (</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">int</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">c</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">r.IMPLIES.split(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">-&gt;</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-56010r28"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">names</span></span><span style="color:#008662"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">child</span></span><span style="color:#008662"><span class="ec-lmtt-9">]}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">-&gt; {names[parent]}: {r.Weight:,}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre><p>
+   Among the 244 edges between SDG 6 topics with at least 2 000 articles in the
+bundled data, 60 have a maximal confidence of at least 0.9, and these carry
+64.5 % of the total edge weight (fig. <a href="#maximal-confidence-of-the-sdg-topic-edges">10.2</a>). The heaviest implied edges are <span class="ec-lmri-10x-x-109">Water
+Supply and Sanitation</span>, <span class="ec-lmri-10x-x-109">Agricultural Water Management </span>and <span class="ec-lmri-10x-x-109">Irrigation and
+Drainage </span>to <span class="ec-lmri-10x-x-109">Water</span>. In the 2019 pilot the same share was 63 %. The distribution
+of the maximal confidence is bimodal – a gap separates the implied edges
+at the top from the content edges below 0.5 – so the result does not
+depend on the exact threshold (fig. <a href="#implied-edge-weight-by-goal-and-threshold">10.3</a>). The share differs strongly
+between goals: 86 % of the edge weight among energy topics (SDG 7) is
+implied, 52–56 % for food and health, and about 35 % for inequality and
+climate. A network of raw counts is therefore largely a picture of the
+taxonomy.
+   </p><figure class="figure">
+<!-- l. 33 --><p class="noindent" id="maximal-confidence-of-the-sdg-topic-edges"><img alt="Figure 10.2" class="exfig" src="figures/07_topics/plot_01_implied_edges_1.png"/> <a id="x12-56013r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.2. </span></span><span class="content"><span class="ec-lmr-10">Distribution of the maximal confidence of the edges between SDG
+6                            topics,                            weighted                            by
+edge weight; edges to the right of the dashed line are taxonomy-implied. Produced
+by </span><span class="ec-lmtt-10">examples/07_topics/plot_01_implied_edges.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x12-56013r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/gkgnet/blob/gh-pages/notebooks/auto_examples/07_topics/plot_01_implied_edges.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_topics/plot_01_implied_edges.html" target="_blank" rel="noopener">Example <code>plot_01_implied_edges.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 35 --><p class="noindent" id="implied-edge-weight-by-goal-and-threshold"><img alt="Figure 10.3" class="exfig" src="figures/07_topics/plot_01_implied_edges_2.png"/> <a id="x12-56014r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.3.  </span></span><span class="content"><span class="ec-lmr-10">Share  of  the  edge  weight  classified  as  taxonomy-implied  for
+thresholds of the maximal confidence, for the six focus goals of the bundled topic
+table. Produced by </span><span class="ec-lmtt-10">examples/07_topics/plot_01_implied_edges.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x12-56014r3  -->
+</figure>
+<h3 class="sectionHead" id="a-readable-backbone"><span class="titlemark">10.2   </span> <a id="x12-5700010.2"></a>A readable backbone</h3>
+<!-- l. 39 --><p class="noindent">After the implied edges are set aside, the remaining weights are normalised by the cosine
+measure <!-- l. 39 --><math display="inline"><mrow><msub><mrow><mi>w</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>∕</mo><msqrt><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow> </msub> <msub><mrow><mi>n</mi></mrow><mrow><mi>b</mi></mrow></msub></mrow></msqrt></mrow></math>,
+which removes the advantage of frequent topics, and each topic keeps its
+<!-- l. 39 --><math display="inline"><mi>k</mi></math>
+strongest links (algorithm <a href="#x12-57002r1">10.1</a>). Unlike a global threshold, the rule keeps the
+local structure of weak topics. For larger graphs the disparity filter of <a id="x12-57001"></a>Serrano,
+Boguñá, and Vespignani [<a id="page.215"></a><a href="#X0-serrano2009pnas">34</a>] keeps the edges whose weight is significantly
+larger than a uniform distribution of the node’s strength would give, for at least
+one endpoint.
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web21x.svg"/><a id="x12-57002r1"></a><a id="x12-57003r10"></a><a id="x12-57004r1"></a><a id="x12-57005r2"></a><a id="x12-57006r3"></a><a id="x12-57007r4"></a><a id="x12-57008r5"></a><a id="x12-57009r6"></a><a id="x12-57010r7"></a>
+<!-- l. 52 --></p><pre class="lstinputlisting" id="listing-30"><span class="label"><a id="x12-57011r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">edges</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= network.topic_edge_table(ds.topic_edges(), nodes, codes=lens.group_codes([6]))</span> 
+</span><span class="label"><a id="x12-57012r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">edges</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= network.flag_implied(edges, threshold=0.9)</span> 
+</span><span class="label"><a id="x12-57013r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">kept</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= network.add_normalisations(edges[~edges.IMPLIED], n=1.0)</span> 
+</span><span class="label"><a id="x12-57014r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">bb</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= network.top_k_backbone(kept, k=2, score=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">COSINE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x12-57015r26"></a></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= nx.from_pandas_edgelist(bb,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Source</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Target</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">edge_attr=[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Weight</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">COSINE</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x12-57016r27"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">B</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">number_of_nodes</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">topics</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">B.number_of_edges(),</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">links</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+                                                                     
+
+                                                                     
+   </pre><p>
+   Figure <a href="#backbone-of-the-sdg-topics">10.4</a> shows the result for SDG 6: 31 topics and 81 links, with the large hubs
+<span class="ec-lmri-10x-x-109">Water </span>and <span class="ec-lmri-10x-x-109">Ecosystems </span>and a dense cluster of supply, sanitation, drainage, irrigation
+and wastewater topics. Keeping more links per topic adds edges quickly – 48 links for
+<!-- l. 54 --><math display="inline"><mi>k</mi><mo>=</mo><mn>1</mn></math>, 154 for
+<!-- l. 54 --><math display="inline"><mi>k</mi><mo>=</mo><mn>6</mn></math>, of 184
+non-implied edges – while the disparity filter is much sparser on this small graph, keeping
+18 links at <!-- l. 54 --><math display="inline"><mi>α</mi><mo>=</mo><mn>0.05</mn></math>
+(fig. <a href="#size-of-the-backbone">10.5</a>).
+   </p><figure class="figure">
+<!-- l. 56 --><p class="noindent" id="backbone-of-the-sdg-topics"><img alt="Figure 10.4" class="exfig" src="figures/07_topics/plot_02_topic_backbone_1.png"/> <a id="x12-57019r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.4. </span></span><span class="content"><span class="ec-lmr-10">Backbone of the SDG 6 topics: implied edges removed, two strongest
+cosine-normalised links per topic. Node size: articles mentioning the topic. Produced
+by </span><span class="ec-lmtt-10">examples/07_topics/plot_02_topic_backbone.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x12-57019r4  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/gkgnet/blob/gh-pages/notebooks/auto_examples/07_topics/plot_02_topic_backbone.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/07_topics/plot_02_topic_backbone.html" target="_blank" rel="noopener">Example <code>plot_02_topic_backbone.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 58 --><p class="noindent" id="size-of-the-backbone"><img alt="Figure 10.5" class="exfig" src="figures/07_topics/plot_02_topic_backbone_2.png"/> <a id="x12-57020r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 10.5.         </span></span><span class="content"><span class="ec-lmr-10">Number         of         links         kept         by         the
+top-</span><!-- l. 58 --><math display="inline"><mi>k</mi></math>
+<span class="ec-lmr-10">backbone  (left)  and  by  the  disparity  filter  (right);  dashed:  all  184  non-implied
+edges. Produced by </span><span class="ec-lmtt-10">examples/07_topics/plot_02_topic_backbone.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x12-57020r5  -->
+</figure>
+<div class="box hintbox">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Exporting networks</span>
+</p><!-- l. 61 --><p class="indent"> <span class="ec-lmtt-10x-x-109">network.to_graph </span>turns any edge table into a NetworkX graph with all
+columns as attributes, and <span class="ec-lmtt-10x-x-109">network.export_gexf </span>writes it for Gephi, the tool
+used in the 2021 data article. Keep the <span class="ec-lmtt-10x-x-109">IMPLIED </span>flag as an attribute rather than
+deleting the edges, so that the taxonomy remains visible as a separate
+layer.
+</p>
+</div>
+<div class="box summarybox">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Topic backbones</span>
+</p><!-- l. 65 --><p class="indent">   Restrict the topic edges to the topics of a goal and attach the topic totals.
+Flag edges whose maximal confidence reaches 0.9 as taxonomy-implied
+and set them aside: in the bundled data they carry 64.5 % of the
+edge weight among water topics and 86 % among energy topics.
+Normalise the remaining weights (cosine, Jaccard or lift) and keep the
+<!-- l. 65 --><math display="inline"><mi>k</mi></math>
+strongest links per topic, or apply the disparity filter. In <span class="ec-lmtt-10x-x-109">gkgnet</span>:
+<span class="ec-lmtt-10x-x-109">network.topic_edge_table</span>, <span class="ec-lmtt-10x-x-109">flag_implied</span>, <span class="ec-lmtt-10x-x-109">add_normalisations</span>,
+<span class="ec-lmtt-10x-x-109">top_k_backbone</span>, <span class="ec-lmtt-10x-x-109">disparity_filter</span>, <span class="ec-lmtt-10x-x-109">to_graph</span>, <span class="ec-lmtt-10x-x-109">export_gexf</span>.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch10.html"></a> </p>
+<nav class='pager'><a class='prev' href='09-beyond-pairs-goal-combinations-as.html'><small>Previous</small>Beyond pairs: goal combinations as hypergraphs</a><a class='next' href='11-validity-reproduction-and-limits.html'><small>Next</small>Validity, reproduction and limits</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x12-5600010.1'>10.1 Implied edges</a></li><li><a href='#x12-5700010.2'>10.2 A readable backbone</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 the authors, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../gkgnet-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">gkgnet</a> (MIT) · <code>pip install gkgnet</code></footer>
+</body>
+</html>

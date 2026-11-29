@@ -1,0 +1,12 @@
+﻿gkgnet.interlink.contrast
+=========================
+
+.. currentmodule:: gkgnet.interlink
+
+.. autofunction:: contrast
+
+.. include:: gkgnet.interlink.contrast.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

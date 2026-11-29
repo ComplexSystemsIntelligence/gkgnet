@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>1 News attention as a sustainability signal · Networks of News Attention in Python</title>
+<meta name="description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor, Gergely Honti, Viktor Sebestyén" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/gkgnet/book/01-news-attention-as-a-sustainability.html" />
+<meta property="og:title" content="1 News attention as a sustainability signal · Networks of News Attention in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/gkgnet/book/01-news-attention-as-a-sustainability.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/gkgnet/book/cover.png" />
+<meta property="og:description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Networks of News Attention in Python</b><small>Monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph. The gkgnet toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../gkgnet-book.pdf'>PDF</a><a href='../gkgnet-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li class='current'><a href='01-news-attention-as-a-sustainability.html'><span class='num'>1</span>News attention as a sustainability signal</a></li><li><a href='02-the-global-knowledge-graph-on.html'><span class='num'>2</span>The Global Knowledge Graph on BigQuery</a></li><li><a href='03-lenses-from-thousands-of-themes.html'><span class='num'>3</span>Lenses: from thousands of themes to a few goals</a></li><li><a href='04-where-the-news-is-about.html'><span class='num'>4</span>Where the news is about: locations and regions</a></li><li><a href='05-the-pipeline-one-scan-compact.html'><span class='num'>5</span>The pipeline: one scan, compact tables, verified aggregates</a></li><li><a href='06-attention-over-time.html'><span class='num'>6</span>Attention over time</a></li><li><a href='07-interlinkages-between-the-goals.html'><span class='num'>7</span>Interlinkages between the goals</a></li><li><a href='08-countries-and-layers.html'><span class='num'>8</span>Countries and layers</a></li><li><a href='09-beyond-pairs-goal-combinations-as.html'><span class='num'>9</span>Beyond pairs: goal combinations as hypergraphs</a></li><li><a href='10-topic-networks-and-taxonomy-implied.html'><span class='num'>10</span>Topic networks and taxonomy-implied edges</a></li><li><a href='11-validity-reproduction-and-limits.html'><span class='num'>11</span>Validity, reproduction and limits</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesbasicsplotfirstlookpy1"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="news-attention-as-a-sustainability-signal"><span class="titlemark">Chapter 1</span><br/> <a id="x3-60001"></a>News attention as a sustainability signal</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   Indicators of the Sustainable Development Goals measure outcomes; the
+news measures attention. This chapter explains why attention is worth
+measuring, how a news archive adds a fourth view to the established ways
+of studying interactions between the goals, what the GDELT Global
+Knowledge Graph records, and what changed when the 2021 scripts became a
+package. It ends with a first session on the bundled data and a map of the
+book.
+</p>
+</div>
+<h3 class="sectionHead" id="attention-is-a-resource"><span class="titlemark">1.1   </span> <a id="x3-70001.1"></a>Attention is a resource</h3>
+<!-- l. 9 --><p class="noindent">The indicators of the Sustainable Development Goals describe outcomes: access
+to safe water, emissions, undernourishment, school enrolment. They arrive
+with a delay of one or more years and say little about which problems
+societies are currently discussing. News coverage measures something
+different and complementary: the public attention a problem receives,
+the places it is associated with and the other problems it is discussed
+with.
+</p><!-- l. 11 --><p class="indent">   Attention is a scarce resource. Public arenas have a limited carrying
+capacity, and problems compete for it [<a id="x3-7001"></a><a id="page.11"></a><a href="#X0-hilgartner1988">3</a>]; issues rise into prominence
+and fade again even when the underlying conditions persist, a pattern
+first described for environmental questions as the issue-attention cycle
+[<a id="x3-7002"></a><a href="#X0-downs1972">4</a>]; and the salience that the media give to issues shapes the agenda
+of the public [<a id="x3-7003"></a><a href="#X0-mccombs1972">5</a>]. For a monitoring tool this makes attention a useful
+early signal of what is on the agenda – provided that its measurement
+is transparent about what it counts. Most of this book is about that
+proviso.
+   
+</p>
+<h3 class="sectionHead" id="four-views-of-goal-interactions"><span class="titlemark">1.2   </span> <a id="x3-80001.2"></a>Four views of goal interactions</h3>
+<!-- l. 15 --><p class="noindent">Interactions between the goals are a central question of sustainability research:
+progress towards one goal may support or hinder progress towards another, and
+policies need to know which [<a id="x3-8001"></a><a href="#X0-nilsson2016nature">6</a>, <a id="x3-8002"></a><a href="#X0-pradhan2017earthsfuture">7</a>]. Our group has studied them from three
+directions: networks of the indicators and their correlations [<a id="x3-8003"></a><a href="#X0-sebestyen2019jem">8</a>, <a id="x3-8004"></a><a href="#X0-sebestyen2019dib">9</a>], causality
+analysis of indicator time series [<a id="x3-8005"></a><a href="#X0-dorgo2018sustainability">10</a>], and text mining of the voluntary national
+reviews in which governments report on their strategies [<a id="x3-8006"></a><a href="#X0-sebestyen2020jem">11</a>]. News adds a
+fourth view (fig. <a href="#four-views-of-the-interactions-between-the-goals">1.1</a>). Two goals are linked when the same articles discuss
+them, which captures how problems are <span class="ec-lmri-10x-x-109">framed together </span>rather than
+how outcomes covary. The four views answer different questions, and
+agreement between them is informative precisely because their sources are
+independent.
+</p>
+<figure class="figure">
+<!-- l. 18 --><p class="noindent" id="four-views-of-the-interactions-between-the-goals"><img alt="Figure 1.1" src="main_web0x.svg"/>
+<a id="x3-8010r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.1. </span></span><span class="content"><span class="ec-lmr-10">Four views of the interactions between the goals. Each starts from
+a different source (top), uses a different method (middle) and answers a different
+question  (bottom).  The  news  view  of  this  book  measures  which  problems  are
+discussed together.</span>
+</span></figcaption><!-- tex4ht:label?: x3-8010r1  -->
+</figure>
+<h3 class="sectionHead" id="the-global-knowledge-graph"><span class="titlemark">1.3   </span> <a id="x3-90001.3"></a>The Global Knowledge Graph</h3>
+<!-- l. 42 --><p class="noindent">The GDELT Project monitors print, broadcast and web news worldwide
+and publishes structured records every fifteen minutes [<a id="x3-9001"></a><a id="page.15"></a><a href="#X0-leetaru2013gdelt">12</a>]. The Global
+Knowledge Graph (GKG, version 2.1) has one record per article with,
+among others, the themes detected in the text, the locations mentioned,
+persons, organisations and a tone vector [<a id="x3-9002"></a><a href="#X0-gdelt2015gkg">13</a>]. The themes include the
+World Bank topical taxonomy, with codes such as <span class="ec-lmtt-10x-x-109">WB_139_SANITATION </span>or
+<span class="ec-lmtt-10x-x-109">WB_507_ENERGY_AND_EXTRACTIVES</span>. The whole archive is a public table
+on Google BigQuery, partitioned by ingestion day, and anyone with a
+Google account can query it; the first terabyte scanned each month is free
+[<a id="x3-9003"></a><a href="#X0-bigquerypricing">14</a>].
+</p><!-- l. 44 --><p class="indent">   GDELT is not a census of the news. Its source list is large but neither
+complete nor stable, and comparisons with other news archives find substantial
+differences in scale and in the sources covered, although the geography
+of the news agrees well [<a id="x3-9004"></a><a href="#X0-kwak2016">15</a>]. Counts are therefore best read as shares
+and compared within one unit over time; chapter <a href="11-validity-reproduction-and-limits.html#validity-reproduction-and-limits">11</a> returns to these
+limits.
+   
+</p>
+<h3 class="sectionHead" id="from-the-scripts-to-a-package"><span class="titlemark">1.4   </span> <a id="x3-100001.4"></a>From the 2021 scripts to a package</h3>
+<!-- l. 48 --><p class="noindent">The 2021 data article [<a id="x3-10001"></a><a href="#X0-honti2021dib">1</a>] shipped an expert mapping of 1120 World Bank topics
+to the 17 goals, SQL scripts for the year 2019 and the resulting tables, and
+demonstrated them on SDG 6 [<a id="x3-10002"></a><a href="#X0-czvetko2021heliyon">2</a>]. Rebuilding them as a package meant turning
+every fixed choice into a parameter, and it exposed three choices that change
+results. They run through the book. </p>
+<ul class="itemize1">
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Location types. </span>A country can be “mentioned” as a country, a state or
+   a city. The published scripts keep cities outside the United States only,
+   which assigns no article at all to the United States; the published country
+                                                                     
+
+                                                                     
+   table corresponds to using every type (chapter <a href="04-where-the-news-is-about.html#where-the-news-is-about-locations-and-regions">4</a>).
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Mapping-induced links. </span>One World Bank topic may belong to several
+   goals. An article that mentions only that topic then links those goals,
+   although its content says nothing about their relation. For some pairs
+   this is close to half of all co-occurrence (chapters <a href="03-lenses-from-thousands-of-themes.html#lenses-from-thousands-of-themes-to-a-few-goals">3</a> and <a href="07-interlinkages-between-the-goals.html#interlinkages-between-the-goals">7</a>).
+   </li>
+<li class="itemize"><span class="ec-lmbx-10x-x-109">Taxonomy-implied edges. </span>GDELT tags a parent topic together with
+   its children, so the strongest edges of a topic network often restate the
+   taxonomy (chapter <a href="10-topic-networks-and-taxonomy-implied.html#topic-networks-and-taxonomyimplied-edges">10</a>).</li></ul>
+<!-- l. 55 --><p class="indent">   The package has four layers (fig. <a href="#the-layers-of-the-package">1.2</a>). The <span class="ec-lmri-10x-x-109">extraction layer </span>builds and runs
+validated SQL that scans the public table once and stores a compact table in
+the user’s project, with dry runs, byte caps and a ledger guarding the
+cost. The <span class="ec-lmri-10x-x-109">lens layer </span>maps themes to analytical groups; the SDG lens
+is bundled, and any mapping of up to 62 groups can be defined. The
+<span class="ec-lmri-10x-x-109">aggregation layer </span>produces a small number of long-format tables, either in
+BigQuery or with an equivalent pandas implementation. The <span class="ec-lmri-10x-x-109">analysis layer</span>
+contains the methods of chapters 6 to 10, and <span class="ec-lmtt-10x-x-109">gkgnet.viz </span>draws their
+results.
+</p>
+<figure class="figure">
+<!-- l. 58 --><p class="noindent" id="the-layers-of-the-package"><img alt="Figure 1.2" src="main_web1x.svg"/>
+<a id="x3-10003r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.2. </span></span><span class="content"><span class="ec-lmr-10">The layers of </span><span class="ec-lmtt-10">gkgnet</span><span class="ec-lmr-10">. A lens drives the extraction; the aggregation
+turns the compact table into long-format tables, which every analysis module reads;
+</span><span class="ec-lmtt-10">viz </span><span class="ec-lmr-10">draws the results.</span>
+</span></figcaption><!-- tex4ht:label?: x3-10003r2  -->
+</figure>
+<h3 class="sectionHead" id="a-first-session"><span class="titlemark">1.5   </span> <a id="x3-110001.5"></a>A first session</h3>
+<!-- l. 75 --><p class="noindent">The bundled data need no account. The monthly table has one
+row per month, unit (a country or a region) and goal; the goal
+<!-- l. 75 --><math display="inline"><mn>0</mn></math>
+counts every SDG-coded article of the unit, so that shares are ratios of two rows.
+The manifest records where the data come from.
+</p>
+<!-- l. 77 --><pre class="lstinputlisting" id="listing-1"><span class="label"><a id="x3-11001r22"></a></span><span style="color:#000000"><span class="ec-lmtt-9">monthly</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ds.monthly()</span> 
+</span><span class="label"><a id="x3-11002r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">info</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= ds.manifest()</span> 
+</span><span class="label"><a id="x3-11003r24"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">info</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">source</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">][</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">window</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">’</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">info</span></span><span style="color:#008662"><span class="ec-lmtt-9">["</span></span><span style="color:#008662"><span class="ec-lmtt-9">compact_table</span></span><span style="color:#008662"><span class="ec-lmtt-9">"]["</span></span><span style="color:#008662"><span class="ec-lmtt-9">articles</span></span><span style="color:#008662"><span class="ec-lmtt-9">"]:,}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">articles’</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x3-11004r25"></a></span><span style="color:#000000"><span class="ec-lmtt-9">world</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= monthly[(monthly.unit ==</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">WORLD</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"> <span class="ec-lmtt-9">&amp; (monthly.sdg == 0)]</span> 
+</span><span class="label"><a id="x3-11005r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">world</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">set_index</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">month</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">n</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">].</span></span><span style="color:#000000"><span class="ec-lmtt-9">tail</span></span><span style="color:#000000"><span class="ec-lmtt-9">(3)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre><p>
+   One function draws the monthly shares of all goals (fig. <a href="#monthly-shares-of-the-goals-worldwide">1.3</a>). Two features
+stand out and recur throughout the book. First, the goals differ strongly in level:
+two thirds of SDG-coded news touches peace, justice and institutions (SDG 16),
+but only 2–3 % gender equality (SDG 5). This reflects how broadly the topics of a
+goal are tagged as much as editorial attention (section <a href="03-lenses-from-thousands-of-themes.html#the-world-bank-taxonomy-and-the-sdg-mapping">3.1</a>), so each row is best
+read over time rather than compared with the others. Second, the rows move:
+water (SDG 6) rises from 16–17 % in the winter to 21 % in July and August
+2026, and life below water (SDG 14) and life on land (SDG 15) follow it
+(chapter <a href="06-attention-over-time.html#attention-over-time">6</a>).
+   <!-- l. 81 --></p><pre class="lstinputlisting" id="listing-2"><span class="label"><a id="x3-11008r35"></a></span><span style="color:#000000"><span class="ec-lmtt-9">viz</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">plot_share_heatmap</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">monthly</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">unit=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">WORLD</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">vmax=70,</span> 
+</span><span class="label"><a id="x3-11009r36"></a></span><span style="color:#000000">                       <span class="ec-lmtt-9">title=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Share</span></span><span style="color:#008662"> <span class="ec-lmtt-9">of SDG-coded news that mentions each goal, worldwide (%)"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 83 --><p class="noindent" id="monthly-shares-of-the-goals-worldwide"><img alt="Figure 1.3" class="exfig" src="figures/01_basics/plot_01_first_look_1.png"/> <a id="x3-11012r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 1.3.   </span></span><span class="content"><span class="ec-lmr-10">Share   of   SDG-coded   articles   that   mention   each   goal,   by
+month,  worldwide;  the  last  column  covers  1–28  November  2026.  Produced  by
+</span><span class="ec-lmtt-10">examples/01_basics/plot_01_first_look.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x3-11012r3  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/gkgnet/blob/gh-pages/notebooks/auto_examples/01_basics/plot_01_first_look.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/01_basics/plot_01_first_look.html" target="_blank" rel="noopener">Example <code>plot_01_first_look.py</code> in the gallery</a></p></figure>
+<div class="box hintbox">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Reading the shares</span>
+</p><!-- l. 86 --><p class="indent">   A share is the fraction of the <span class="ec-lmri-10x-x-109">SDG-coded </span>articles of a unit that mention
+a goal, not the fraction of all news. An article mentions 4.85 goals on
+average, so the shares of the 17 goals add up to far more than 100 %.
+Compare a goal with itself over time or across units, and compare goals with
+each other only through relative measures such as those of chapters <a href="07-interlinkages-between-the-goals.html#interlinkages-between-the-goals">7</a>
+and <a href="08-countries-and-layers.html#countries-and-layers">8</a>.
+</p>
+</div>
+<h3 class="sectionHead" id="map-of-the-book"><span class="titlemark">1.6   </span> <a id="x3-120001.6"></a>Map of the book</h3>
+<!-- l. 91 --><p class="noindent">Chapter <a href="02-the-global-knowledge-graph-on.html#the-global-knowledge-graph-on-bigquery">2</a> describes the Global Knowledge Graph on BigQuery and the cost
+model of the package. Chapter <a href="03-lenses-from-thousands-of-themes.html#lenses-from-thousands-of-themes-to-a-few-goals">3</a> introduces lenses and the bitmask encoding of
+articles, chapter <a href="04-where-the-news-is-about.html#where-the-news-is-about-locations-and-regions">4</a> the geography of mentions and chapter <a href="05-the-pipeline-one-scan-compact.html#the-pipeline-one-scan-compact-tables-verified-aggregates">5</a> the extraction
+pipeline and its verification. Chapters 6 to 10 analyse the bundled data:
+attention over time, interlinkages between the goals, countries and layers, goal
+combinations as hypergraphs, and topic networks. Chapter <a href="11-validity-reproduction-and-limits.html#validity-reproduction-and-limits">11</a> reports what
+could and could not be reproduced from 2021 and lists the limits of news-based
+monitoring.
+                                                                     
+
+                                                                     
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch1.html"></a> </p>
+<nav class='pager'><a class='prev' href='preface.html'><small>Previous</small>Preface</a><a class='next' href='02-the-global-knowledge-graph-on.html'><small>Next</small>The Global Knowledge Graph on BigQuery</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x3-70001.1'>1.1 Attention is a resource</a></li><li><a href='#x3-80001.2'>1.2 Four views of goal interactions</a></li><li><a href='#x3-90001.3'>1.3 The Global Knowledge Graph</a></li><li><a href='#x3-100001.4'>1.4 From the 2021 scripts to a package</a></li><li><a href='#x3-110001.5'>1.5 A first session</a></li><li><a href='#x3-120001.6'>1.6 Map of the book</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 the authors, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../gkgnet-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">gkgnet</a> (MIT) · <code>pip install gkgnet</code></footer>
+</body>
+</html>

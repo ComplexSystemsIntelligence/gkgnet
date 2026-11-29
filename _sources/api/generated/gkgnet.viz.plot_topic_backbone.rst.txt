@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_topic\_backbone
+================================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_topic_backbone
+
+.. include:: gkgnet.viz.plot_topic_backbone.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

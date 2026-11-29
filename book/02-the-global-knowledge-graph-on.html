@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>2 The Global Knowledge Graph on BigQuery · Networks of News Attention in Python</title>
+<meta name="description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor, Gergely Honti, Viktor Sebestyén" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/gkgnet/book/02-the-global-knowledge-graph-on.html" />
+<meta property="og:title" content="2 The Global Knowledge Graph on BigQuery · Networks of News Attention in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/gkgnet/book/02-the-global-knowledge-graph-on.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/gkgnet/book/cover.png" />
+<meta property="og:description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Networks of News Attention in Python</b><small>Monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph. The gkgnet toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../gkgnet-book.pdf'>PDF</a><a href='../gkgnet-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-news-attention-as-a-sustainability.html'><span class='num'>1</span>News attention as a sustainability signal</a></li><li class='current'><a href='02-the-global-knowledge-graph-on.html'><span class='num'>2</span>The Global Knowledge Graph on BigQuery</a></li><li><a href='03-lenses-from-thousands-of-themes.html'><span class='num'>3</span>Lenses: from thousands of themes to a few goals</a></li><li><a href='04-where-the-news-is-about.html'><span class='num'>4</span>Where the news is about: locations and regions</a></li><li><a href='05-the-pipeline-one-scan-compact.html'><span class='num'>5</span>The pipeline: one scan, compact tables, verified aggregates</a></li><li><a href='06-attention-over-time.html'><span class='num'>6</span>Attention over time</a></li><li><a href='07-interlinkages-between-the-goals.html'><span class='num'>7</span>Interlinkages between the goals</a></li><li><a href='08-countries-and-layers.html'><span class='num'>8</span>Countries and layers</a></li><li><a href='09-beyond-pairs-goal-combinations-as.html'><span class='num'>9</span>Beyond pairs: goal combinations as hypergraphs</a></li><li><a href='10-topic-networks-and-taxonomy-implied.html'><span class='num'>10</span>Topic networks and taxonomy-implied edges</a></li><li><a href='11-validity-reproduction-and-limits.html'><span class='num'>11</span>Validity, reproduction and limits</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead" id="the-global-knowledge-graph-on-bigquery"><span class="titlemark">Chapter 2</span><br/> <a id="x4-130002"></a>The Global Knowledge Graph on BigQuery</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   BigQuery bills the bytes of the columns a query reads, not the rows it
+returns, so the design of every query starts with a cost model. This chapter
+describes the public table of the Global Knowledge Graph, the measured cost of
+its columns, the consequences for the design of an analysis, the pitfalls of
+the free sandbox and the cost guard through which <span class="ec-lmtt-10x-x-109">gkgnet </span>sends every
+query.
+</p>
+</div>
+<h3 class="sectionHead" id="the-public-table"><span class="titlemark">2.1   </span> <a id="x4-140002.1"></a>The public table</h3>
+<!-- l. 9 --><p class="noindent">The GKG is published as <span class="ec-lmtt-10x-x-109">gdelt-bq.gdeltv2.gkg_partitioned</span>, with one
+partition per ingestion day addressed by the pseudo-column <span class="ec-lmtt-10x-x-109">_PARTITIONTIME</span>. A
+filter on this column prunes partitions before any byte is read; without it, every
+query scans the whole archive since 2015. The table is current: in our checks the
+newest records were less than an hour old.
+</p><!-- l. 11 --><p class="indent">   Each article has a few dozen columns, and <span class="ec-lmtt-10x-x-109">gkgnet </span>reads at most four of
+them. <span class="ec-lmtt-10x-x-109">Themes </span>holds the theme labels separated by semicolons; <span class="ec-lmtt-10x-x-109">Locations </span>holds
+location blocks of the form <span class="ec-lmtt-10x-x-109">type#name#country#adm1#lat#lon#feature</span>; <span class="ec-lmtt-10x-x-109">V2Tone</span>
+starts with the average tone of the article. The version-2 columns <span class="ec-lmtt-10x-x-109">V2Themes </span>and
+<span class="ec-lmtt-10x-x-109">V2Locations </span>add the character offsets of every mention and are two to three
+times larger. In a one-day test on 2019 data the World Bank topic sets extracted
+from the two versions differed for 28 of 203 223 articles (0.014 %) and the
+city-level location sets for 431 of 100 541 (0.4 %), so the cheaper version-1
+columns are the default.
+   
+</p>
+<h3 class="sectionHead" id="what-a-scan-costs"><span class="titlemark">2.2   </span> <a id="x4-150002.2"></a>What a scan costs</h3>
+<!-- l. 15 --><p class="noindent">BigQuery’s on-demand price is USD 6.25 per TiB scanned, and the first TiB of
+every month is free [<a id="x4-15001"></a><a id="page.25"></a><a href="#X0-bigquerypricing">14</a>]. Billing is columnar (fig. <a href="#columnar-billing-and-partition-pruning">2.1</a>): a query pays for every
+                                                                     
+
+                                                                     
+column it references, in every partition it touches, regardless of how many rows
+its <span class="ec-lmtt-10x-x-109">WHERE </span>clause keeps; a column referenced several times in one query – even in a
+self-join – is billed once. Dry runs, which report the bytes a query would read, are
+free. Table <a href="#bytes-scanned-per-column-for-the-full-year-bigquery-dry-runs-gb">2.1</a> lists the measured size of the relevant columns for the year
+2019.
+</p>
+<figure class="figure">
+<!-- l. 18 --><p class="noindent" id="columnar-billing-and-partition-pruning"><img alt="Figure 2.1" src="main_web2x.svg"/>
+<a id="x4-15002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.1. </span></span><span class="content"><span class="ec-lmr-10">Columnar billing and partition pruning. A query that reads </span><span class="ec-lmtt-10">Themes</span><span class="ec-lmr-10">,
+</span><span class="ec-lmtt-10">Locations </span><span class="ec-lmr-10">and </span><span class="ec-lmtt-10">V2Tone </span><span class="ec-lmr-10">for three days pays for these three columns in these three
+partitions (shaded), however few rows survive its filters.</span>
+</span></figcaption><!-- tex4ht:label?: x4-15002r1  -->
+</figure>
+<div class="table">
+<!-- l. 42 --><p class="indent"> </p><figure class="float" id="x4-15003r1"><span id="bytes-scanned-per-column-for-the-full-year-bigquery-dry-runs-gb"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 2.1. </span></span><span class="content"><span class="ec-lmr-10">Bytes scanned per column for the full year 2019 (BigQuery dry runs,
+GB).</span> </span></figcaption><!-- tex4ht:label?: x4-15003r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-2"><colgroup id="TBL-2-1g"><col id="TBL-2-1"/><col id="TBL-2-2"/><col id="TBL-2-3"/><col id="TBL-2-4"/><col id="TBL-2-5"/><col id="TBL-2-6"/></colgroup><tr id="TBL-2-1-"><td class="td01" id="TBL-2-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Column                   </span></td><td class="td11" id="TBL-2-1-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">GB  </span></td><td class="td11" id="TBL-2-1-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Column         </span></td><td class="td11" id="TBL-2-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">GB  </span></td><td class="td11" id="TBL-2-1-5" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">Column               </span></td><td class="td10" id="TBL-2-1-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">GB</span></td>
+</tr><tr id="TBL-2-2-"><td class="td01" id="TBL-2-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">GKGRECORDID        </span></td><td class="td11" id="TBL-2-2-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">3.1  </span></td><td class="td11" id="TBL-2-2-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">Themes      </span></td><td class="td11" id="TBL-2-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">72.4  </span></td><td class="td11" id="TBL-2-2-5" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">V2Persons       </span></td><td class="td10" id="TBL-2-2-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">7.1</span></td></tr><tr id="TBL-2-3-"><td class="td01" id="TBL-2-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">DATE </span></td><td class="td11" id="TBL-2-3-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1.2 </span></td><td class="td11" id="TBL-2-3-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">V2Themes </span></td><td class="td11" id="TBL-2-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">153.4 </span></td><td class="td11" id="TBL-2-3-5" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">V2Organizations </span></td><td class="td10" id="TBL-2-3-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">10.6</span></td>
+</tr><tr id="TBL-2-4-"><td class="td01" id="TBL-2-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">SourceCommonName   </span></td><td class="td11" id="TBL-2-4-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2.2  </span></td><td class="td11" id="TBL-2-4-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">Locations   </span></td><td class="td11" id="TBL-2-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">19.6  </span></td><td class="td11" id="TBL-2-4-5" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">AllNames        </span></td><td class="td10" id="TBL-2-4-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">32.1</span></td>
+</tr><tr id="TBL-2-5-"><td class="td01" id="TBL-2-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">DocumentIdentifier </span></td><td class="td11" id="TBL-2-5-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">14.8  </span></td><td class="td11" id="TBL-2-5-3" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">V2Locations </span></td><td class="td11" id="TBL-2-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">57.5  </span></td><td class="td11" id="TBL-2-5-5" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">Quotations      </span></td><td class="td10" id="TBL-2-5-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2.0</span></td>
+</tr><tr id="TBL-2-6-"><td class="td01" id="TBL-2-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmtt-10">V2Tone             </span></td><td class="td11" id="TBL-2-6-2" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">14.3  </span></td><td class="td11" id="TBL-2-6-3" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-2-6-4" style="text-align:right; white-space:nowrap;"> </td><td class="td11" id="TBL-2-6-5" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">GCAM            </span></td><td class="td10" id="TBL-2-6-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">1230</span></td>
+</tr></table> </div>
+</figure>
+</div>
+<!-- l. 53 --><p class="indent">   The column set of the lens pipeline (<span class="ec-lmtt-10x-x-109">Themes</span>, <span class="ec-lmtt-10x-x-109">Locations</span>, <span class="ec-lmtt-10x-x-109">V2Tone</span>) costs about
+0.2 GB per day in 2025–2026. The extraction behind the bundled data read
+79 GB for 393 days, and the two aggregation queries read 2.3 and 6.8 GB
+from the compact table; on a billed account the extraction would cost
+under half a dollar. The column set of the 2021 scripts, with the version-2
+columns and the document URL, reads about 245 GB for a year, and the
+emotion dictionary column <span class="ec-lmtt-10x-x-109">GCAM </span>alone more than a terabyte. The module
+<span class="ec-lmtt-10x-x-109">gkgnet.costs </span>turns the measurements into estimates; they use the 2019
+volumes, which are about a third higher than those of 2025, and are therefore
+conservative.
+</p>
+<!-- l. 55 --><pre class="lstinputlisting" id="listing-3"><span class="label"><a id="x4-15004r29"></a></span><span style="color:#000000"><span class="ec-lmtt-9">cols</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Themes</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">Locations</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">V2Tone</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]</span></span> 
+<span class="label"><a id="x4-15005r30"></a></span><span style="color:#000000"><span class="ec-lmtt-9">gb</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= costs.estimate_gb(cols,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2025-11-01</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-11-29</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-15006r31"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lens</span></span><span style="color:#008662"> <span class="ec-lmtt-9">columns, 393 days: {gb:.0f} GB (2019 volumes), USD {costs.usd(gb):.2f} on a billed account"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-15007r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">orig</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= costs.estimate_gb(costs.MENDELEY_COLUMNS,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2019-01-01</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2020-01-01</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x4-15008r33"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2021</span></span><span style="color:#008662"> <span class="ec-lmtt-9">column set, one year: {orig:.0f} GB"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<h3 class="sectionHead" id="designs-and-their-cost"><span class="titlemark">2.3   </span> <a id="x4-160002.3"></a>Designs and their cost</h3>
+<!-- l. 59 --><p class="noindent">Because a scan is paid by the column and the partition, the expensive part of an
+analysis is the number of times it scans the public table. The 2021 scripts ran one
+query per analysis and per topic set, each of which scanned the year again.
+Figure <a href="#scan-volume-of-four-designs">2.2</a> compares four designs for one year, 17 goals and three analyses per
+goal. Running the original scripts for every goal reads 12.5 TB, more than twelve
+months of free tier. Scanning once into a compact table and computing every
+analysis on that table reads 0.6 TB; grouping all goals into one query per
+analysis type, which the bitmask encoding of chapter <a href="03-lenses-from-thousands-of-themes.html#lenses-from-thousands-of-themes-to-a-few-goals">3</a> makes possible, reads
+0.14 TB. Figure <a href="#scan-volume-and-window-length">2.3</a> shows how the cost of one extraction grows with the
+window: a whole year of the lens columns stays well inside one month of free
+tier.
+</p>
+<figure class="figure">
+<!-- l. 61 --><p class="noindent" id="scan-volume-of-four-designs"><img alt="Figure 2.2" class="exfig" src="figures/02_bigquery/plot_01_cost_model_2.png"/> <a id="x4-16001r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.2. </span></span><span class="content"><span class="ec-lmr-10">Bytes scanned for one year (2019 volumes), 17 goals and three analyses
+per goal under four designs; the dashed line is the monthly free tier. Produced by
+</span><span class="ec-lmtt-10">examples/02_bigquery/plot_01_cost_model.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x4-16001r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/gkgnet/blob/gh-pages/notebooks/auto_examples/02_bigquery/plot_01_cost_model.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/02_bigquery/plot_01_cost_model.html" target="_blank" rel="noopener">Example <code>plot_01_cost_model.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 63 --><p class="noindent" id="scan-volume-and-window-length"><img alt="Figure 2.3" class="exfig" src="figures/02_bigquery/plot_01_cost_model_3.png"/> <a id="x4-16002r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 2.3. </span></span><span class="content"><span class="ec-lmr-10">Estimated bytes of one extraction as a function of the window, for
+the  lens  column  set  and  for  the  column  set  of  the  2021  scripts.  Produced  by
+</span><span class="ec-lmtt-10">examples/02_bigquery/plot_01_cost_model.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x4-16002r3  -->
+</figure>
+<h3 class="sectionHead" id="the-sandbox"><span class="titlemark">2.4   </span> <a id="x4-170002.4"></a>The sandbox</h3>
+<!-- l. 67 --><p class="noindent">A BigQuery sandbox needs no billing account. It offers 10 GB of storage and
+1 TiB of queries per month, and every table and partition expires 60 days
+after creation – where for a date-partitioned table the clock starts at
+the partition date. A compact table partitioned by publication date is
+therefore emptied at once when it holds older data, which happened in
+our first pilot: the table was created without error and contained no
+rows.
+</p>
+<div class="box hintbox">
+<!-- l. 69 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Cluster, do not partition, in the sandbox</span>
+</p><!-- l. 70 --><p class="indent"> <span class="ec-lmtt-10x-x-109">gkgnet </span>clusters compact tables by date (<span class="ec-lmtt-10x-x-109">CLUSTER BY d</span>) instead of
+partitioning them. Clustering keeps most of the pruning benefit – a query of one
+day of the bundled 7.3 GB compact table read 40 MB – and the expiry clock of
+a clustered table starts when the table is created. Copy results you want to keep
+out of the sandbox within 60 days; the bundled long tables are a few
+megabytes.
+</p>
+</div>
+<h3 class="sectionHead" id="the-cost-guard"><span class="titlemark">2.5   </span> <a id="x4-180002.5"></a>The cost guard</h3>
+<!-- l. 75 --><p class="noindent">Every query that <span class="ec-lmtt-10x-x-109">gkgnet </span>sends goes through a <span class="ec-lmtt-10x-x-109">GKGSession </span>(algorithm <a href="#x4-18001r1">2.1</a>). The
+session dry-runs the query, refuses it before any byte is billed if it exceeds the
+per-query cap or the remaining session budget, passes the cap to BigQuery as
+<span class="ec-lmtt-10x-x-109">maximum_bytes_billed </span>so that the server enforces it as well, writes the job to a
+ledger and caches the result as a Parquet file, so that repeating an analysis costs
+nothing.
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web3x.svg"/><a id="x4-18001r1"></a><a id="x4-18002r1"></a><a id="x4-18003r1"></a><a id="x4-18004r2"></a><a id="x4-18005r3"></a><a id="x4-18006r4"></a><a id="x4-18007r5"></a><a id="x4-18008r6"></a><a id="x4-18009r7"></a>
+</p><div class="box apibox">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmtk-10x-x-109">bq.GKGSession(project, max_gb_per_query=50, max_gb_per_session=200,
+cache_dir=None, ledger_path=None, sandbox=False)</span>
+</p><!-- l. 90 --><p class="indent"> <span class="ec-lmtt-10x-x-109">estimate_gb(sql) </span>returns the dry-run estimate; <span class="ec-lmtt-10x-x-109">query(sql) </span>runs a <span class="ec-lmtt-10x-x-109">SELECT</span>
+within the caps and returns a DataFrame; <span class="ec-lmtt-10x-x-109">execute(sql) </span>runs DDL such as the
+<span class="ec-lmtt-10x-x-109">CREATE TABLE </span>of an extraction (scripts cannot be dry-run reliably, so estimate
+the <span class="ec-lmtt-10x-x-109">SELECT </span>part first); <span class="ec-lmtt-10x-x-109">spent_gb() </span>reports the session total. Credentials come
+from the Google Cloud default (<span class="ec-lmtt-10x-x-109">gcloud auth application-default login</span>, or
+the Colab authentication).
+</p>
+</div>
+<div class="box summarybox">
+<!-- l. 93 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Cost-aware design</span>
+</p><!-- l. 94 --><p class="indent">   BigQuery bills the referenced columns of the selected partitions. Read only
+the columns the analysis needs and prefer the version-1 columns; always filter on
+<span class="ec-lmtt-10x-x-109">_PARTITIONTIME </span>and dry-run before running; scan the public table once into a
+compact table and compute every statistic from it; in the sandbox, cluster rather
+                                                                     
+
+                                                                     
+than partition; cache results locally. A twelve-month extraction with the SDG
+lens reads about 80 GB, and the analyses of this book read less than 10 GB
+more. In <span class="ec-lmtt-10x-x-109">gkgnet</span>: <span class="ec-lmtt-10x-x-109">bq.GKGSession</span>, <span class="ec-lmtt-10x-x-109">costs.estimate_gb</span>, <span class="ec-lmtt-10x-x-109">costs.scenario_table</span>,
+<span class="ec-lmtt-10x-x-109">costs.usd</span>.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch2.html"></a> </p>
+<nav class='pager'><a class='prev' href='01-news-attention-as-a-sustainability.html'><small>Previous</small>News attention as a sustainability signal</a><a class='next' href='03-lenses-from-thousands-of-themes.html'><small>Next</small>Lenses: from thousands of themes to a few goals</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x4-140002.1'>2.1 The public table</a></li><li><a href='#x4-150002.2'>2.2 What a scan costs</a></li><li><a href='#x4-160002.3'>2.3 Designs and their cost</a></li><li><a href='#x4-170002.4'>2.4 The sandbox</a></li><li><a href='#x4-180002.5'>2.5 The cost guard</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 the authors, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../gkgnet-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">gkgnet</a> (MIT) · <code>pip install gkgnet</code></footer>
+</body>
+</html>

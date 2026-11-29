@@ -1,0 +1,12 @@
+﻿gkgnet.local.aggregate
+======================
+
+.. currentmodule:: gkgnet.local
+
+.. autofunction:: aggregate
+
+.. include:: gkgnet.local.aggregate.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿gkgnet.datasets.sample\_reference
+=================================
+
+.. currentmodule:: gkgnet.datasets
+
+.. autofunction:: sample_reference
+
+.. include:: gkgnet.datasets.sample_reference.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

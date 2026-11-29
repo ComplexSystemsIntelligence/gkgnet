@@ -1,0 +1,106 @@
+
+:orphan:
+
+.. _sphx_glr_sg_execution_times:
+
+
+Computation times
+=================
+**00:22.975** total execution time for 24 files **from all galleries**:
+
+.. container::
+
+  .. raw:: html
+
+    <style scoped>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    </style>
+    <script src="https://code.jquery.com/jquery-3.7.0.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script type="text/javascript" class="init">
+    $(document).ready( function () {
+        $('table.sg-datatable').DataTable({order: [[1, 'desc']]});
+    } );
+    </script>
+
+  .. list-table::
+   :header-rows: 1
+   :class: table table-striped sg-datatable
+
+   * - Example
+     - Time
+     - Mem (MB)
+   * - :ref:`sphx_glr_auto_examples_02_bigquery_plot_03_pandas_twin.py` (``_gallery_src/02_bigquery/plot_03_pandas_twin.py``)
+     - 00:05.983
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_bigquery_plot_02_sql_builders.py` (``_gallery_src/02_bigquery/plot_02_sql_builders.py``)
+     - 00:04.292
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_interlinks_plot_04_emerging_pairs.py` (``_gallery_src/04_interlinks/plot_04_emerging_pairs.py``)
+     - 00:01.611
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_time_plot_04_lead_lag.py` (``_gallery_src/03_time/plot_04_lead_lag.py``)
+     - 00:01.509
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_countries_plot_03_goal_layers.py` (``_gallery_src/05_countries/plot_03_goal_layers.py``)
+     - 00:00.943
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_03_bitmask.py` (``_gallery_src/01_basics/plot_03_bitmask.py``)
+     - 00:00.822
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_hypergraphs_plot_02_closed_itemsets.py` (``_gallery_src/06_hypergraphs/plot_02_closed_itemsets.py``)
+     - 00:00.804
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_validation_plot_01_reproduction_2019.py` (``_gallery_src/08_validation/plot_01_reproduction_2019.py``)
+     - 00:00.795
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_countries_plot_02_similar_profiles.py` (``_gallery_src/05_countries/plot_02_similar_profiles.py``)
+     - 00:00.730
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_01_first_look.py` (``_gallery_src/01_basics/plot_01_first_look.py``)
+     - 00:00.699
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_topics_plot_02_topic_backbone.py` (``_gallery_src/07_topics/plot_02_topic_backbone.py``)
+     - 00:00.596
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_time_plot_03_anomalies.py` (``_gallery_src/03_time/plot_03_anomalies.py``)
+     - 00:00.476
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_05_countries_plot_01_relative_attention.py` (``_gallery_src/05_countries/plot_01_relative_attention.py``)
+     - 00:00.450
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_interlinks_plot_03_world_and_hungary.py` (``_gallery_src/04_interlinks/plot_03_world_and_hungary.py``)
+     - 00:00.440
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_02_bigquery_plot_01_cost_model.py` (``_gallery_src/02_bigquery/plot_01_cost_model.py``)
+     - 00:00.399
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_time_plot_01_weekly_rhythm.py` (``_gallery_src/03_time/plot_01_weekly_rhythm.py``)
+     - 00:00.343
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_interlinks_plot_01_mapping_induced.py` (``_gallery_src/04_interlinks/plot_01_mapping_induced.py``)
+     - 00:00.323
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_hypergraphs_plot_03_higher_order.py` (``_gallery_src/06_hypergraphs/plot_03_higher_order.py``)
+     - 00:00.300
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_01_basics_plot_02_sdg_lens.py` (``_gallery_src/01_basics/plot_02_sdg_lens.py``)
+     - 00:00.299
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_07_topics_plot_01_implied_edges.py` (``_gallery_src/07_topics/plot_01_implied_edges.py``)
+     - 00:00.287
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_04_interlinks_plot_02_npmi_map.py` (``_gallery_src/04_interlinks/plot_02_npmi_map.py``)
+     - 00:00.242
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_08_validation_plot_02_provenance.py` (``_gallery_src/08_validation/plot_02_provenance.py``)
+     - 00:00.233
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_03_time_plot_02_nexus_year.py` (``_gallery_src/03_time/plot_02_nexus_year.py``)
+     - 00:00.201
+     - 0.0
+   * - :ref:`sphx_glr_auto_examples_06_hypergraphs_plot_01_goal_sets.py` (``_gallery_src/06_hypergraphs/plot_01_goal_sets.py``)
+     - 00:00.199
+     - 0.0
