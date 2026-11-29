@@ -6,7 +6,7 @@ export GKGNET_FONTS := $(CURDIR)/book/fonts
 test:      ; $(PY) -m pytest -q
 figures:   ; cd docs/figures && $(PY) make_figures.py
 gallery:   ; cd docs/gallery && $(PY) make_interactive.py
-book:      ; cd book && ./build.sh && cp gkgnet-book.pdf gkgnet-book.epub ../docs/_static/
+book:      ; cd book && ./build.sh && cp gkgnet-book.pdf gkgnet-book.epub ../docs/_extra/
 docs:      ; sphinx-build -b html docs docs/_build/html
 notebooks: ; $(PY) scripts/make_notebooks.py --execute
 all: test figures gallery book docs

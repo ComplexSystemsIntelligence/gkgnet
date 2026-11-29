@@ -11,7 +11,7 @@ hypergraphs of goal combinations. Every BigQuery computation has a pandas twin, 
 verified against each other on real data.
 
 ```bash
-pip install gkgnet            # analysis of the bundled data, raw GKG files
+pip install gkgnet              # analysis of the bundled data, raw GKG files
 pip install "gkgnet[bigquery]"  # + cost-guarded BigQuery pipeline
 ```
 
@@ -25,9 +25,9 @@ t.sort_values("npmi_sup", ascending=False).head()
 
 - **Fresh data**: 79.9 million SDG-coded articles, 1 November 2025 – 28 November 2026, extracted on
   29 November 2026 inside the BigQuery free tier ([data description](data.md)).
-- **The book** *News attention networks with gkgnet* — [web edition](book/index.md), PDF and EPUB.
+- **The book** *News attention networks with gkgnet* — [web edition](book/index.md), [PDF](gkgnet-book.pdf) and [EPUB](gkgnet-book.epub).
 - **Interactive gallery** of the case studies ([gallery](gallery/index.md)).
-- **API reference** ([api](api.md)).
+- **API reference** ([api](api.md)) · source on [GitHub](https://github.com/ComplexSystemsIntelligence/gkgnet) · [PyPI](https://pypi.org/project/gkgnet/) · DOI [10.5281/zenodo.24648015](https://doi.org/10.5281/zenodo.24648015).
 
 ![Goal networks, world and Hungary](_static/figures/fig_networks_world_hu.png)
 

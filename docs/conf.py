@@ -19,6 +19,7 @@ autodoc_typehints = "description"
 html_theme = "furo"
 html_title = f"gkgnet {release}"
 html_static_path = ["_static"]
+html_extra_path = ["_extra"]          # book PDF/EPUB at the site root
 html_css_files = ["pe.css"]
 html_favicon = None
 html_theme_options = {

@@ -4,6 +4,7 @@
 [![PyPI](https://img.shields.io/pypi/v/gkgnet.svg)](https://pypi.org/project/gkgnet/)
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/gkgnet/)
 [![book](https://img.shields.io/badge/book-PDF%20%C2%B7%20EPUB%20%C2%B7%20web-D55E00)](https://complexsystemsintelligence.github.io/gkgnet/book/index.html)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24648015.svg)](https://doi.org/10.5281/zenodo.24648015)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
 **Networks of news attention from the GDELT Global Knowledge Graph on Google BigQuery.**
@@ -27,6 +28,8 @@ computation has a pandas twin, verified against BigQuery on real data.
 pip install gkgnet                  # analysis, bundled data, raw GKG files
 pip install "gkgnet[bigquery]"      # + BigQuery pipeline
 ```
+
+Cite as: Abonyi, J., Czvetkó, T., Ficsor, A., Honti, G., Sebestyén, V. (2026). *gkgnet: networks of news attention from the GDELT Global Knowledge Graph*, version 1.0. Zenodo. https://doi.org/10.5281/zenodo.24648015
 
 ```python
 from gkgnet import datasets as ds, interlink

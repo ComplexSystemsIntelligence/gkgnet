@@ -21,7 +21,7 @@ for c in CH:
     pages.append(c)
 index = ["# The book (web edition)", "",
          "*News attention networks with gkgnet* — János Abonyi, Tímea Czvetkó, Attila Ficsor, Gergely Honti, "
-         "Viktor Sebestyén. Download the [PDF](../_static/gkgnet-book.pdf) or the [EPUB](../_static/gkgnet-book.epub) edition; "
+         "Viktor Sebestyén. Download the [PDF](../gkgnet-book.pdf) or the [EPUB](../gkgnet-book.epub) edition; "
          "all three editions are built from the same LaTeX source.", "",
          "```{toctree}", ":maxdepth: 1", ""] + pages + ["```", ""]
 (OUT / "index.md").write_text("\n".join(index), encoding="utf-8")
