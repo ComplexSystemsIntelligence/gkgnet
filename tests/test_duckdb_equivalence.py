@@ -24,11 +24,12 @@ def _to_duck(q):
 @pytest.fixture(scope="module")
 def con(slim, raw_gkg):
     c = duckdb.connect()
+    c.execute("SET TimeZone='UTC'")
     c.execute("CREATE TABLE gkg_slim (id VARCHAR, d DATE, tone DOUBLE, wb INTEGER[], loc STRUCT(t INTEGER, cc VARCHAR)[])")
     c.executemany("INSERT INTO gkg_slim VALUES (?,?,?,?,?)",
                   [(r.id, r.d, r.tone, list(r.wb), [{"t": t, "cc": cc} for t, cc in r.loc]) for r in slim.itertuples()])
     raw = raw_gkg.copy()
-    raw["_PARTITIONTIME"] = pd.Timestamp("2019-06-15")
+    raw["_PARTITIONTIME"] = pd.Timestamp("2019-06-15", tz="UTC")   # TIMESTAMPTZ, as BigQuery TIMESTAMP
     c.register("raw_df", raw)
     c.execute("CREATE TABLE gkg_raw AS SELECT * FROM raw_df")
     return c
