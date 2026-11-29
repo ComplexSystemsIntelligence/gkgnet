@@ -6,10 +6,11 @@ the SDG mapping and the GDELT Project:
 
    J. Abonyi, T. Czvetkó, A. Ficsor, G. Honti, V. Sebestyén, *gkgnet: networks of news attention
    from the GDELT Global Knowledge Graph*, 2026. Zenodo,
-   `doi:10.5281/zenodo.24648015 <https://doi.org/10.5281/zenodo.24648015>`__.
+   `doi:10.5281/zenodo.24648014 <https://doi.org/10.5281/zenodo.24648014>`__.
 
-The DOI `10.5281/zenodo.24648015 <https://doi.org/10.5281/zenodo.24648015>`__ always resolves to the
-latest version. The book is
+The DOI `10.5281/zenodo.24648014 <https://doi.org/10.5281/zenodo.24648014>`__ covers all versions and
+always resolves to the latest one; version 1.1 has its own DOI,
+`10.5281/zenodo.24652862 <https://doi.org/10.5281/zenodo.24652862>`__. The book is
 
    J. Abonyi, T. Czvetkó, A. Ficsor, G. Honti, V. Sebestyén, *Networks of News Attention in Python:
    Monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph. The gkgnet

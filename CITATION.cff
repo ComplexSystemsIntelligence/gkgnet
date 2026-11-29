@@ -4,7 +4,7 @@ title: "gkgnet: networks of news attention from the GDELT Global Knowledge Graph
 version: "1.1"
 date-released: 2026-11-29
 license: MIT
-doi: "10.5281/zenodo.24648015"
+doi: "10.5281/zenodo.24648014"
 repository-code: "https://github.com/ComplexSystemsIntelligence/gkgnet"
 url: "https://complexsystemsintelligence.github.io/gkgnet/"
 keywords: [GDELT, GKG, BigQuery, news analytics, sustainable development goals, network science, hypergraph]

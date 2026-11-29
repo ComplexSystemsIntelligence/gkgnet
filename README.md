@@ -6,7 +6,7 @@
 [![docs](https://img.shields.io/badge/docs-gallery%20%2B%20API-285780)](https://complexsystemsintelligence.github.io/gkgnet)
 [![book](https://img.shields.io/badge/book-PDF%20%C2%B7%20EPUB%20%C2%B7%20web-D55E00)](https://complexsystemsintelligence.github.io/gkgnet/book.html)
 [![PyPI](https://img.shields.io/pypi/v/gkgnet.svg)](https://pypi.org/project/gkgnet/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24648015.svg)](https://doi.org/10.5281/zenodo.24648015)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24648014.svg)](https://doi.org/10.5281/zenodo.24648014)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](https://github.com/ComplexSystemsIntelligence/gkgnet/blob/main/LICENSE)
 
 **gkgnet** turns the GDELT Global Knowledge Graph — the world's online news, tagged
@@ -76,7 +76,7 @@ print(s.estimate_gb(q))            # free dry run: about 79 GB
 
 J. Abonyi, T. Czvetkó, A. Ficsor, G. Honti, V. Sebestyén, *gkgnet: networks of news
 attention from the GDELT Global Knowledge Graph*, 2026. Zenodo,
-[doi:10.5281/zenodo.24648015](https://doi.org/10.5281/zenodo.24648015) (all versions) —
+[doi:10.5281/zenodo.24648014](https://doi.org/10.5281/zenodo.24648014) (all versions) —
 together with the data article of the mapping: G. Honti, T. Czvetkó, V. Sebestyén,
 J. Abonyi, *Data in Brief* 36 (2021) 106978,
 [doi:10.1016/j.dib.2021.106978](https://doi.org/10.1016/j.dib.2021.106978). See
