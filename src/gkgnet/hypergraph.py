@@ -20,13 +20,18 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
+__all__ = ["from_sets", "coverage", "incidence", "supports", "closed", "size_distribution", "clique_expansion",
+           "higher_order_gain"]
+
 
 def from_sets(sets: pd.DataFrame, region: str = "WORLD") -> pd.DataFrame:
+    """Weighted hyperedges of one region: columns ``sdgs, size, n, tone``, largest first."""
     s = sets[sets["region"] == region][["sdgs", "size", "n", "tone"]].copy()
     return s.sort_values("n", ascending=False).reset_index(drop=True)
 
 
 def coverage(sets: pd.DataFrame, total: int, region: str = "WORLD") -> float:
+    """Share of ``total`` articles represented by the retained goal sets of ``region``."""
     return float(sets.loc[sets["region"] == region, "n"].sum()) / float(total)
 
 
@@ -80,6 +85,7 @@ def closed(sup: pd.DataFrame, tol: float = 1e-12) -> pd.DataFrame:
 
 
 def size_distribution(hyper: pd.DataFrame) -> pd.Series:
+    """Share of articles by the number of goals they mention (hyperedge size)."""
     return hyper.groupby("size")["n"].sum() / hyper["n"].sum()
 
 

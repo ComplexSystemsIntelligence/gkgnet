@@ -1,77 +1,95 @@
 \chapter{The Global Knowledge Graph on BigQuery}\label{ch:bigquery}
 
-\roadmap{BigQuery bills by the bytes of the columns a query reads, so the design of every query
-starts with a cost model. This chapter describes the public GKG table, the measured cost of its
-columns, the limits of the free sandbox and the cost guard of \texttt{gkgnet}.}
+\begin{roadmap}
+BigQuery bills the bytes of the columns a query reads, not the rows it returns, so the design of every query starts with a cost model. This chapter describes the public table of the Global Knowledge Graph, the measured cost of its columns, the consequences for the design of an analysis, the pitfalls of the free sandbox and the cost guard through which \code{gkgnet} sends every query.
+\end{roadmap}
 
-\section{The public table}
-The GKG is published as \texttt{gdelt-bq.gdeltv2.gkg\_partitioned}, with one partition per ingestion
-day addressed by the pseudo-column \texttt{\_PARTITIONTIME}. A filter on this column prunes
-partitions before any byte is read; without it every query scans the whole history. The table is
-current: in our checks the newest records were less than an hour old.
+\section{The public table}\label{sec:bq:table}
 
-Each article has a few dozen columns. \texttt{gkgnet} reads at most four of them. \texttt{Themes}
-holds the theme labels separated by semicolons; \texttt{Locations} holds location blocks of the form
-\texttt{type\#name\#country\#adm1\#lat\#lon\#feature}; \texttt{V2Tone} starts with the average
-tone of the article. The version-2 columns (\texttt{V2Themes}, \texttt{V2Locations}) add character
-offsets and are about twice as large. In a one-day test on 2019 data the theme sets extracted from
-the two versions differed for 0.014\% of articles and the city-level location sets for 0.4\%, so
-the cheaper version-1 columns are the default.
+The GKG is published as \code{gdelt-bq.gdeltv2.gkg\_partitioned}, with one partition per ingestion day addressed by the pseudo-column \code{\_PARTITIONTIME}. A filter on this column prunes partitions before any byte is read; without it, every query scans the whole archive since 2015. The table is current: in our checks the newest records were less than an hour old.
 
-\section{What a scan costs}
-BigQuery's on-demand price is USD 6.25 per TiB scanned, and the first TiB of every month is free
-\citep{bigquerypricing}. A column referenced several times in one query is billed once. Dry runs,
-which report the bytes a query would read, are free. Table~\ref{tab:columns} lists the measured size
-of the relevant columns for 2019; the column set used for the SDG lens (\texttt{Themes},
-\texttt{Locations}, \texttt{V2Tone}) costs about 0.19~GB per day in 2025--2026.
+Each article has a few dozen columns, and \code{gkgnet} reads at most four of them. \code{Themes} holds the theme labels separated by semicolons; \code{Locations} holds location blocks of the form \code{type\#name\#country\#adm1\#lat\#lon\#feature}; \code{V2Tone} starts with the average tone of the article. The version-2 columns \code{V2Themes} and \code{V2Locations} add the character offsets of every mention and are two to three times larger. In a one-day test on 2019 data the World Bank topic sets extracted from the two versions differed for 28 of 203\,223 articles (0.014\,\%) and the city-level location sets for 431 of 100\,541 (0.4\,\%), so the cheaper version-1 columns are the default.
 
-\begin{table}[ht]\centering\small
-\caption{Bytes scanned per column for the full year 2019 (BigQuery dry runs).}\label{tab:columns}
-\begin{tabular}{lrlr}\toprule
-Column & GB & Column & GB\\\midrule
-GKGRECORDID & 3.1 & Themes & 72.4\\
-DATE & 1.2 & V2Themes & 153.4\\
-SourceCommonName & 2.2 & Locations & 19.6\\
-DocumentIdentifier & 14.8 & V2Locations & 57.5\\
-V2Tone & 14.3 & GCAM & 1230\\\bottomrule
+\section{What a scan costs}\label{sec:bq:cost}
+
+BigQuery's on-demand price is USD 6.25 per TiB scanned, and the first TiB of every month is free \cite{bigquerypricing}. Billing is columnar (\cref{fig:bq:billing}): a query pays for every column it references, in every partition it touches, regardless of how many rows its \code{WHERE} clause keeps; a column referenced several times in one query -- even in a self-join -- is billed once. Dry runs, which report the bytes a query would read, are free. \Cref{tab:bq:columns} lists the measured size of the relevant columns for the year 2019.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=0.8cm, y=1cm]
+  \foreach \c/\w/\lab [count=\i] in {0/0.8/ID, 0.8/2.6/Themes, 3.4/2.2/V2Themes, 5.6/1.3/Locations, 6.9/1.0/V2Tone, 7.9/2.6/GCAM} {
+    \node[font=\scriptsize\ttfamily, rotate=30, anchor=south west, inner sep=1pt] at (\c+0.15, 3.05) {\lab};
+  }
+  \foreach \r in {0,...,5} {
+    \foreach \c/\w in {0/0.8, 0.8/2.6, 3.4/2.2, 5.6/1.3, 6.9/1.0, 7.9/2.6} {
+      \draw[fcgray!60, fill=white] (\c, 2.5-\r*0.5) rectangle (\c+\w, 3.0-\r*0.5);
+    }
+  }
+  % billed: Themes, Locations, V2Tone in partitions 2..4
+  \foreach \r in {2,3,4} {
+    \foreach \c/\w in {0.8/2.6, 5.6/1.3, 6.9/1.0} {
+      \fill[fcverm!25] (\c, 2.5-\r*0.5) rectangle (\c+\w, 3.0-\r*0.5);
+      \draw[fcverm!70!black] (\c, 2.5-\r*0.5) rectangle (\c+\w, 3.0-\r*0.5);
+    }
+  }
+  \foreach \r/\d in {0/day 1, 1/day 2, 2/day 3, 3/day 4, 4/day 5, 5/day 6} \node[font=\scriptsize, anchor=east, text=fcgray] at (-0.1, 2.75-\r*0.5) {\d};
+  \draw[decorate, decoration={brace, amplitude=4pt}, thick, fcbrand] (10.65, 1.5) -- (10.65, 0.0);
+  \node[font=\footnotesize, align=left, anchor=west, text=fcbrand] at (10.8, 0.75) {pruned by\\\code{\_PARTITIONTIME}};
+  \node[font=\footnotesize, align=center, text=fcverm!80!black] at (4.0, -0.75) {billed: the referenced columns of the selected partitions,\\whatever the \code{WHERE} clause keeps};
+\end{tikzpicture}
+\caption[Columnar billing and partition pruning]{Columnar billing and partition pruning. A query that reads \code{Themes}, \code{Locations} and \code{V2Tone} for three days pays for these three columns in these three partitions (shaded), however few rows survive its filters.}\label{fig:bq:billing}
+\end{figure}
+
+\begin{table}[htbp]\centering\small
+\caption{Bytes scanned per column for the full year 2019 (BigQuery dry runs, GB).}\label{tab:bq:columns}
+\begin{tabular}{@{}lrlrlr@{}}\toprule
+Column & GB & Column & GB & Column & GB\\\midrule
+\code{GKGRECORDID} & 3.1 & \code{Themes} & 72.4 & \code{V2Persons} & 7.1\\
+\code{DATE} & 1.2 & \code{V2Themes} & 153.4 & \code{V2Organizations} & 10.6\\
+\code{SourceCommonName} & 2.2 & \code{Locations} & 19.6 & \code{AllNames} & 32.1\\
+\code{DocumentIdentifier} & 14.8 & \code{V2Locations} & 57.5 & \code{Quotations} & 2.0\\
+\code{V2Tone} & 14.3 & & & \code{GCAM} & 1230\\\bottomrule
 \end{tabular}\end{table}
 
-The extraction behind the bundled data read 79~GB for 393 days, and the two aggregation queries
-read 2.3 and 6.8~GB from the compact table. The whole pipeline, including test runs, stayed far
-below the free terabyte; on a billed account the extraction would cost about USD~0.48. The original
-2021 column set, with the version-2 columns and the document URL, would read about 245~GB for a
-year, and the emotion dictionary column \texttt{GCAM} alone more than a terabyte.
+The column set of the lens pipeline (\code{Themes}, \code{Locations}, \code{V2Tone}) costs about 0.2~GB per day in 2025--2026. The extraction behind the bundled data read 79~GB for 393 days, and the two aggregation queries read 2.3 and 6.8~GB from the compact table; on a billed account the extraction would cost under half a dollar. The column set of the 2021 scripts, with the version-2 columns and the document URL, reads about 245~GB for a year, and the emotion dictionary column \code{GCAM} alone more than a terabyte. The module \code{gkgnet.costs} turns the measurements into estimates; they use the 2019 volumes, which are about a third higher than those of 2025, and are therefore conservative.
 
-\section{The sandbox}
-A BigQuery sandbox needs no billing account. It allows 10~GB of storage, and every table and
-partition expires 60 days after creation, where for a date-partitioned table the clock starts at
-the partition date. A compact table partitioned by publication date is therefore emptied at once
-when it holds older data, which happened in our first pilot. \texttt{gkgnet} clusters compact tables
-by date instead of partitioning them. Clustering keeps the pruning benefit: a query of one day of
-the bundled 7.3~GB table read 40~MB.
+\pysnippet{examples/02_bigquery/plot_01_cost_model.py}{estimate}
 
-\section{The cost guard}
-Every query that \texttt{gkgnet} sends goes through \texttt{GKGSession}. The session first runs a
-dry run, refuses queries above a per-query or per-session cap, passes the cap to BigQuery as
-\texttt{maximum\_bytes\_billed} so that the server enforces it as well, writes each job to a ledger and
-caches results as Parquet files, so that repeated analyses cost nothing.
+\section{Designs and their cost}\label{sec:bq:designs}
 
-\begin{verbatim}
-from gkgnet import bq, sql, sdg_lens
+Because a scan is paid by the column and the partition, the expensive part of an analysis is the number of times it scans the public table. The 2021 scripts ran one query per analysis and per topic set, each of which scanned the year again. \Cref{fig:bq:scenarios} compares four designs for one year, 17 goals and three analyses per goal. Running the original scripts for every goal reads 12.5~TB, more than twelve months of free tier. Scanning once into a compact table and computing every analysis on that table reads 0.6~TB; grouping all goals into one query per analysis type, which the bitmask encoding of \cref{ch:lenses} makes possible, reads 0.14~TB. \Cref{fig:bq:window} shows how the cost of one extraction grows with the window: a whole year of the lens columns stays well inside one month of free tier.
 
-s = bq.GKGSession(project="my-project", max_gb_per_query=100)
-q = sql.lens_materialize_sql("my-project.gkg.sdg_2026", sdg_lens(),
-                             "2025-11-01", "2026-11-29")
-print(s.estimate_gb(q))       # free dry run
-s.execute(q)                   # one scan, ~79 GB
-\end{verbatim}
+\exfig{02_bigquery/plot_01_cost_model_2}[Scan volume of four designs]{Bytes scanned for one year (2019 volumes), 17 goals and three analyses per goal under four designs; the dashed line is the monthly free tier. Produced by \code{examples/02\_bigquery/plot\_01\_cost\_model.py}.}{bq:scenarios}
 
-\begin{methodbox}{Method summary: cost-aware design}
-\begin{enumerate}
-\item Read only the columns the analysis needs; prefer version-1 columns.
-\item Always filter on \texttt{\_PARTITIONTIME}; dry-run before running.
-\item Scan the public table once and store a compact table in your project.
-\item Cluster (do not partition) compact tables in the sandbox.
-\item Compute every statistic from the compact table, cache results locally.
-\end{enumerate}
-\end{methodbox}
+\exfig[0.72\textwidth]{02_bigquery/plot_01_cost_model_3}[Scan volume and window length]{Estimated bytes of one extraction as a function of the window, for the lens column set and for the column set of the 2021 scripts. Produced by \code{examples/02\_bigquery/plot\_01\_cost\_model.py}.}{bq:window}
+
+\section{The sandbox}\label{sec:bq:sandbox}
+
+A BigQuery sandbox needs no billing account. It offers 10~GB of storage and 1~TiB of queries per month, and every table and partition expires 60 days after creation -- where for a date-partitioned table the clock starts at the partition date. A compact table partitioned by publication date is therefore emptied at once when it holds older data, which happened in our first pilot: the table was created without error and contained no rows.
+
+\begin{hintbox}{Cluster, do not partition, in the sandbox}
+\code{gkgnet} clusters compact tables by date (\code{CLUSTER BY d}) instead of partitioning them. Clustering keeps most of the pruning benefit -- a query of one day of the bundled 7.3~GB compact table read 40~MB -- and the expiry clock of a clustered table starts when the table is created. Copy results you want to keep out of the sandbox within 60 days; the bundled long tables are a few megabytes.
+\end{hintbox}
+
+\section{The cost guard}\label{sec:bq:guard}
+
+Every query that \code{gkgnet} sends goes through a \code{GKGSession} (\cref{alg:bq:guard}). The session dry-runs the query, refuses it before any byte is billed if it exceeds the per-query cap or the remaining session budget, passes the cap to BigQuery as \code{maximum\_bytes\_billed} so that the server enforces it as well, writes the job to a ledger and caches the result as a Parquet file, so that repeating an analysis costs nothing.
+
+\begin{algobox}{Cost-guarded query}{bq:guard}
+\KwIn{SQL text $q$, per-query cap $c_q$, session budget $c_s$, bytes already spent $b$}
+\KwOut{result table, ledger entry}
+$h\gets$ hash of $q$\;
+\lIf{a cached result for $h$ exists}{\Return it\tcp*{no bytes billed}}
+$\hat b\gets$ bytes of a dry run of $q$\tcp*{free}
+\lIf{$\hat b>c_q$ or $b+\hat b>c_s$}{raise \code{BudgetExceeded}}
+run $q$ with \code{maximum\_bytes\_billed} $=1.05\,\max(\hat b, 10\text{ MB})$\tcp*{enforced by the server}
+$b\gets b+\hat b$; append $(h,\hat b,$ billed bytes$)$ to the ledger; cache the result under $h$\;
+\Return the result\;
+\end{algobox}
+
+\begin{apibox}{bq.GKGSession(project, max\_gb\_per\_query=50, max\_gb\_per\_session=200, cache\_dir=None, ledger\_path=None, sandbox=False)}
+\code{estimate\_gb(sql)} returns the dry-run estimate; \code{query(sql)} runs a \code{SELECT} within the caps and returns a DataFrame; \code{execute(sql)} runs DDL such as the \code{CREATE TABLE} of an extraction (scripts cannot be dry-run reliably, so estimate the \code{SELECT} part first); \code{spent\_gb()} reports the session total. Credentials come from the Google Cloud default (\code{gcloud auth application-default login}, or the Colab authentication).
+\end{apibox}
+
+\begin{summarybox}{Cost-aware design}
+BigQuery bills the referenced columns of the selected partitions. Read only the columns the analysis needs and prefer the version-1 columns; always filter on \code{\_PARTITIONTIME} and dry-run before running; scan the public table once into a compact table and compute every statistic from it; in the sandbox, cluster rather than partition; cache results locally. A twelve-month extraction with the SDG lens reads about 80~GB, and the analyses of this book read less than 10~GB more. In \code{gkgnet}: \code{bq.GKGSession}, \code{costs.estimate\_gb}, \code{costs.scenario\_table}, \code{costs.usd}.
+\end{summarybox}

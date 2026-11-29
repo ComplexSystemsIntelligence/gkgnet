@@ -1,46 +1,66 @@
 \chapter{Where the news is about: locations and regions}\label{ch:geography}
 
-\roadmap{Country statistics depend on what counts as a mention of a country. This chapter
-describes the location types of the GKG, shows how strongly the choice changes results, explains
-the country codes and defines the regions used in the case studies.}
+\begin{roadmap}
+Country statistics depend on what counts as a mention of a country. This chapter describes the location types of the Global Knowledge Graph, measures how strongly the choice between them changes the results -- for one choice the United States disappears from the data --, explains the country codes, which differ from the ISO standard in treacherous ways, and defines the regions of the case studies.
+\end{roadmap}
 
-\section{Location types}
-Each location block of the GKG starts with a type code: 1 country, 2 US state, 3 US city or
-landmark, 4 city or landmark outside the US, 5 first-order administrative division outside the US
-\citep{gdelt2015gkg}. An article about a flood in Szeged would carry a type-4 block with
-country code HU, and possibly a type-1 block for Hungary.
+\section{Location types}\label{sec:geo:types}
 
-The 2021 scripts kept type 4 only. Because US cities are type 3, this choice assigns no article to
-the United States. Our reproduction of the published 2019 country table succeeded only with all
-five types (Spearman correlation 0.996 over 254 countries); another published table matches the
-city types 3 and 4 up to a constant factor of 0.83 (Chapter~\ref{ch:validity}). \texttt{gkgnet}
-therefore treats the selection as an explicit parameter with named presets
-(\texttt{all}, \texttt{country}, \texttt{city}, \texttt{subnational}, \texttt{mendeley\_scripts}); the
-bundled data use \texttt{all}.
+Each location block of the GKG starts with a type code (\cref{fig:geo:block}): 1 country, 2 US state, 3 US city or landmark, 4 city or landmark outside the United States, 5 first-order administrative division outside the United States \cite{gdelt2015gkg}. The third field is the FIPS code of the country. An article about a flood in Szeged carries a type-4 block with the country code HU, and perhaps a type-1 block for Hungary.
 
-\section{Country codes}
-The GKG uses FIPS 10-4 codes, not ISO 3166. They differ in many places: Germany is GM, Czechia EZ,
-Slovakia LO, Austria AU, Australia AS, and RS is Russia, not Serbia (RI). A silent join with ISO
-codes produces plausible but wrong country statistics. \texttt{gkgnet} ships a lookup of FIPS, ISO
-alpha-2 and alpha-3 codes, English names and UN regions (\texttt{geo.countries()}), built from the open
-\texttt{country-codes} data package and the NOAA list of FIPS codes. In the bundled data 0.6\% of
-country mentions use codes absent from both sources (mainly RB, OS and OC); they are kept under
-their code.
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=1.5mm]
+  \node[block, minimum width=8mm, text width=8mm, fill=fcverm!10, draw=fcverm!70!black] (ty) {\code{4}};
+  \node[block, minimum width=24mm, text width=24mm, right=of ty] (nm) {\code{Szeged, Hungary}};
+  \node[block, minimum width=10mm, text width=10mm, right=of nm, fill=fcbrand!15] (cc) {\code{HU}};
+  \node[block, minimum width=12mm, text width=12mm, right=of cc] (ad) {\code{HU21}};
+  \node[block, minimum width=14mm, text width=14mm, right=of ad] (la) {\code{46.25}};
+  \node[block, minimum width=14mm, text width=14mm, right=of la] (lo) {\code{20.15}};
+  \node[block, minimum width=14mm, text width=14mm, right=of lo] (ft) {\code{-850}};
+  \node[note, below=2mm of ty] {type};
+  \node[note, below=2mm of nm] {name};
+  \node[note, below=2mm of cc] {FIPS};
+  \node[note, below=2mm of ad] {ADM1};
+  \node[note, below=2mm of la] {latitude};
+  \node[note, below=2mm of lo] {longitude};
+  \node[note, below=2mm of ft] {feature};
+  \node[font=\footnotesize, align=left, anchor=north west] at ([yshift=-11mm]ty.south west) {%
+    \textbf{type}\enspace 1 country\enspace\textperiodcentered\enspace 2 US state\enspace\textperiodcentered\enspace 3 US city or landmark\enspace\textperiodcentered\enspace 4 city or landmark outside the US\\
+    \phantom{\textbf{type}}\enspace 5 first-order administrative division outside the US};
+\end{tikzpicture}
+\caption[A location block of the GKG]{A location block of the \code{Locations} column (fields separated by \code{\#}; the coordinates and the feature identifier are illustrative). \code{gkgnet} keeps the type and the FIPS country code.}\label{fig:geo:block}
+\end{figure}
 
-\section{Regions}
-An article belongs to a region when it mentions at least one member country. The case studies use
-four regions: the whole world, Hungary, the Visegrád Group (HU, PL, EZ, LO) and the 27 EU member
-states. Regions are counted per article, not as a sum over countries, so an article mentioning
-Poland and Slovakia counts once for the V4. Over the twelve complete months the regions held
-74.7 million (world), 20.2 million (EU27), 2.11 million (V4) and 0.61 million (Hungary)
-SDG-coded articles.
+The 2021 scripts kept type 4 only. Because US cities are type 3, this choice assigns almost no article to the United States. \Cref{tab:geo:types} shows the effect on a twelve-day sample of 2019 (the 15th of every month), computed from one compact table with the location-type presets of the package. Using every type finds 254 countries and 961\,093 article mentions of the United States; type 4 alone finds 235 countries and 5 mentions of the United States, and the total number of country mentions falls to a third. Our reproduction of the published 2019 country table succeeded only with all five types (\cref{sec:val:reproduction}); another published table matches the city types 3 and 4 up to a constant factor. \code{gkgnet} therefore treats the selection as an explicit parameter with named presets; the bundled data use all types.
 
-\begin{verbatim}
-from gkgnet import geo
-geo.DEFAULT_REGIONS["V4"]       # ('HU', 'PL', 'EZ', 'LO')
-geo.fips_name("LO")             # 'Slovakia'
-\end{verbatim}
+\begin{table}[htbp]\centering\small
+\caption[Location types and country statistics]{Country statistics of a twelve-day sample of 2019 (articles with a World Bank topic) under different location-type selections: number of countries, all country mentions, and mentions of the United States and of Hungary.}\label{tab:geo:types}
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Types & preset & countries & mentions & US & HU\\\midrule
+1--5 & \code{all} & 254 & 6\,072\,153 & 961\,093 & 23\,830\\
+1, 4, 5 & & 254 & 5\,640\,279 & 529\,219 & 23\,830\\
+2--5 & \code{subnational} & 235 & 2\,827\,964 & 701\,750 & 8\,608\\
+3, 4 & \code{city} & 235 & 2\,614\,025 & 520\,977 & 8\,526\\
+1 & \code{country} & 248 & 4\,727\,323 & 529\,218 & 19\,776\\
+4 & \code{mendeley\_scripts} & 235 & 2\,093\,053 & 5 & 8\,526\\\bottomrule
+\end{tabular}\end{table}
 
-Mentions are not subjects: an article may mention a country in passing, and large news markets
-mention themselves more often. Counts are therefore best read as shares and compared within a unit
-over time, or through relative indices such as the one in Chapter~\ref{ch:layers}.
+\section{Country codes}\label{sec:geo:codes}
+
+The GKG uses FIPS 10-4 codes, not ISO 3166. The two systems differ in many places, often with codes that exist in both: Germany is GM, Czechia EZ, Slovakia LO, Austria AU, Australia AS, and RS is Russia, not Serbia (RI). A silent join with ISO codes therefore produces plausible but wrong country statistics. \code{gkgnet} ships a lookup of FIPS, ISO alpha-2 and alpha-3 codes, English names and UN regions (\code{geo.countries()}), built from the open \code{country-codes} data package and the NOAA list of FIPS codes; \code{geo.fips\_iso\_conflicts} flags ISO codes to which several FIPS codes map, a source of silent double counting. In the bundled data 0.6\,\% of country mentions use codes absent from both sources (mainly RB, OS and OC); they are kept under their code.
+
+\begin{hintbox}{Never join GKG countries on ISO codes}
+Convert FIPS codes with \code{geo.countries()} before joining news statistics with indicator data, and check the result on a few codes that differ between the systems (AU, AS, GM, RS, EZ, LO). A join that ``works'' without errors is not evidence of a correct join.
+\end{hintbox}
+
+\section{Regions}\label{sec:geo:regions}
+
+An article belongs to a region when it mentions at least one member country. The case studies use four regions: the whole world, Hungary, the Visegr\'ad Group (HU, PL, EZ, LO) and the 27 member states of the European Union. Regions are counted per article, not as a sum over countries, so an article mentioning Poland and Slovakia counts once for the V4. Over the twelve complete months the regions held 74.7 million (world), 20.2 million (EU27), 2.11 million (V4) and 0.61 million (Hungary) SDG-coded articles. Further regions are dictionaries of FIPS codes passed to the aggregation (\cref{ch:pipeline}).
+
+\pysnippet{examples/01_basics/plot_01_first_look.py}{geo}
+
+Mentions are not subjects. An article may mention a country in passing, and large news markets mention themselves more often. Counts are therefore best read as shares and compared within a unit over time, or through relative indices such as the relative attention of \cref{ch:layers}.
+
+\begin{summarybox}{Geography of the news}
+A country is mentioned through location blocks of five types; the selection is a parameter with named presets (\code{all}, \code{country}, \code{city}, \code{subnational}, \code{mendeley\_scripts}), and the choice changes country statistics by a factor of three -- for type 4 alone the United States all but disappears. Country codes are FIPS 10-4, not ISO 3166; convert them before any join. Regions count an article once if it mentions any member. In \code{gkgnet}: \code{geo.resolve}, \code{geo.PRESETS}, \code{geo.countries}, \code{geo.fips\_name}, \code{geo.DEFAULT\_REGIONS}.
+\end{summarybox}

@@ -5,6 +5,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import pearsonr, spearmanr
 
+__all__ = ["compare_totals"]
+
 
 def compare_totals(estimate: pd.Series, published: pd.Series, *, scale: float = 1.0,
                    min_published: float = 1e5) -> dict:

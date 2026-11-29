@@ -1,98 +1,120 @@
 \chapter{Interlinkages between the goals}\label{ch:interlinks}
 
-\roadmap{Which goals does the news discuss together? This chapter defines association measures for
-goal pairs, shows how much of the raw co-occurrence the mapping itself produces, maps the
-content-supported interlinkages of the world and of Hungary, and finds the pairs whose co-occurrence
-changed during the summer of 2026.}
+\begin{roadmap}
+Which goals does the news discuss together? This chapter defines association measures for goal pairs, shows how much of the raw co-occurrence the mapping itself produces and how removing it changes the picture, maps the content-supported interlinkages of the world and compares them with Hungary and the European Union, and finds the pairs whose co-occurrence rose during the summer of 2026.
+\end{roadmap}
 
-\section{Measuring association}
-For a region and period let $N$ be the number of SDG-coded articles, $n_a$ and $n_b$ the numbers
-mentioning goals $a$ and $b$, and $n_{ab}$ the number mentioning both. Under independence one
-expects $E_{ab}=n_a n_b/N$ joint mentions. The lift, or association strength
-\citep{vaneck2009jasist}, $L_{ab}=n_{ab}/E_{ab}$, is one under independence. Its logarithm is the
-pointwise mutual information, and the normalised version
-\[
-\mathrm{NPMI}_{ab}=\frac{\log L_{ab}}{-\log(n_{ab}/N)}\in[-1,1]
-\]
-removes the dependence on frequency \citep{bouma2009npmi}. The log-likelihood ratio $G^2$ of the
-$2\times2$ table measures significance \citep{dunning1993}. With tens of millions of articles almost
-every deviation is significant, so effect sizes (NPMI, lift) carry the interpretation.
-\texttt{interlink.pair\_table} computes all of these, each also from $n_{\mathrm{sup}}$, the
-content-supported co-occurrence of Chapter~\ref{ch:lenses}.
+\section{Measuring association}\label{sec:il:measures}
 
-\section{How much of the co-occurrence does the mapping create?}
-Across all pairs, 4.6\% of the co-occurrences in the twelve complete months are mapping-induced. The
-share is very uneven (Figure~\ref{fig:induced}): 45\% for water and energy (SDG 6--7), 42\% for
-poverty and inequality (1--10), 41\% for climate and oceans (13--14), 39\% for energy and oceans
-(7--14). The raw lift of the water--energy pair, 2.58, falls to 1.43 when only content-supported
-articles are counted (Figure~\ref{fig:liftscatter}). The ranking of pairs changes accordingly:
-peace--partnerships (16--17) ranks 21st of 136 pairs by raw NPMI and 129th after the correction.
-Rankings are robust overall (Spearman 0.94), but individual links that matter for nexus questions are
-not.
+For a region and a period let $N$ be the number of SDG-coded articles, $n_a$ and $n_b$ the numbers mentioning goals $a$ and $b$, and $n_{ab}$ the number mentioning both (\cref{fig:il:table}). Under independence one expects $E_{ab}=n_a n_b/N$ joint mentions. The \emph{lift}, also called association strength \cite{vaneck2009jasist},
+\begin{equation}
+L_{ab}=\frac{n_{ab}}{E_{ab}}=\frac{n_{ab}N}{n_a n_b},\label{eq:il:lift}
+\end{equation}
+is one under independence. Its logarithm is the pointwise mutual information, and the normalised version
+\begin{equation}
+\NPMI_{ab}=\frac{\log L_{ab}}{-\log(n_{ab}/N)}\in[-1,1]\label{eq:il:npmi}
+\end{equation}
+is $1$ when the two goals always appear together, $0$ under independence and tends to $-1$ when they never do; unlike the lift it does not grow without bound for rare pairs \cite{bouma2009npmi}. The Jaccard index $n_{ab}/(n_a+n_b-n_{ab})$ measures overlap, and the log-likelihood ratio $\Gsq$ of the $2\times2$ table measures significance \cite{dunning1993}. With tens of millions of articles almost every deviation is significant, so effect sizes -- NPMI and lift -- carry the interpretation. \code{interlink.pair\_table} computes all of these, each also from $\nsup_{ab}$, the content-supported co-occurrence of \cref{sec:lens:induced}.
 
-\begin{figure}[ht]\centering
-\includegraphics[width=\linewidth]{fig_induced}
-\caption{Share of the co-occurrence of each goal pair produced by a single World Bank topic mapped
-to both goals; the twelve pairs with the largest share.}\label{fig:induced}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[cell/.style={draw=fcgray!70, minimum width=24mm, minimum height=9mm, font=\small}]
+  \node[cell, fill=fcbrand!15] (11) at (0,0) {$n_{ab}$};
+  \node[cell] (12) at (24mm,0) {$n_a-n_{ab}$};
+  \node[cell] (21) at (0,-9mm) {$n_b-n_{ab}$};
+  \node[cell] (22) at (24mm,-9mm) {$N-n_a-n_b+n_{ab}$};
+  \node[font=\footnotesize, above=1mm of 11] {goal $a$};
+  \node[font=\footnotesize, above=1mm of 12] {not $a$};
+  \node[font=\footnotesize, left=1mm of 11] {goal $b$};
+  \node[font=\footnotesize, left=1mm of 21] {not $b$};
+  \node[font=\footnotesize, align=left, anchor=west, text width=56mm] at (40mm,-4.5mm) {%
+    expected under independence: $E_{ab}=n_a n_b/N$\\[2pt]
+    lift $L_{ab}=n_{ab}/E_{ab}$, \enspace $\NPMI_{ab}\in[-1,1]$\\[2pt]
+    every measure twice: from $n_{ab}$ and from the content-supported $\nsup_{ab}\le n_{ab}$};
+\end{tikzpicture}
+\caption[The contingency table of a goal pair]{The $2\times2$ contingency table of a goal pair among $N$ articles. Association measures compare the joint count with its expectation under independence.}\label{fig:il:table}
 \end{figure}
 
-\begin{figure}[ht]\centering
-\includegraphics[width=.62\linewidth]{fig_lift_scatter}
-\caption{Lift of all 136 goal pairs from all co-occurrences and from content-supported ones only.
-Points below the diagonal lose association when mapping-induced links are removed.}\label{fig:liftscatter}
-\end{figure}
+\begin{algobox}{Association table of the goal pairs}{il:pairs}
+\KwIn{monthly pair counts $n_{ab}(p)$, $\nsup_{ab}(p)$ and goal counts $n_g(p)$, $N(p)$ of a region; months $P$}
+\KwOut{for every pair: $n$, $\nsup$, induced share, lift, NPMI, Jaccard, $\Gsq$, each also from $\nsup$}
+sum $n_{ab}$, $\nsup_{ab}$, $n_g$ and $N$ over the months in $P$\;
+\For{every pair $a<b$}{
+  $E_{ab}\gets n_a n_b/N$; induced share $\gets 1-\nsup_{ab}/n_{ab}$\;
+  compute lift, NPMI, Jaccard and signed $\Gsq$ from $n_{ab}$ and again from $\nsup_{ab}$\;
+}
+\Return the table\;
+\end{algobox}
 
-\section{The interlinkage map}
-Figure~\ref{fig:npmi} shows the content-supported NPMI of all pairs worldwide. The strongest link is
-food and health (2--3, NPMI 0.80), followed by energy and climate (7--13, 0.64), industry and
-consumption (9--12, 0.60), consumption and partnerships (12--17, 0.51) and industry and partnerships
-(9--17, 0.50). A cluster of environmental goals is visible around life on land (SDG 15), which is
-linked to food, water, energy, climate and oceans with NPMI between 0.34 and 0.39. The weakest
-associations are slightly negative, for example gender equality and water (5--6) or health and
-industry (3--9).
+\section{How much of the co-occurrence does the mapping create?}\label{sec:il:induced}
 
-\begin{figure}[ht]\centering
-\includegraphics[width=.86\linewidth]{fig_npmi_matrix}
-\caption{Normalised PMI of goal pairs from content-supported co-occurrence, worldwide, twelve complete
-months.}\label{fig:npmi}
-\end{figure}
+Across all pairs, 4.6\,\% of the co-occurrences in the twelve complete months are mapping-induced. The share is very uneven (\cref{fig:il:induced}): 45\,\% for water and energy (SDG 6--7), 42\,\% for poverty and inequality (1--10), 41\,\% for climate and oceans (13--14) and 39\,\% for energy and oceans (7--14). The raw lift of the water--energy pair, 2.58, falls to 1.43 when only content-supported articles are counted (\cref{fig:il:lift}).
 
-\section{The nexus in the world and in Hungary}
-Within the nexus, energy--climate is by far the strongest link worldwide (NPMI 0.64), followed by
-water--climate (0.31), food--climate (0.15), food--water (0.12) and water--energy (0.11), while food
-and energy are practically independent (0.01). The values for the EU27 and the V4 are close to the
-world's. In Hungarian news the energy--climate link is stronger (0.71 against 0.61 in the EU27) and so
-is food--water (0.19 against 0.12), whereas the water--climate link is weaker (0.24 against 0.30).
-Figure~\ref{fig:networks} compares the full networks. Pairs with the largest positive difference
-between Hungary and the EU27 include health--land (3--15) and food--land (2--15); the largest negative
-differences all involve energy (7--15, 7--8, 7--17).
+\pysnippet{examples/04_interlinks/plot_01_mapping_induced.py}{pairs}
 
-\begin{figure}[ht]\centering
-\includegraphics[width=\linewidth]{fig_networks_world_hu}
-\caption{Goal networks of content-supported NPMI $\ge 0.15$, worldwide and for news mentioning
-Hungary. Node size: share of articles mentioning the goal.}\label{fig:networks}
-\end{figure}
+\exfig{04_interlinks/plot_01_mapping_induced_1}[Mapping-induced share of goal pairs]{Share of the co-occurrence of each goal pair produced by a single World Bank topic mapped to both goals; the twelve pairs with the largest share, worldwide, twelve months. Produced by \code{examples/04\_interlinks/plot\_01\_mapping\_induced.py}.}{il:induced}
 
-\section{Emerging pairs}
-\texttt{interlink.emerging} compares the rate at which a pair appears in one month with a baseline
-period, using a two-proportion test and the log rate ratio. Against November 2025 -- May 2026, the
-pairs that grew most in July and August 2026 all involve water: water--oceans (6--14) by 33--38\%,
-water--land (6--15) by 32--33\%, water--climate (6--13) by 28--30\% and water--cities (6--11) by
-26--29\% (Figure~\ref{fig:emerging}). The summer rise of water news seen in Chapter~\ref{ch:time} was
-therefore not isolated: water became more strongly connected to the environmental goals and to
-cities. In November 2026 the fastest-growing pairs involved education (SDG 4 with 8, 16 and 17).
+The ranking of the pairs changes accordingly (\cref{fig:il:ranks}). Rankings by raw and by content-supported NPMI agree overall (Spearman correlation 0.94), but individual links move far: peace--partnerships (16--17) ranks 21st of 136 pairs by raw NPMI and 129th after the correction, its content-supported NPMI being slightly negative. Rankings are robust; individual links that matter for nexus questions are not.
 
-\begin{figure}[ht]\centering
-\includegraphics[width=\linewidth]{fig_emerging_summer}
-\caption{Pairs with the largest increase of the content-supported co-occurrence rate in July and
-August 2026 relative to November 2025 -- May 2026, worldwide.}\label{fig:emerging}
-\end{figure}
+\exfig[0.58\textwidth]{04_interlinks/plot_01_mapping_induced_2}[Lift before and after the correction]{Lift of all 136 goal pairs from all co-occurrences and from content-supported ones only. Points below the diagonal lose association when mapping-induced links are removed. Produced by \code{examples/04\_interlinks/plot\_01\_mapping\_induced.py}.}{il:lift}
 
-\begin{methodbox}{Method summary: goal interlinkages}
-\begin{enumerate}
-\item Sum $n$ and $n_{\mathrm{sup}}$ of each pair and the goal marginals over the chosen months.
-\item Compute lift, NPMI and $G^2$ from $n_{\mathrm{sup}}$; report the mapping-induced share.
-\item Compare regions by differences of NPMI; compare periods by rate ratios.
-\item Interpret effect sizes; with millions of articles significance is nearly automatic.
-\end{enumerate}
-\end{methodbox}
+\exfig[0.58\textwidth]{04_interlinks/plot_01_mapping_induced_3}[Ranks before and after the correction]{Rank of the 136 pairs by raw and by content-supported NPMI; pairs that move more than 30 places in vermilion. Produced by \code{examples/04\_interlinks/plot\_01\_mapping\_induced.py}.}{il:ranks}
+
+\section{The interlinkage map}\label{sec:il:map}
+
+\Cref{fig:il:npmi} shows the content-supported NPMI of all pairs worldwide. The strongest link is food and health (2--3, NPMI 0.80), followed by energy and climate (7--13, 0.64), industry and consumption (9--12, 0.59), consumption and partnerships (12--17, 0.51) and industry and partnerships (9--17, 0.50). A cluster of environmental goals forms around life on land (SDG 15), which is linked to food, water, climate, oceans and energy with NPMI between 0.34 and 0.39. The weakest associations are slightly negative, such as gender equality and water (5--6, $-0.07$) or health and industry (3--9, $-0.05$).
+
+\pysnippet{examples/04_interlinks/plot_02_npmi_map.py}{matrix}
+
+\exfig[0.82\textwidth]{04_interlinks/plot_02_npmi_map_1}[The interlinkage map of the goals]{Normalised PMI of goal pairs from content-supported co-occurrence, worldwide, twelve complete months. Produced by \code{examples/04\_interlinks/plot\_02\_npmi\_map.py}.}{il:npmi}
+
+The choice of the measure matters less than the correction (\cref{fig:il:measures}). Lift, NPMI and the signed $\Gsq$ rank the pairs almost identically (Spearman correlations 0.91--0.98); Jaccard favours pairs of frequent goals and agrees least with the others (0.46--0.67). NPMI is the default of the package because it is bounded and comparable between regions of very different size.
+
+\exfig[0.5\textwidth]{04_interlinks/plot_02_npmi_map_2}[Agreement of the association measures]{Spearman correlations of the rankings of the 136 pairs by four association measures, content-supported, worldwide. Produced by \code{examples/04\_interlinks/plot\_02\_npmi\_map.py}.}{il:measures}
+
+\section{The nexus in the world and in Hungary}\label{sec:il:regions}
+
+Within the nexus, energy--climate is by far the strongest link worldwide (NPMI 0.64), followed by water--climate (0.31), food--climate (0.14), food--water (0.12) and water--energy (0.11), while food and energy are practically independent (0.01). The values for the EU27 and the V4 are close to the world's. In Hungarian news the energy--climate link is stronger (0.71 against 0.61 in the EU27), and so is food--water (0.19 against 0.12), whereas the water--climate link is weaker (0.24 against 0.30). \Cref{fig:il:networks} compares the full networks.
+
+\pysnippet{examples/04_interlinks/plot_03_world_and_hungary.py}{nexus}
+
+\exfig{04_interlinks/plot_03_world_and_hungary_1}[Goal networks of the world and of Hungary]{Goal networks of content-supported NPMI $\ge 0.15$, worldwide and for news mentioning Hungary. Node size: share of articles mentioning the goal. Produced by \code{examples/04\_interlinks/plot\_03\_world\_and\_hungary.py}.}{il:networks}
+
+\code{interlink.contrast} lists the pairs whose association differs most between two regions (\cref{fig:il:contrast}). Against the EU27, Hungarian news links land with health (3--15) and with food (2--15) more strongly, and industry with consumption (9--12) and energy with climate (7--13). Most of the largest negative differences involve energy -- with land (7--15), work (7--8), partnerships (7--17) and consumption (7--12) -- together with climate and land (13--15): in Hungarian news energy is tied more closely to climate and less to land, work, partnerships and consumption.
+
+\pysnippet{examples/04_interlinks/plot_03_world_and_hungary.py}{contrast}
+
+\exfig[0.62\textwidth]{04_interlinks/plot_03_world_and_hungary_2}[Hungary against the EU27]{Pairs with the largest positive (blue) and negative (vermilion) differences of content-supported NPMI between Hungary and the EU27. Produced by \code{examples/04\_interlinks/plot\_03\_world\_and\_hungary.py}.}{il:contrast}
+
+A network drawn at one threshold hides how quickly the picture changes around it. At NPMI $\ge0.15$ the four regions have 22--28 links, at $0.10$ about 40 in the world, the EU27 and the V4 but 53 in Hungary; above $0.2$ the regions are indistinguishable (\cref{fig:il:threshold}). Comparisons of network density between regions therefore need the whole curve, not one threshold.
+
+\exfig[0.62\textwidth]{04_interlinks/plot_03_world_and_hungary_3}[Links above the threshold]{Number of goal pairs above an NPMI threshold in each region. Produced by \code{examples/04\_interlinks/plot\_03\_world\_and\_hungary.py}.}{il:threshold}
+
+\section{Emerging pairs}\label{sec:il:emerging}
+
+Which pairs gained attention in a given month? \code{interlink.emerging} compares the rate $r_{ab}=\nsup_{ab}/N$ at which a pair appears in one month with its rate $r^0_{ab}$ in a baseline period, using the log rate ratio $\log(r_{ab}/r^0_{ab})$ as effect size and the two-proportion statistic
+\begin{equation}
+z_{ab}=\frac{r_{ab}-r^0_{ab}}{\sqrt{\bar r_{ab}(1-\bar r_{ab})\,(1/N+1/N^0)}},\label{eq:il:z}
+\end{equation}
+with the pooled rate $\bar r_{ab}$, for ranking (\cref{alg:il:emerging}).
+
+\begin{algobox}{Emerging pairs}{il:emerging}
+\KwIn{pair counts of a region, target month $p$, baseline months $P_0$, minimum count $n_{\min}$}
+\KwOut{pairs ranked by $z$ with their log rate ratios}
+\For{every pair $a<b$}{
+  $r\gets\nsup_{ab}(p)/N(p)$; $r^0\gets\sum_{P_0}\nsup_{ab}/\sum_{P_0}N$\;
+  $\bar r\gets$ pooled rate; $z\gets$ \cref{eq:il:z}; $\ell\gets\log(r/r^0)$\;
+}
+\Return the pairs with $\nsup_{ab}(p)\ge n_{\min}$, sorted by $z$\;
+\end{algobox}
+
+Against November 2025 -- May 2026, the pairs that grew most in July and August 2026 all involve water (\cref{fig:il:emerging}): water--oceans (6--14) by 33--37\,\%, water--land (6--15) by 32--33\,\%, water--climate (6--13) by 28--30\,\% and water--cities (6--11) by 26--29\,\%. The summer rise of water news seen in \cref{ch:time} was therefore not isolated: water became more strongly connected to the environmental goals and to cities. The month-by-month view shows the rise beginning in June and fading by October (\cref{fig:il:emergingmonths}). In November 2026 the fastest-growing pairs against the same baseline involve education (SDG 4 with 8, 16 and 17).
+
+\pysnippet{examples/04_interlinks/plot_04_emerging_pairs.py}{emerging}
+
+\exfig{04_interlinks/plot_04_emerging_pairs_1}[Emerging pairs in the summer of 2026]{Pairs with the largest increase of the content-supported co-occurrence rate in July and August 2026 relative to November 2025 -- May 2026, worldwide. Produced by \code{examples/04\_interlinks/plot\_04\_emerging\_pairs.py}.}{il:emerging}
+
+\exfig[0.8\textwidth]{04_interlinks/plot_04_emerging_pairs_2}[Water pairs month by month]{Change of the co-occurrence rate of four water pairs in every month against November 2025 -- May 2026. Produced by \code{examples/04\_interlinks/plot\_04\_emerging\_pairs.py}.}{il:emergingmonths}
+
+\begin{summarybox}{Goal interlinkages}
+Sum $n$ and $\nsup$ of each pair and the goal marginals over the chosen months; compute lift, NPMI, Jaccard and $\Gsq$ from both and report the mapping-induced share. Up to 45\,\% of the co-occurrence of single pairs is produced by the mapping, which can move a pair by more than a hundred places in the ranking; use the content-supported measures. Compare regions by differences of NPMI and over a range of thresholds, periods by rate ratios with a two-proportion test; with millions of articles interpret effect sizes, not significance. In \code{gkgnet}: \code{interlink.pair\_table}, \code{matrix}, \code{contrast}, \code{emerging}, \code{g2}; \code{viz.plot\_matrix}, \code{plot\_goal\_network}, \code{plot\_contrast}, \code{plot\_emerging}.
+\end{summarybox}

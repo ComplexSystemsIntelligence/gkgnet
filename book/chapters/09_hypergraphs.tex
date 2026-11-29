@@ -1,58 +1,100 @@
 \chapter{Beyond pairs: goal combinations as hypergraphs}\label{ch:hypergraphs}
 
-\roadmap{An article that discusses water, food and climate is one event involving three goals, not
-three separate links. This chapter treats the goal sets of articles as weighted hyperedges, finds
-the combinations that carry the news with closed itemsets, and asks whether triples of goals appear
-together as often as their pairwise links suggest.}
+\begin{roadmap}
+An article that discusses water, food and climate is one event involving three goals, not three separate links. This chapter treats the goal sets of articles as weighted hyperedges, finds the combinations that carry the news with frequent and closed itemsets, and asks whether triples of goals appear together as often as their pairwise links suggest. They do not: the news discusses the water--energy--climate nexus mostly in pairs.
+\end{roadmap}
 
-\section{Goal sets as hyperedges}
-Each article's bitmask \texttt{sm} is a set of goals, so the news defines a weighted hypergraph on
-the 17 goals \citep{battiston2020physrep}. The bundled \texttt{hs} table keeps every goal set that
-appears in at least 1000 articles worldwide (100 in the regions): 3\,661 sets covering 96.5\% of
-all articles. Supports computed from it are therefore slight underestimates; exact single-goal and
-pair counts come from the \texttt{cm} and \texttt{pc} tables.
+\section{Goal sets as hyperedges}\label{sec:hyp:sets}
 
-Articles touch many goals at once. Only 13.7\% mention a single goal and about half mention five or
-more (Figure~\ref{fig:hyper}, left). The most frequent set is SDG 16 alone (5.8 million articles),
-the second is $\{9,11,12,16,17\}$ (5.5 million). No single topic maps to that set: it is produced
-by two topics that are almost always tagged together, \emph{Information and Communication
-Technologies} (goals 9, 11, 12) and \emph{Digital Government} (9, 16, 17). Frequent hyperedges, like
-strong network edges, can reflect co-tagging in the taxonomy rather than editorial combinations
-(Chapter~\ref{ch:topics}).
+The bitmask $\msm$ of an article is a set of goals, so the news defines a weighted hypergraph $\Hs$ on the 17 goals \cite{battiston2020physrep}: every distinct goal set is a hyperedge, weighted by the number of articles with exactly that set. A pairwise network is its \emph{clique expansion}, in which every hyperedge is replaced by links between all its goals (\cref{fig:hyp:clique}). The expansion keeps the pair counts but loses which goals appeared together in the same article: a triangle of links can come from articles on all three goals or from three separate groups of articles on two goals each.
 
-\section{Closed itemsets}
-A set of goals is frequent if the share of articles containing it exceeds a threshold, and closed if
-no superset has the same support \citep{pasquier1999}. Closed itemsets summarise frequent
-combinations without redundancy; this was the approach of our frequent-itemset study of climate news.
-\texttt{hypergraph.supports} and \texttt{hypergraph.closed} compute them from the weighted sets. With a
-5\% threshold there are 481 closed itemsets of up to four goals; the largest triples and quadruples
-all combine industry, cities, consumption, institutions and partnerships, such as $\{9,11,16\}$
-(28\% of articles) and $\{9,11,16,17\}$ (25\%).
-
-\section{Do triples compose from pairs?}
-If goal pairs combined independently into triples, the support of a triple would follow from its
-pairs. The Kirkwood superposition approximation \citep{kirkwood1935} gives the prediction
-$\hat p_{abc}=p_{ab}p_{ac}p_{bc}/(p_a p_b p_c)$; \texttt{hypergraph.higher\_order\_gain} returns the
-ratio of the observed to the predicted support. For the water--energy--climate triple $\{6,7,13\}$ the
-ratio is 0.49: articles discussing all three goals are half as frequent as the three pairwise links
-would suggest (Figure~\ref{fig:hyper}, right). The same holds for water--climate--oceans
-$\{6,13,14\}$ (0.55), more weakly for food--water--climate $\{2,6,13\}$ (0.79), while food--water--energy
-$\{2,6,7\}$ composes almost exactly as predicted (0.99). In other words, the news discusses the nexus mostly in
-pairs: water with climate, energy with climate, but rarely all three in the same article. A pairwise
-network would present the nexus as more integrated than the coverage is.
-
-\begin{figure}[ht]\centering
-\includegraphics[width=\linewidth]{fig_hypergraph}
-\caption{Left: number of goals per article. Right: observed support of goal triples divided by the
-support predicted from their pairs (Kirkwood approximation); values below one indicate that the
-triple appears less often than its pairwise links suggest.}\label{fig:hyper}
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm, y=1cm]
+  \begin{scope}
+    \node[pn, fill=fcsky!80!fcbrand, minimum size=7mm] (a) at (0,1.6) {6};
+    \node[pn, fill=fcorange, minimum size=7mm] (b) at (1.8,1.6) {7};
+    \node[pn, fill=fcgreen!80!black, minimum size=7mm] (c) at (0.9,0) {13};
+    \begin{scope}[on background layer]
+      \fill[fcbrand!15, rounded corners=10pt] (-0.6,2.1) -- (2.4,2.1) -- (0.9,-0.65) -- cycle;
+    \end{scope}
+    \node[note, below=6mm of c] {one hyperedge: articles\\on all three goals};
+  \end{scope}
+  \begin{scope}[xshift=4.2cm]
+    \node[pn, fill=fcsky!80!fcbrand, minimum size=7mm] (a2) at (0,1.6) {6};
+    \node[pn, fill=fcorange, minimum size=7mm] (b2) at (1.8,1.6) {7};
+    \node[pn, fill=fcgreen!80!black, minimum size=7mm] (c2) at (0.9,0) {13};
+    \begin{scope}[on background layer]
+      \draw[line width=9mm, line cap=round, fcverm!14] (a2.center) -- (b2.center);
+      \draw[line width=9mm, line cap=round, fcverm!14] (b2.center) -- (c2.center);
+      \draw[line width=9mm, line cap=round, fcverm!14] (c2.center) -- (a2.center);
+      \draw[line width=0.6pt, fcverm!60, dashed] (a2.center) -- (b2.center) -- (c2.center) -- cycle;
+    \end{scope}
+    \node[note, below=6mm of c2] {three hyperedges: articles\\on two goals each};
+  \end{scope}
+  \begin{scope}[xshift=8.4cm]
+    \node[pn, fill=fcsky!80!fcbrand, minimum size=7mm] (a3) at (0,1.6) {6};
+    \node[pn, fill=fcorange, minimum size=7mm] (b3) at (1.8,1.6) {7};
+    \node[pn, fill=fcgreen!80!black, minimum size=7mm] (c3) at (0.9,0) {13};
+    \draw[fcgray, very thick] (a3) -- (b3) -- (c3) -- (a3);
+    \node[note, below=6mm of c3] {the same clique expansion\\for both};
+  \end{scope}
+  \draw[arrow] (2.7,0.9) -- (3.4,0.9);
+  \draw[arrow] (6.9,0.9) -- (7.6,0.9);
+\end{tikzpicture}
+\caption[Hyperedges and their clique expansion]{Two different hypergraphs with the same pairwise projection. A network of goal pairs cannot tell whether three goals are discussed together or in pairs; the hypergraph of goal sets can.}\label{fig:hyp:clique}
 \end{figure}
 
-\begin{methodbox}{Method summary: hypergraph view}
-\begin{enumerate}
-\item Treat each distinct goal set as a hyperedge weighted by its article count.
-\item Report the coverage of the retained sets and the distribution of set sizes.
-\item Mine frequent and closed itemsets with weighted support.
-\item Compare observed triple supports with the pairwise (Kirkwood) prediction.
-\end{enumerate}
-\end{methodbox}
+The bundled \code{hs} table keeps every goal set that appears in at least 1000 articles worldwide (100 in the regions): 3\,661 sets covering 96.5\,\% of all articles. Supports computed from it are therefore slight underestimates; exact single-goal and pair counts come from the \code{cm} and \code{pc} tables.
+
+\pysnippet{examples/06_hypergraphs/plot_01_goal_sets.py}{sets}
+
+Articles touch many goals at once. Only 13.7\,\% mention a single goal, and about half mention five or more (\cref{fig:hyp:sizes}); the distribution is almost the same in news about Hungary, the V4 and the EU27. The most frequent set is SDG 16 alone (5.8 million articles); the second is $\{9,11,12,16,17\}$ (5.5 million), which no single topic maps to: it is produced by two topics that are almost always tagged together, \emph{Information and Communication Technologies} (goals 9, 11, 12) and \emph{Digital Government} (9, 16, 17). Frequent hyperedges, like strong network edges, can reflect co-tagging in the taxonomy rather than editorial combinations (\cref{ch:topics}).
+
+\exfig[0.6\textwidth]{06_hypergraphs/plot_01_goal_sets_1}[Number of goals per article]{Share of articles by the number of goals they mention, worldwide, twelve months. Produced by \code{examples/06\_hypergraphs/plot\_01\_goal\_sets.py}.}{hyp:sizes}
+
+\section{Frequent and closed itemsets}\label{sec:hyp:closed}
+
+A set of goals $S$ is \emph{frequent} if its support -- the share of articles whose goal set contains $S$ -- reaches a threshold $\sigma$, and \emph{closed} if no proper superset has the same support \cite{agrawal1994,pasquier1999}. Closed itemsets summarise the frequent combinations without redundancy; this was the approach of our frequent-itemset study of climate news. With weighted hyperedges the supports are computed level-wise: a set of size $k+1$ can be frequent only if its subsets of size $k$ are (\cref{alg:hyp:supports}).
+
+\begin{algobox}{Weighted supports and closed itemsets}{hyp:supports}
+\KwIn{hyperedges with masks $\msm_e$ and weights $w_e$, minimum support $\sigma$, maximal size $k_{\max}$}
+\KwOut{frequent itemsets with supports, closed itemsets}
+$W\gets\sum_e w_e$; $F_0\gets\{\emptyset\}$\;
+\For{$k=1,\dots,k_{\max}$}{
+  $C_k\gets$ extensions of the sets in $F_{k-1}$ by one goal larger than their largest goal\;
+  \For{$S\in C_k$}{$p_S\gets\frac1W\sum_{e:\ \mathrm{mask}(S)\subseteq\msm_e}w_e$\tcp*{bitwise test}}
+  $F_k\gets\{S\in C_k: p_S\ge\sigma\}$\;
+  \lIf{$F_k=\emptyset$}{\textbf{break}}
+}
+closed $\gets\{S\in\bigcup_k F_k:\ p_{S'}\ne p_S$ for every frequent $S'\supset S$ with $\abs{S'}=\abs{S}+1\}$\;
+\end{algobox}
+
+\pysnippet{examples/06_hypergraphs/plot_02_closed_itemsets.py}{closed}
+
+With a 5\,\% threshold there are 483 frequent and 481 closed itemsets of up to four goals. The largest triples and quadruples all combine industry, cities, consumption, institutions and partnerships, such as $\{9,11,16\}$ (28\,\% of articles) and $\{9,11,16,17\}$ (25\,\%; \cref{fig:hyp:itemsets}). Nearly every frequent itemset is also closed (\cref{fig:hyp:minsup}): with millions of articles, the supports of a set and of its supersets almost never coincide exactly, so here the minimum support, not closedness, does the pruning. For smaller corpora -- a single region or month -- closedness may remove more.
+
+\exfig[0.8\textwidth]{06_hypergraphs/plot_02_closed_itemsets_1}[The most frequent closed goal combinations]{Supports of the fifteen most frequent closed itemsets of two to four goals, worldwide. Produced by \code{examples/06\_hypergraphs/plot\_02\_closed\_itemsets.py}.}{hyp:itemsets}
+
+\exfig[0.62\textwidth]{06_hypergraphs/plot_02_closed_itemsets_2}[Frequent and closed itemsets and the minimum support]{Number of frequent and closed itemsets of up to four goals as a function of the minimum support. Produced by \code{examples/06\_hypergraphs/plot\_02\_closed\_itemsets.py}.}{hyp:minsup}
+
+\section{Do triples compose from pairs?}\label{sec:hyp:gain}
+
+If goal pairs combined independently into triples, the support of a triple would follow from its pairs. The Kirkwood superposition approximation, introduced for the three-body correlations of fluids \cite{kirkwood1935}, gives the prediction
+\begin{equation}
+\hat p_{abc}=\frac{p_{ab}\,p_{ac}\,p_{bc}}{p_a\,p_b\,p_c},\label{eq:hyp:kirkwood}
+\end{equation}
+and \code{hypergraph.higher\_order\_gain} returns the ratio $\kappa_{abc}=p_{abc}/\hat p_{abc}$ of the observed to the predicted support. Values above one indicate that the three goals appear together more often than their pairwise links suggest; values below one, that they are discussed in pairs.
+
+\pysnippet{examples/06_hypergraphs/plot_03_higher_order.py}{gain}
+
+For the water--energy--climate triple $\{6,7,13\}$ the ratio is 0.49: articles discussing all three goals are half as frequent as the three pairwise links would suggest (\cref{fig:hyp:gain}). The same holds for water--climate--oceans $\{6,13,14\}$ (0.55), more weakly for food--water--climate $\{2,6,13\}$ (0.79), while food--water--energy $\{2,6,7\}$ composes almost exactly as predicted (0.99). The news therefore discusses the nexus mostly in pairs -- water with climate, energy with climate -- but rarely all three in the same article. A pairwise network would present the nexus as more integrated than the coverage is.
+
+\exfig[0.66\textwidth]{06_hypergraphs/plot_03_higher_order_1}[Higher-order gain of goal triples]{Observed support of goal triples divided by the support predicted from their pairs (Kirkwood approximation), worldwide; values below one indicate that the triple appears less often than its pairwise links suggest. Produced by \code{examples/06\_hypergraphs/plot\_03\_higher\_order.py}.}{hyp:gain}
+
+The pattern holds in every region (\cref{fig:hyp:regions}). The water--energy--climate triple stays near one half in the world, the EU27, the V4 and Hungary; in Hungarian news, however, food, water and energy appear together more often than their pairs predict (1.34). The regional set tables keep sets with at least 100 articles, so their supports are lower bounds, and differences of this size between regions should be confirmed on article-level data before they are interpreted.
+
+\exfig[0.72\textwidth]{06_hypergraphs/plot_03_higher_order_2}[Higher-order gain by region]{Higher-order gain of four nexus triples in news about the world, the EU27, the V4 and Hungary. Produced by \code{examples/06\_hypergraphs/plot\_03\_higher\_order.py}.}{hyp:regions}
+
+\begin{summarybox}{Hypergraph view}
+Treat each distinct goal set as a hyperedge weighted by its article count and report the coverage of the retained sets and the distribution of set sizes. Mine frequent itemsets level-wise with weighted supports and keep the closed ones. Compare the observed supports of triples with the pairwise Kirkwood prediction: the higher-order gain separates combinations that the news discusses jointly from those it discusses in pairs. The water--energy--climate triple has a gain of 0.49 worldwide. In \code{gkgnet}: \code{hypergraph.from\_sets}, \code{coverage}, \code{size\_distribution}, \code{supports}, \code{closed}, \code{higher\_order\_gain}, \code{clique\_expansion}, \code{incidence}.
+\end{summarybox}

@@ -22,9 +22,24 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
+__all__ = ["profiles", "relative_attention", "similarity", "knn_graph", "layers", "layer_overlap", "participation"]
+
 
 def profiles(monthly: pd.DataFrame, months=None, groups=range(1, 18), min_articles: int = 10000,
              units=None) -> pd.DataFrame:
+    """Unit x goal matrix of shares ``s_ug = n_ug / n_u`` for units with at least ``min_articles``.
+
+    Parameters
+    ----------
+    monthly : DataFrame
+        Output of :func:`gkgnet.datasets.monthly`.
+    months : list of str, optional
+        Months to pool (default: all).
+    min_articles : int
+        Minimum number of lens articles of a unit over the pooled months.
+    units : list of str, optional
+        Restrict to these units.
+    """
     m = monthly if months is None else monthly[monthly["month"].isin(list(months))]
     g = m.groupby(["unit", "sdg"])["n"].sum().unstack(fill_value=0)
     tot = g[0]
@@ -36,6 +51,7 @@ def profiles(monthly: pd.DataFrame, months=None, groups=range(1, 18), min_articl
 
 
 def relative_attention(prof: pd.DataFrame, reference: str = "WORLD") -> pd.DataFrame:
+    """Balassa-type relative attention ``RAI_ug = s_ug / s_reference,g`` (> 1: over-represented)."""
     return prof.div(prof.loc[reference], axis=1)
 
 
@@ -53,6 +69,7 @@ def similarity(prof: pd.DataFrame, method: str = "cosine", center: bool = True) 
 
 
 def knn_graph(sim: pd.DataFrame, k: int = 5) -> nx.Graph:
+    """Graph linking every unit to its ``k`` most similar units (edge weight = similarity)."""
     G = nx.Graph()
     G.add_nodes_from(sim.index)
     for u in sim.index:
@@ -66,6 +83,7 @@ def knn_graph(sim: pd.DataFrame, k: int = 5) -> nx.Graph:
 
 
 def layers(country_edges: pd.DataFrame, groups=(0, 2, 6, 7, 13), weight: str = "n") -> dict[int, nx.Graph]:
+    """One country co-mention graph per goal (``0`` = all lens articles) from :func:`gkgnet.datasets.country_edges`."""
     out = {}
     for g in groups:
         e = country_edges[country_edges["sdg"] == g]

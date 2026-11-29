@@ -1,0 +1,60 @@
+% Book cover, front (page 1) and back (page 2), A4.
+% Build: cd book/cover && python make_cover_art.py && latexmk -pdf cover.tex
+\documentclass{article}
+\usepackage[paperwidth=210mm,paperheight=297mm,margin=0pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{libertinus}
+\usepackage[type1,lining]{raleway}
+\usepackage[scale=0.9]{plex-mono}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{fadings,arrows.meta}
+\pagestyle{empty}
+\input{brand}
+\tikzfading[name=artfade, top color=transparent!0, bottom color=transparent!100]
+\begin{document}
+% ---------------------------------------------------------------- front cover
+\noindent\begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+  \begin{scope}[shift={(current page.south west)}]
+    \fill[fcnavy] (0,0) rectangle (21,29.7);
+    % artwork: daily attention to the 17 goals and their strongest interlinkages (gkgnet data)
+    \begin{scope}[shift={(-0.3,10.6)}]
+      \clip (0.3,0) rectangle (21.3,19.1);
+      \input{cover_art}
+    \end{scope}
+    \fill[fcnavy, path fading=artfade, fading angle=180] (0,9.8) rectangle (21,13.4);
+    \fill[fcverm] (2.0,10.35) rectangle (3.6,10.47);
+    \node[anchor=north west, inner sep=0, text=white, align=left, font=\fcblack\fontsize{36}{41}\selectfont]
+      at (1.95,9.85) {Networks of News\\Attention in Python};
+    \node[anchor=north west, inner sep=0, text=white, align=left, font=\fcmedium\fontsize{15}{19}\selectfont]
+      at (2.0,6.75) {Monitoring the Sustainable Development Goals\\with the GDELT Global Knowledge Graph};
+    \node[anchor=north west, inner sep=0, text=fclight, font=\fcmedium\fontsize{17}{21}\selectfont]
+      at (2.0,4.75) {The {\plexmono gkgnet} toolbox};
+    \node[anchor=south west, inner sep=0, text=white, align=left, font=\fcsemi\fontsize{12.5}{16}\selectfont] at (2.0,2.0)
+      {J\'anos Abonyi\enspace\textperiodcentered\enspace T\'imea Czvetk\'o\enspace\textperiodcentered\enspace Attila Ficsor\\Gergely Honti\enspace\textperiodcentered\enspace Viktor Sebesty\'en};
+    \node[anchor=south west, inner sep=0, text=fclight, font=\fclightface\fontsize{10.5}{13}\selectfont] at (2.0,1.35) {University of Pannonia, Veszpr\'em};
+    \node[anchor=south east, inner sep=0] at (19.0,1.3) {\fclogoinv[0.5]};
+  \end{scope}
+\end{tikzpicture}
+\newpage
+% ----------------------------------------------------------------- back cover
+\noindent\begin{tikzpicture}[remember picture, overlay, x=1cm, y=1cm]
+  \begin{scope}[shift={(current page.south west)}]
+    \fill[fcnavy] (0,0) rectangle (21,29.7);
+    \begin{scope}[shift={(-0.3,23.2)}, opacity=0.55]
+      \clip (0.3,0) rectangle (21.3,6.5);
+      \begin{scope}[yshift=-9.0cm]\input{cover_art}\end{scope}
+    \end{scope}
+    \fill[fcnavy, path fading=artfade, fading angle=180] (0,22.6) rectangle (21,25.4);
+    \node[anchor=north west, inner sep=0, text width=15.2cm, text=white, align=justify,
+          font=\fontsize{11.5}{16}\selectfont] at (2.9,20.6) {%
+      {\raggedright\fcbold\fontsize{15}{19}\selectfont What the world's news says about\\the Sustainable Development Goals\par}
+      \vspace{10pt}
+      Every fifteen minutes the GDELT Global Knowledge Graph tags the world's online news with themes, places and tone. Mapped to the seventeen Sustainable Development Goals, these tags show which problems receive attention, where, and together with which other problems. This book shows how to measure that attention reliably and cheaply on Google BigQuery --- and how to keep artefacts of the data apart from what the news actually says.\par\vspace{6pt}
+      It generalises the GDELT--SDG data package published by the authors in 2021 into lenses, validated SQL and a pandas twin, and adds what rebuilding it taught: that the choice of location types decides which countries appear at all, that one topic mapped to several goals creates links that no article intended, and that much of a topic network restates the taxonomy. On twelve months of fresh data --- 79.9 million articles --- it follows the water--energy--food--climate nexus through the year, maps the interlinkages of the goals in the world and in Hungary, compares countries as layers of a multiplex network and shows with hypergraphs that the news discusses the nexus mostly in pairs.\par\vspace{6pt}
+      Every method is implemented in {\plexmono gkgnet}, an open-source Python package with the data bundled. Each figure in the book is produced by an example script of the package; the same scripts run as Jupyter notebooks.};
+    \node[anchor=south west, inner sep=0, text=fclight, align=left, font=\fcmedium\fontsize{10}{14}\selectfont] at (2.9,2.0)
+      {{\plexmono pip install gkgnet}\\github.com/ComplexSystemsIntelligence/gkgnet};
+    \node[anchor=south east, inner sep=0] at (18.1,1.9) {\fclogoinv[0.5]};
+  \end{scope}
+\end{tikzpicture}
+\end{document}

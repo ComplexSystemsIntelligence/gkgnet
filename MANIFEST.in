@@ -1,2 +1,2 @@
-include README.md LICENSE CHANGELOG.md CITATION.cff
+include README.md LICENSE CHANGELOG.md CITATION.cff DESIGN.md
 recursive-include src/gkgnet/data *.csv *.csv.gz *.json *.sql

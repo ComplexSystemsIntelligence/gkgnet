@@ -22,6 +22,8 @@ import pandas as pd
 
 from . import sql as S
 
+__all__ = ["GKGSession", "BudgetExceeded"]
+
 GB = 1e9
 
 
@@ -31,6 +33,28 @@ class BudgetExceeded(RuntimeError):
 
 @dataclass
 class GKGSession:
+    """Cost-guarded BigQuery session.
+
+    Every query is dry-run first; queries above ``max_gb_per_query`` or beyond the session budget
+    ``max_gb_per_session`` raise :class:`BudgetExceeded` before any byte is billed, the cap is also
+    passed to BigQuery as ``maximum_bytes_billed``, every job can be written to a CSV ledger, and
+    results can be cached as Parquet files.
+
+    Parameters
+    ----------
+    project : str
+        Google Cloud project that runs (and is billed for) the queries.
+    location : str
+        BigQuery location of the jobs.
+    max_gb_per_query, max_gb_per_session : float
+        Byte caps in GB (10^9 bytes).
+    cache_dir, ledger_path : path-like, optional
+        Directory of the Parquet result cache and path of the CSV job ledger (both off if None).
+    sandbox : bool
+        The project is a BigQuery sandbox (no billing; 60-day table expiry).
+    client : google.cloud.bigquery.Client, optional
+        Pre-built client (tests use a fake one).
+    """
     project: str
     location: str = "US"
     max_gb_per_query: float = 50.0
@@ -58,6 +82,7 @@ class GKGSession:
     # ------------------------------------------------------------------ core
     @staticmethod
     def sql_hash(sql: str) -> str:
+        """Stable short hash of a SQL text (cache key and ledger id)."""
         return hashlib.sha256(" ".join(sql.split()).encode()).hexdigest()[:16]
 
     def dry_run(self, sql: str) -> int:
@@ -66,10 +91,12 @@ class GKGSession:
         return int(job.total_bytes_processed or 0)
 
     def estimate_gb(self, sql: str) -> float:
+        """Bytes the query would process, in GB (free dry run)."""
         return self.dry_run(sql) / GB
 
     def query(self, sql: str, *, max_gb: float | None = None, use_cache: bool = True,
               label: str = "") -> pd.DataFrame:
+        """Run a query within the byte caps and return a DataFrame (cached by SQL hash)."""
         h = self.sql_hash(sql)
         cpath = Path(self.cache_dir) / f"{h}.parquet" if self.cache_dir else None
         if use_cache and cpath is not None and cpath.exists():
@@ -117,6 +144,7 @@ class GKGSession:
 
     @property
     def spent_gb(self) -> float:
+        """GB billed (estimated) by this session so far."""
         return self._spent_gb
 
     def _log(self, h: str, label: str, est: int, billed: int, cache: bool) -> None:

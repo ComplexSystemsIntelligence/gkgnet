@@ -1,10 +1,21 @@
-\documentclass[10.5pt,twoside,openright]{book}
+\documentclass[11pt,a4paper,twoside,openright]{book}
 \input{preamble}
+\newcommand{\fcversion}{1.1}
+\newcommand{\fcdate}{November 2026}
+\addbibresource{references.bib}
+\hypersetup{pdftitle={Networks of News Attention in Python},pdfauthor={J\'anos Abonyi, T\'imea Czvetk\'o, Attila Ficsor, Gergely Honti, Viktor Sebesty\'en},pdfsubject={The gkgnet toolbox: monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph},pdfkeywords={GDELT, Global Knowledge Graph, BigQuery, news attention, Sustainable Development Goals, co-occurrence networks, hypergraphs, multilayer networks, Python}}
 \begin{document}
+\pagenumbering{alph}
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
+\cleardoublepage
 \frontmatter
-\input{chapters/00_title}
-\tableofcontents
+\input{titlepage}
+\cleardoublepage
 \input{chapters/00_preface}
+\cleardoublepage
+\tableofcontents
+\cleardoublepage
+\listoffigures
 \mainmatter
 \input{chapters/01_attention}
 \input{chapters/02_bigquery}
@@ -17,7 +28,14 @@
 \input{chapters/09_hypergraphs}
 \input{chapters/10_topics}
 \input{chapters/11_validity}
+\appendix
+\input{chapters/A_api}
+\input{chapters/B_examples}
+\input{chapters/C_methods}
 \backmatter
-\bibliographystyle{plainnat}
-\bibliography{refs}
+\printbibliography[heading=bibintoc]
+% the back cover goes on a left-hand (even) page
+\clearpage
+\ifodd\value{page}\null\thispagestyle{empty}\newpage\fi
+\includepdf[pages=2,pagecommand={\thispagestyle{empty}}]{cover/cover.pdf}
 \end{document}

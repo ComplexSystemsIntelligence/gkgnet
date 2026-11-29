@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import datetime as _dt
 import re
-from typing import Iterable, Sequence
+from collections.abc import Iterable, Sequence
 
 _TABLE_RE = re.compile(r"^[A-Za-z0-9_\-]+\.[A-Za-z0-9_]+\.[A-Za-z0-9_]+$")
 _PREFIX_RE = re.compile(r"^[A-Z0-9_]{2,40}$")

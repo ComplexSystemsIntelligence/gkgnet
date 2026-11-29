@@ -17,6 +17,9 @@ import networkx as nx
 import numpy as np
 import pandas as pd
 
+__all__ = ["add_normalisations", "flag_implied", "topic_edge_table", "top_k_backbone", "disparity_filter", "to_graph",
+           "export_gexf"]
+
 
 def add_normalisations(edges: pd.DataFrame, *, w: str = "Weight", a: str = "SOURCE_TOTAL",
                        b: str = "TARGET_TOTAL", n: str | float = "N_DOCS") -> pd.DataFrame:
@@ -51,8 +54,50 @@ def flag_implied(edges: pd.DataFrame, *, threshold: float = 0.98, w: str = "Weig
     return df
 
 
+def topic_edge_table(topic_edges: pd.DataFrame, topic_nodes: pd.DataFrame, codes=None) -> pd.DataFrame:
+    """Topic edges in the column convention of this module, with the topic totals attached.
+
+    Parameters
+    ----------
+    topic_edges, topic_nodes : DataFrame
+        :func:`gkgnet.datasets.topic_edges` and :func:`gkgnet.datasets.topic_nodes`.
+    codes : iterable, optional
+        Keep only edges between these codes (e.g. ``lens.group_codes([6])``).
+
+    Returns
+    -------
+    DataFrame
+        Columns ``Source, Target, Weight, SOURCE_TOTAL, TARGET_TOTAL`` plus the original columns.
+    """
+    e = topic_edges
+    if codes is not None:
+        keep = set(codes)
+        e = e[e["source"].isin(keep) & e["target"].isin(keep)]
+    e = e.copy()
+    tot = topic_nodes.set_index("code")["n"]
+    e["Source"], e["Target"], e["Weight"] = e["source"], e["target"], e["n"]
+    e["SOURCE_TOTAL"], e["TARGET_TOTAL"] = e["source"].map(tot), e["target"].map(tot)
+    return e.reset_index(drop=True)
+
+
+def top_k_backbone(edges: pd.DataFrame, k: int = 2, score: str = "COSINE", *, w: str = "Weight",
+                   a: str = "SOURCE_TOTAL", b: str = "TARGET_TOTAL") -> pd.DataFrame:
+    """Keep, for every node, its ``k`` strongest edges by ``score`` (the union over both endpoints).
+
+    ``score`` is a column of :func:`add_normalisations` (``COSINE`` by default) or any numeric
+    column of ``edges``. Unlike a global threshold, the rule keeps the local structure of weak nodes.
+    """
+    df = edges if score in edges.columns else add_normalisations(edges, w=w, a=a, b=b, n=1.0)
+    sel = set()
+    for col in ("Source", "Target"):
+        for _, g in df.groupby(col):
+            sel.update(g.nlargest(k, score).index)
+    return df.loc[sorted(sel)].copy()
+
+
 def to_graph(edges: pd.DataFrame, *, source: str = "Source", target: str = "Target",
              weight: str = "Weight", attrs=None, node_attrs: dict | None = None) -> nx.Graph:
+    """NetworkX graph from an edge table, keeping the other columns as edge attributes."""
     attrs = list(attrs) if attrs is not None else [c for c in edges.columns if c not in (source, target)]
     G = nx.from_pandas_edgelist(edges, source, target, edge_attr=attrs)
     if weight != "weight" and weight in attrs:
@@ -88,6 +133,7 @@ def disparity_filter(G: nx.Graph, alpha: float = 0.05, weight: str = "weight") -
 
 
 def export_gexf(G: nx.Graph, path) -> None:
+    """Write a graph as GEXF for Gephi (NaN and infinite attributes become 0)."""
     H = G.copy()
     for _, _, d in H.edges(data=True):
         for k, v in list(d.items()):

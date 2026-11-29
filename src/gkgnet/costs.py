@@ -10,10 +10,12 @@ always check the current price list.
 """
 from __future__ import annotations
 
-import datetime as _dt
-from typing import Iterable
+from collections.abc import Iterable
 
 from . import _checks as C
+
+__all__ = ["estimate_gb", "usd", "scenario_table", "COLUMN_GB_2019", "SLIM_GB", "SLIM_COLUMNS", "MENDELEY_COLUMNS",
+           "USD_PER_TIB", "FREE_TIB_PER_MONTH", "ANALYSIS_GB_PER_12_DAYS", "SLIM_TABLE_GB_PER_12_DAYS"]
 
 #: Full-year 2019 bytes per column (GB).
 COLUMN_GB_2019 = {
@@ -44,6 +46,7 @@ def estimate_gb(columns: Iterable[str], start, end) -> float:
 
 
 def usd(gb: float, free_tib_left: float = 0.0) -> float:
+    """On-demand price in USD of scanning ``gb`` gigabytes, after ``free_tib_left`` TiB of free tier."""
     tib = gb * 1e9 / 2**40
     return max(0.0, tib - free_tib_left) * USD_PER_TIB
 

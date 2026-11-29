@@ -18,10 +18,14 @@ validated in :mod:`gkgnet._checks`.
 from __future__ import annotations
 
 import datetime as _dt
-from typing import Iterable, Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 
 from . import _checks as C
 from . import geo
+
+__all__ = ["GKG_TABLE", "KINDS", "DEFAULT_THRESHOLDS", "lens_extract_sql", "lens_materialize_sql", "lens_aggregate_sql",
+           "partition_filter", "sample_days", "slim_select", "materialize_sql", "country_topic_sql", "country_group_sql",
+           "country_network_sql", "topic_network_sql", "daily_series_sql", "variants_summary_sql"]
 
 GKG_TABLE = "gdelt-bq.gdeltv2.gkg_partitioned"
 

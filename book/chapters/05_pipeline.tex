@@ -1,66 +1,102 @@
 \chapter{The pipeline: one scan, compact tables, verified aggregates}\label{ch:pipeline}
 
-\roadmap{This chapter follows the data from the public table to the long-format aggregates that
-all analyses use, and reports how the BigQuery and pandas implementations were checked against each
-other on real data.}
+\begin{roadmap}
+This chapter follows the data from the public table to the long-format aggregates that every analysis reads. It shows the extraction query, explains why aggregation groups articles by their bitmask before it expands any goal, lists the seven kinds of output, and reports how the BigQuery and pandas implementations were checked against each other on real data. A closing study asks how large an article sample must be -- and finds that its design matters as much as its size.
+\end{roadmap}
 
-\begin{figure}[ht]\centering
-\includegraphics[width=\linewidth]{tikz_pipeline}
-\caption{The \texttt{gkgnet} pipeline. The public GKG is scanned once; everything else runs on a
-compact table in the user's project. The pandas twin produces the same long tables from raw GKG
-files or article samples.}\label{fig:pipeline}
+\section{Overview}\label{sec:pipe:overview}
+
+The pipeline has two stages in BigQuery and one on the analyst's computer (\cref{fig:pipe:pipeline}). The public table is scanned once; everything else runs on a compact table in the user's project and, after aggregation, on a few megabytes of long tables. The pandas twin produces the same long tables from raw GKG files or from article samples, without BigQuery.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=5mm and 9mm]
+  \node[data, text width=27mm] (gkg) {\textbf{GDELT GKG 2.1}\\\scriptsize daily partitions\\\scriptsize Themes, Locations, V2Tone};
+  \node[block, text width=24mm, right=of gkg] (ext) {\textbf{one-scan extraction}\\\scriptsize lens codes $\to$ bitmasks};
+  \node[data, text width=26mm, right=of ext] (cmp) {\textbf{compact table}\\\scriptsize d, tone, k, cs, sm, uu\\\scriptsize 79.9 M rows, 7.3 GB};
+  \node[block, text width=26mm, below=9mm of cmp] (agg) {\textbf{two-stage aggregation}\\\scriptsize group by mask, then expand};
+  \node[data, text width=24mm, left=of agg] (long) {\textbf{long tables}\\\scriptsize kind, p, a, b, c, n, m, x};
+  \node[result, text width=27mm, left=of long] (an) {\textbf{analyses}\\\scriptsize time, interlinks, layers,\\\scriptsize hypergraphs, topics};
+  \node[data, text width=24mm, below=9mm of long, draw=fcgreen!70!black, fill=fcgreen!6] (raw) {\textbf{raw GKG files,}\\\textbf{article samples}};
+  \node[block, text width=26mm, right=of raw, draw=fcgreen!70!black, fill=fcgreen!6] (loc) {\textbf{pandas twin}\\\scriptsize\code{gkgnet.local}};
+  \draw[arrow] (gkg) -- node[above, font=\scriptsize]{79 GB} (ext);
+  \draw[arrow] (ext) -- (cmp);
+  \draw[arrow] (cmp) -- node[right, font=\scriptsize]{2--7 GB} (agg);
+  \draw[arrow] (agg) -- (long);
+  \draw[arrow] (long) -- (an);
+  \draw[arrow, fcgreen!70!black] (raw) -- (loc);
+  \draw[arrow, fcgreen!70!black] (loc.north) to[out=90, in=-60] (long.south east);
+  \begin{scope}[on background layer]
+    \node[fit=(ext)(cmp)(agg), draw=fcbrand!40, dashed, rounded corners=5pt, inner sep=5pt, label={[font=\scriptsize, text=fcbrand]above:in your BigQuery project}] {};
+  \end{scope}
+\end{tikzpicture}
+\caption[The pipeline]{The pipeline of \code{gkgnet}. The public table is scanned once into a compact table; aggregation produces small long-format tables; the pandas twin produces the same tables from raw files or samples. Byte counts are those of the bundled data.}\label{fig:pipe:pipeline}
 \end{figure}
 
-\section{Extraction}
-\texttt{sql.lens\_extract\_sql} builds a single query that reads \texttt{Themes}, \texttt{Locations}
-and \texttt{V2Tone} for a date range, keeps the lens codes of each article, looks up their goal masks
-in a constant array and computes \texttt{sm} and \texttt{uu} as in Chapter~\ref{ch:lenses}. Articles
-without any lens code are dropped. The result has six columns: date \texttt{d}, \texttt{tone}, codes
-\texttt{k}, countries \texttt{cs}, \texttt{sm} and \texttt{uu}. For the bundled window it holds 79.9
-million articles in 7.3~GB, on average 4.85 goals and 1.75 countries per article.
+\section{Extraction}\label{sec:pipe:extract}
 
-\section{Two-stage aggregation}
-A naive aggregation would expand every article into its goals, goal pairs and country pairs. Instead,
-\texttt{sql.lens\_aggregate\_sql} first groups articles by period, unit and bitmask, summing counts and
-tones, and expands the bits only for the distinct masks. The number of distinct masks per month and
-unit is orders of magnitude smaller than the number of articles. Seven kinds of output share one
-long format with columns \texttt{kind, p, a, b, c, n, m, x}:
+\code{sql.lens\_extract\_sql} builds a single query that reads \code{Themes}, \code{Locations} and \code{V2Tone} for a date range, keeps the lens codes of each article, looks up their goal masks in a constant array indexed by the code, and computes $\msm$, $\mtw$ and $\muu$ as in \cref{alg:lens:encode}. Articles without any lens code are dropped. \code{lens\_materialize\_sql} wraps the query into a \code{CREATE TABLE \dots{} CLUSTER BY d}. The result has six columns: the date \code{d}, the \code{tone}, the codes \code{k}, the countries \code{cs}, and the masks \code{sm} and \code{uu}. For the bundled window it holds 79.9 million articles in 7.3~GB, on average 4.85 goals and 1.75 countries per article.
 
-\begin{center}\small
-\begin{tabularx}{\linewidth}{lX}\toprule
-kind & content\\\midrule
-\texttt{cm} & month $\times$ country or region $\times$ goal: articles, mean tone, negative articles\\
-\texttt{dd} & day $\times$ region $\times$ goal\\
-\texttt{hs} & goal sets (bitmasks) per region over the window\\
-\texttt{pc} & month $\times$ region $\times$ goal pair: $n$ and $n_{\mathrm{sup}}$\\
-\texttt{tn}, \texttt{te} & topic nodes; topic edges among the codes of selected goals\\
-\texttt{ce} & country co-mention edges, overall and for selected goals\\\bottomrule
-\end{tabularx}\end{center}
+\pysnippet{examples/02_bigquery/plot_02_sql_builders.py}{extract}
 
-Thresholds keep the output small (for example, goal sets with at least 1000 articles worldwide);
-they are parameters and are recorded in the manifest of the bundled data.
+Every value interpolated into SQL passes through a validator first -- dates, table identifiers, prefixes, codes and region members -- so that the builders cannot be used to inject SQL. The query built by the package is byte-identical to the one that produced the bundled data, which is shipped in \code{gkgnet/data/sql}.
 
-\section{The pandas twin and its verification}
-\texttt{local.aggregate} implements the same definitions in pandas. It reads article frames built
-from raw GKG files (\texttt{local.articles\_from\_gkg}) or from the bundled sample. To verify that the
-two implementations agree, we drew a deterministic 10\% sample of the SDG-coded articles of 25
-November 2026 (23\,309 articles), exported it together with its BigQuery aggregates computed with all
-thresholds set to one, and recomputed the aggregates locally. All 40\,338 aggregate rows matched:
-counts exactly, mean tones within $1.4\times10^{-14}$. The per-article masks agreed for every article.
-The SQL builders of the package reproduce the executed extraction query byte for byte, and the
-aggregation builder, run again on the sample, returned identical row counts and sums for every kind.
-These checks are part of the test suite.
+\section{Two-stage aggregation}\label{sec:pipe:aggregate}
 
-\begin{methodbox}{Method summary: from GKG to long tables}
-\begin{enumerate}
-\item \texttt{lens\_materialize\_sql}: one scan of the public table into a clustered compact table.
-\item \texttt{lens\_aggregate\_sql}: group by period, unit and bitmask; expand bits; apply thresholds.
-\item Export the long tables (a few MB) and analyse them locally.
-\item For raw files or samples, \texttt{local.aggregate} gives the same tables without BigQuery.
-\end{enumerate}
-\end{methodbox}
+A naive aggregation expands every article into its goals, goal pairs and country pairs, which multiplies 80 million rows by the number of goals or pairs. \code{sql.lens\_aggregate\_sql} instead groups articles by period, unit and bitmask first, summing counts and tones, and expands the bits only for the distinct masks (\cref{alg:pipe:aggregate}). The number of distinct masks per month and unit is orders of magnitude smaller than the number of articles, and the cost of the query no longer depends on how many goals the lens has. The content-supported pair count needs the $\muu$ masks as well, so pairs are grouped by $(\msm,\muu)$.
 
-\section{Refreshing the data}
-The script \texttt{scripts/refresh\_sample.py} reruns the extraction and aggregation for the last
-twelve complete months and rebuilds the bundled files and their manifest. With the SDG lens a refresh
-reads about 80~GB and stays within the free tier.
+\begin{algobox}{Two-stage aggregation of goal pairs}{pipe:aggregate}
+\KwIn{compact table (\code{d}, \code{tone}, \code{sm}, \code{uu}, \code{cs}), regions, period length}
+\KwOut{rows (period $p$, region $r$, goals $a<b$, $n_{ab}$, $\nsup_{ab}$)}
+\tcp{stage 1: group articles by their encoding}
+$W\gets$ \code{GROUP BY} $(p, r, \msm, \muu)$ with $w=$ number of articles\tcp*{one row per distinct encoding}
+\tcp{stage 2: expand the bits of the distinct encodings only}
+\For{each row $(p,r,\msm,\muu,w)$ of $W$}{
+  \For{each pair $a<b$ of bits of $\msm$}{
+    $n_{ab}(p,r)\mathrel{+}=w$\;
+    \lIf{no mask of $\muu$ contains both bits}{$\nsup_{ab}(p,r)\mathrel{+}=w$}
+  }
+}
+\Return the rows $(p,r,a,b,n_{ab},\nsup_{ab})$\;
+\end{algobox}
+
+Seven kinds of output share one long format with the columns \code{kind, p, a, b, c, n, m, x} (\cref{tab:pipe:kinds}). Thresholds keep the output small -- for example, goal sets with at least 1000 articles worldwide; they are parameters and are recorded in the manifest of the bundled data.
+
+\begin{table}[htbp]\centering\small
+\caption{The seven kinds of long-format output.}\label{tab:pipe:kinds}
+\begin{tabularx}{\textwidth}{@{}l X r@{}}\toprule
+kind & content & rows (bundled)\\\midrule
+\code{cm} & month $\times$ country or region $\times$ goal: articles, mean tone, negative articles & 59\,871\\
+\code{dd} & day $\times$ region $\times$ goal & 28\,296\\
+\code{hs} & goal sets (bitmasks) per region over the window & 12\,249\\
+\code{pc} & month $\times$ region $\times$ goal pair: $n$ and $\nsup$ & 7\,072\\
+\code{tn}, \code{te} & topic nodes; topic edges among the codes of the focus goals & 852, 7\,428\\
+\code{ce} & country co-mention edges, for all SDG news and for selected goals & 30\,514\\\bottomrule
+\end{tabularx}\end{table}
+
+\pysnippet{examples/02_bigquery/plot_02_sql_builders.py}{aggregate}
+
+Of the thresholds, the one of the goal sets matters most, because the number of distinct sets grows combinatorially with the number of goals an article touches. On the article sample of one day (\cref{fig:pipe:threshold}), 2863 distinct sets occur; keeping those with at least ten articles leaves 313 sets that still represent three quarters of the articles. \Cref{sec:val:provenance} repeats the study on the twelve-month table.
+
+\exfig{02_bigquery/plot_02_sql_builders_1}[The goal-set threshold]{Distinct goal sets kept (left) and share of articles they represent (right) as a function of the minimum number of articles per set; pandas twin on the article sample of 25 November 2026. Produced by \code{examples/02\_bigquery/plot\_02\_sql\_builders.py}.}{pipe:threshold}
+
+\section{The pandas twin and its verification}\label{sec:pipe:twin}
+
+\code{local.aggregate} implements the same definitions in pandas. It reads article frames built from raw GKG files (\code{local.articles\_from\_gkg}) or from the bundled sample. To verify that the two implementations agree, we drew a deterministic 10\,\% sample of the SDG-coded articles of 25 November 2026 (23\,309 articles), exported it together with its BigQuery aggregates computed with all thresholds set to one, and recomputed the aggregates locally. All 40\,338 aggregate rows matched: counts exactly, mean tones within $1.4\times10^{-14}$ (\cref{fig:pipe:twin}); the per-article masks agreed for every article. The SQL builders of the package reproduce the executed extraction query byte for byte, and the aggregation builder, run again on the sample in BigQuery, returned identical row counts and sums for every kind. These checks are part of the test suite.
+
+\pysnippet{examples/02_bigquery/plot_03_pandas_twin.py}{twin}
+
+\exfig[0.55\textwidth]{02_bigquery/plot_03_pandas_twin_1}[BigQuery and the pandas twin]{Aggregate counts of the article sample computed by the pandas twin against those computed in BigQuery: all 40\,338 rows are identical. Produced by \code{examples/02\_bigquery/plot\_03\_pandas\_twin.py}.}{pipe:twin}
+
+\section{How large must a sample be?}\label{sec:pipe:sample}
+
+Samples are attractive: a 10\,\% sample of a year costs a tenth of the full extraction to store and to aggregate. The daily table gives the exact goal shares of 25 November 2026, so the article sample of that day can be judged against them (\cref{fig:pipe:sample}). Subsamples of the sample show the error of the 17 estimated shares falling with the number of articles -- but it levels off at about 1.2 percentage points, about twice the error of simple random samples of the same size (0.6 points for 23\,000 articles). The sample was drawn deterministically with a hash function, and it contains groups of identical article records (up to 110 articles with the same codes, countries and tone). A sample that keeps or drops such groups together behaves like a cluster sample, whose error exceeds the binomial one. For estimates from samples, the design of the sample matters as much as its size; the bundled long tables are therefore computed from all articles.
+
+\exfig[0.72\textwidth]{02_bigquery/plot_03_pandas_twin_2}[Sampling error of the goal shares]{Largest error of the 17 goal shares estimated from subsamples of the article sample of 25 November 2026 (line: mean, band: range of 20 draws) and from simulated simple random samples (dashed). Produced by \code{examples/02\_bigquery/plot\_03\_pandas\_twin.py}.}{pipe:sample}
+
+\section{Refreshing the data}\label{sec:pipe:refresh}
+
+The script \code{scripts/refresh\_sample.py} reruns the extraction and aggregation for the last twelve complete months and rebuilds the bundled files and their manifest. With the SDG lens a refresh reads about 80~GB and stays within the free tier; a monitoring page updated every month would scan less than a tenth of the free terabyte.
+
+\begin{summarybox}{From the Global Knowledge Graph to long tables}
+One query scans the public table and stores a clustered compact table with the date, tone, lens codes, countries and the bitmasks $\msm$ and $\muu$ of every article. The aggregation groups articles by period, unit and encoding before it expands any goal, so that its cost does not grow with the number of goals, and returns seven kinds of long-format output with recorded thresholds. The pandas twin computes the same tables from raw files or samples; on a real sample, all 40\,338 aggregate rows agree exactly with BigQuery. In \code{gkgnet}: \code{sql.lens\_extract\_sql}, \code{sql.lens\_materialize\_sql}, \code{sql.lens\_aggregate\_sql}, \code{local.articles\_from\_gkg}, \code{local.annotate}, \code{local.aggregate}.
+\end{summarybox}

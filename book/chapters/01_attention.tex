@@ -1,72 +1,91 @@
 \chapter{News attention as a sustainability signal}\label{ch:attention}
 
-\roadmap{This chapter explains why news coverage is worth measuring for sustainability policy,
-what the GDELT Global Knowledge Graph records, what the 2021 package did and what \texttt{gkgnet}
-changes. It ends with a map of the rest of the book.}
+\begin{roadmap}
+Indicators of the Sustainable Development Goals measure outcomes; the news measures attention. This chapter explains why attention is worth measuring, how a news archive adds a fourth view to the established ways of studying interactions between the goals, what the GDELT Global Knowledge Graph records, and what changed when the 2021 scripts became a package. It ends with a first session on the bundled data and a map of the book.
+\end{roadmap}
 
-\section{Attention is a resource}
-Indicators of the Sustainable Development Goals describe outcomes: access to water, emissions,
-undernourishment. They arrive late and say little about which problems societies are currently
-discussing. News coverage measures something different and complementary: the public attention a
-problem receives, the places it is associated with, and the other problems it is discussed with.
-Attention is limited, it shifts quickly, and it shapes which issues reach political agendas. For a
-monitoring tool this makes it a useful early signal, provided that its measurement is transparent
-about what it counts.
+\section{Attention is a resource}\label{sec:att:resource}
 
-Interactions between the goals are a central question of SDG research \citep{nilsson2016nature,
-pradhan2017earthsfuture}. Our earlier work studied them through indicator networks
-\citep{sebestyen2019jem,sebestyen2019dib}, causality analysis of indicator time series
-\citep{dorgo2018sustainability} and text mining of voluntary national reviews
-\citep{sebestyen2020jem}. News adds a fourth view: two goals are linked when the same articles
-discuss them, which captures how problems are framed together rather than how outcomes covary.
+The indicators of the Sustainable Development Goals describe outcomes: access to safe water, emissions, undernourishment, school enrolment. They arrive with a delay of one or more years and say little about which problems societies are currently discussing. News coverage measures something different and complementary: the public attention a problem receives, the places it is associated with and the other problems it is discussed with.
 
-\section{The Global Knowledge Graph}
-The GDELT Project monitors print, broadcast and web news worldwide and publishes structured records
-every fifteen minutes \citep{leetaru2013gdelt}. The Global Knowledge Graph (GKG, version 2.1) has
-one record per article with, among others, the themes detected in the text, the locations mentioned,
-persons, organisations and a tone vector \citep{gdelt2015gkg}. The themes include the World Bank
-topical taxonomy: codes such as \texttt{WB\_139\_SANITATION} or \texttt{WB\_507\_ENERGY\_AND\_EXTRACTIVES}.
-The full GKG is available as a public BigQuery table, partitioned by ingestion day, and anyone with
-a Google account can query it; the first terabyte scanned each month is free \citep{bigquerypricing}.
+Attention is a scarce resource. Public arenas have a limited carrying capacity, and problems compete for it \cite{hilgartner1988}; issues rise into prominence and fade again even when the underlying conditions persist, a pattern first described for environmental questions as the issue-attention cycle \cite{downs1972}; and the salience that the media give to issues shapes the agenda of the public \cite{mccombs1972}. For a monitoring tool this makes attention a useful early signal of what is on the agenda -- provided that its measurement is transparent about what it counts. Most of this book is about that proviso.
 
-\section{From the 2021 scripts to a package}
-The 2021 data article \citep{honti2021dib} shipped an expert mapping of 1120 World Bank topics to the
-17 goals, SQL scripts for 2019 and the resulting tables, and demonstrated them on SDG 6. Rebuilding
-it as a package meant generalising every fixed choice into a parameter, but it also exposed
-choices that change results. Three of them run through this book:
-\begin{itemize}
-\item \textbf{Location types.} A country can be ``mentioned'' as a country, a state or a city. The
-published scripts keep foreign cities only, which assigns no articles at all to the United States;
-the published country table corresponds to using every type (Chapter~\ref{ch:geography}).
-\item \textbf{Mapping-induced links.} One World Bank topic may belong to several goals. An article
-that mentions only that topic then links those goals although its content says nothing about their
-relation. For some pairs this is close to half of all co-occurrence (Chapter~\ref{ch:interlinks}).
-\item \textbf{Taxonomy-implied edges.} GDELT tags a parent topic together with its children, so the
-strongest edges of a topic network often restate the taxonomy (Chapter~\ref{ch:topics}).
+\section{Four views of goal interactions}\label{sec:att:views}
+
+Interactions between the goals are a central question of sustainability research: progress towards one goal may support or hinder progress towards another, and policies need to know which \cite{nilsson2016nature,pradhan2017earthsfuture}. Our group has studied them from three directions: networks of the indicators and their correlations \cite{sebestyen2019jem,sebestyen2019dib}, causality analysis of indicator time series \cite{dorgo2018sustainability}, and text mining of the voluntary national reviews in which governments report on their strategies \cite{sebestyen2020jem}. News adds a fourth view (\cref{fig:att:views}). Two goals are linked when the same articles discuss them, which captures how problems are \emph{framed together} rather than how outcomes covary. The four views answer different questions, and agreement between them is informative precisely because their sources are independent.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=4mm and 6mm]
+  \node[data, text width=26mm] (ind) {Indicator values\\\footnotesize SDG database};
+  \node[data, text width=26mm, right=of ind] (ts) {Indicator series\\\footnotesize yearly, by country};
+  \node[data, text width=26mm, right=of ts] (vnr) {Strategy texts\\\footnotesize national reviews};
+  \node[data, text width=26mm, right=of vnr, draw=fcverm!80!black, fill=fcverm!8] (news) {World news\\\footnotesize every 15 minutes};
+  \node[block, text width=26mm, below=7mm of ind] (a) {correlation\\networks};
+  \node[block, text width=26mm, below=7mm of ts] (b) {causality\\analysis};
+  \node[block, text width=26mm, below=7mm of vnr] (c) {text mining,\\co-occurrence};
+  \node[block, text width=26mm, below=7mm of news, draw=fcverm!80!black, fill=fcverm!8] (d) {attention,\\co-mention};
+  \node[result, text width=26mm, below=7mm of a] (ra) {outcomes\\covary};
+  \node[result, text width=26mm, below=7mm of b] (rb) {one outcome\\precedes another};
+  \node[result, text width=26mm, below=7mm of c] (rc) {governments\\plan jointly};
+  \node[result, text width=26mm, below=7mm of d] (rd) {the public discusses\\jointly};
+  \foreach \u/\v in {ind/a, ts/b, vnr/c, news/d, a/ra, b/rb, c/rc, d/rd} \draw[arrow] (\u) -- (\v);
+  \node[note, below=2mm of rd] {this book};
+  \node[note, below=2mm of rb] {\cite{dorgo2018sustainability}};
+  \node[note, below=2mm of ra] {\cite{sebestyen2019jem}};
+  \node[note, below=2mm of rc] {\cite{sebestyen2020jem}};
+\end{tikzpicture}
+\caption[Four views of the interactions between the goals]{Four views of the interactions between the goals. Each starts from a different source (top), uses a different method (middle) and answers a different question (bottom). The news view of this book measures which problems are discussed together.}\label{fig:att:views}
+\end{figure}
+
+\section{The Global Knowledge Graph}\label{sec:att:gkg}
+
+The GDELT Project monitors print, broadcast and web news worldwide and publishes structured records every fifteen minutes \cite{leetaru2013gdelt}. The Global Knowledge Graph (GKG, version 2.1) has one record per article with, among others, the themes detected in the text, the locations mentioned, persons, organisations and a tone vector \cite{gdelt2015gkg}. The themes include the World Bank topical taxonomy, with codes such as \code{WB\_139\_SANITATION} or \code{WB\_507\_ENERGY\_AND\_EXTRACTIVES}. The whole archive is a public table on Google BigQuery, partitioned by ingestion day, and anyone with a Google account can query it; the first terabyte scanned each month is free \cite{bigquerypricing}.
+
+GDELT is not a census of the news. Its source list is large but neither complete nor stable, and comparisons with other news archives find substantial differences in scale and in the sources covered, although the geography of the news agrees well \cite{kwak2016}. Counts are therefore best read as shares and compared within one unit over time; \cref{ch:validity} returns to these limits.
+
+\section{From the 2021 scripts to a package}\label{sec:att:package}
+
+The 2021 data article \cite{honti2021dib} shipped an expert mapping of 1120 World Bank topics to the 17 goals, SQL scripts for the year 2019 and the resulting tables, and demonstrated them on SDG 6 \cite{czvetko2021heliyon}. Rebuilding them as a package meant turning every fixed choice into a parameter, and it exposed three choices that change results. They run through the book.
+\begin{itemize}[nosep, leftmargin=*]
+\item \textbf{Location types.} A country can be ``mentioned'' as a country, a state or a city. The published scripts keep cities outside the United States only, which assigns no article at all to the United States; the published country table corresponds to using every type (\cref{ch:geography}).
+\item \textbf{Mapping-induced links.} One World Bank topic may belong to several goals. An article that mentions only that topic then links those goals, although its content says nothing about their relation. For some pairs this is close to half of all co-occurrence (\cref{ch:lenses,ch:interlinks}).
+\item \textbf{Taxonomy-implied edges.} GDELT tags a parent topic together with its children, so the strongest edges of a topic network often restate the taxonomy (\cref{ch:topics}).
 \end{itemize}
 
-\section{What gkgnet offers}
-The package has four layers. The \emph{extraction layer} builds and runs validated SQL that scans the
-public GKG once and stores a compact table in the user's project, with dry runs, byte caps and a
-ledger guarding the cost. The \emph{lens layer} maps themes to analytical groups; the SDG lens is
-bundled, and any mapping of up to 62 groups can be defined. The \emph{aggregation layer} produces a
-small number of long-format tables, either in BigQuery or with an equivalent pandas implementation.
-The \emph{analysis layer} contains the methods of Chapters~\ref{ch:time}--\ref{ch:topics}.
+The package has four layers (\cref{fig:att:layers}). The \emph{extraction layer} builds and runs validated SQL that scans the public table once and stores a compact table in the user's project, with dry runs, byte caps and a ledger guarding the cost. The \emph{lens layer} maps themes to analytical groups; the SDG lens is bundled, and any mapping of up to 62 groups can be defined. The \emph{aggregation layer} produces a small number of long-format tables, either in BigQuery or with an equivalent pandas implementation. The \emph{analysis layer} contains the methods of \cref{ch:time,ch:interlinks,ch:layers,ch:hypergraphs,ch:topics}, and \code{gkgnet.viz} draws their results.
 
-\begin{verbatim}
-import gkgnet
-from gkgnet import datasets as ds, interlink
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1mm, y=1mm]
+  \node[block, text width=26mm] (lens) at (-33,0) {\textbf{lens}\\\footnotesize\code{Lens}, \code{sdg\_lens}};
+  \node[block, text width=26mm] (sql) at (0,0) {\textbf{extraction}\\\footnotesize\code{sql}, \code{bq}, \code{costs}};
+  \node[block, text width=26mm] (agg) at (33,0) {\textbf{aggregation}\\\footnotesize\code{sql}, \code{local}};
+  \node[data, text width=26mm] (data) at (0,-17) {\textbf{long tables}\\\footnotesize\code{datasets}};
+  \foreach \n/\x in {timeseries/-42, interlink/-21, multilayer/0, hypergraph/21, network/42}
+    \node[block, text width=17mm, minimum width=19mm, font=\scriptsize] (\n) at (\x,-34) {\code{\n}};
+  \node[result, text width=40mm] (viz) at (0,-49) {\textbf{figures}\enspace\footnotesize\code{viz}};
+  \draw[arrow] (lens) -- (sql); \draw[arrow] (sql) -- (agg); \draw[arrow] (agg.south) -- (data.north east);
+  \foreach \n in {timeseries, interlink, multilayer, hypergraph, network} {\draw[arrow] (data.south) -- (\n.north); \draw[arrow] (\n.south) -- (viz.north);}
+  \node[note, anchor=west] at ([xshift=3mm]data.east) {bundled: 79.9 M articles, 3.5 MB};
+\end{tikzpicture}
+\caption[The layers of the package]{The layers of \code{gkgnet}. A lens drives the extraction; the aggregation turns the compact table into long-format tables, which every analysis module reads; \code{viz} draws the results.}\label{fig:att:layers}
+\end{figure}
 
-monthly, pairs = ds.monthly(), ds.sdg_pairs()
-table = interlink.pair_table(pairs, monthly, region="WORLD")
-table.sort_values("npmi_sup", ascending=False).head()
-\end{verbatim}
+\section{A first session}\label{sec:att:first}
 
-\section{Map of the book}
-Chapter~\ref{ch:bigquery} describes the GKG on BigQuery and the cost model. Chapter~\ref{ch:lenses}
-introduces lenses and the bitmask encoding of articles, Chapter~\ref{ch:geography} the geography of
-mentions and Chapter~\ref{ch:pipeline} the extraction pipeline and its validation.
-Chapters~\ref{ch:time}--\ref{ch:topics} analyse the bundled data: attention over time, goal
-interlinkages, countries and layers, goal combinations as hypergraphs, and topic networks.
-Chapter~\ref{ch:validity} reports what we could and could not reproduce from 2021 and lists the
-limits of news-based monitoring.
+The bundled data need no account. The monthly table has one row per month, unit (a country or a region) and goal; the goal $0$ counts every SDG-coded article of the unit, so that shares are ratios of two rows. The manifest records where the data come from.
+
+\pysnippet{examples/01_basics/plot_01_first_look.py}{load}
+
+One function draws the monthly shares of all goals (\cref{fig:att:first}). Two features stand out and recur throughout the book. First, the goals differ strongly in level: two thirds of SDG-coded news touches peace, justice and institutions (SDG 16), but only 2--3\,\% gender equality (SDG 5). This reflects how broadly the topics of a goal are tagged as much as editorial attention (\cref{sec:lens:mapping}), so each row is best read over time rather than compared with the others. Second, the rows move: water (SDG 6) rises from 16--17\,\% in the winter to 21\,\% in July and August 2026, and life below water (SDG 14) and life on land (SDG 15) follow it (\cref{ch:time}).
+
+\pysnippet{examples/01_basics/plot_01_first_look.py}{heatmap}
+
+\exfig{01_basics/plot_01_first_look_1}[Monthly shares of the goals, worldwide]{Share of SDG-coded articles that mention each goal, by month, worldwide; the last column covers 1--28 November 2026. Produced by \code{examples/01\_basics/plot\_01\_first\_look.py}.}{att:first}
+
+\begin{hintbox}{Reading the shares}
+A share is the fraction of the \emph{SDG-coded} articles of a unit that mention a goal, not the fraction of all news. An article mentions 4.85 goals on average, so the shares of the 17 goals add up to far more than 100\,\%. Compare a goal with itself over time or across units, and compare goals with each other only through relative measures such as those of \cref{ch:interlinks,ch:layers}.
+\end{hintbox}
+
+\section{Map of the book}\label{sec:att:map}
+
+\Cref{ch:bigquery} describes the Global Knowledge Graph on BigQuery and the cost model of the package. \Cref{ch:lenses} introduces lenses and the bitmask encoding of articles, \cref{ch:geography} the geography of mentions and \cref{ch:pipeline} the extraction pipeline and its verification. \Cref{ch:time,ch:interlinks,ch:layers,ch:hypergraphs,ch:topics} analyse the bundled data: attention over time, interlinkages between the goals, countries and layers, goal combinations as hypergraphs, and topic networks. \Cref{ch:validity} reports what could and could not be reproduced from 2021 and lists the limits of news-based monitoring.

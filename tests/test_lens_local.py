@@ -5,7 +5,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from gkgnet import datasets as ds, local, sql
+from gkgnet import datasets as ds
+from gkgnet import local, sql
 from gkgnet.lens import Lens, custom_lens, sdg_lens
 
 

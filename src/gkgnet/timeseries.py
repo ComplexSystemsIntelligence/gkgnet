@@ -15,6 +15,8 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
+__all__ = ["shares", "weekday_profile", "weekday_adjust", "anomalies", "granger", "lead_lag", "bh", "cross_correlation"]
+
 
 def shares(daily: pd.DataFrame, region: str = "WORLD", groups=range(1, 18)) -> pd.DataFrame:
     """Date x group table of the share of lens articles that mention each group."""
@@ -32,6 +34,7 @@ def weekday_adjust(x: pd.DataFrame | pd.Series) -> pd.DataFrame | pd.Series:
 
 
 def weekday_profile(x: pd.DataFrame | pd.Series):
+    """Mean weekday profile of a daily series, normalised to mean 1 (Monday = 0)."""
     idx = pd.DatetimeIndex(x.index)
     prof = x.groupby(idx.dayofweek).mean()
     return prof / prof.mean()

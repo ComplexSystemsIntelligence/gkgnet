@@ -1,7 +1,11 @@
 import numpy as np
 import pandas as pd
 
-from gkgnet import datasets as ds, hypergraph as HG, interlink as IL, multilayer as ML, timeseries as TS
+from gkgnet import datasets as ds
+from gkgnet import hypergraph as HG
+from gkgnet import interlink as IL
+from gkgnet import multilayer as ML
+from gkgnet import timeseries as TS
 
 
 def test_pair_table_independence():

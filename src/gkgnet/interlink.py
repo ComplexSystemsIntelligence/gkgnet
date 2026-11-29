@@ -21,6 +21,8 @@ import itertools
 import numpy as np
 import pandas as pd
 
+__all__ = ["pair_table", "matrix", "emerging", "contrast", "g2", "all_pairs"]
+
 
 def _marginals(monthly: pd.DataFrame, region: str, months) -> tuple[pd.Series, float]:
     unit = region
@@ -119,4 +121,5 @@ def contrast(pairs: pd.DataFrame, monthly: pd.DataFrame, region_a: str, region_b
 
 
 def all_pairs(groups=range(1, 18)):
+    """All unordered pairs of ``groups`` (136 pairs for the 17 goals)."""
     return list(itertools.combinations(list(groups), 2))

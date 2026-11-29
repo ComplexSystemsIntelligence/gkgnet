@@ -19,6 +19,7 @@ topic_nodes()      World Bank topics of the SDG lens with article counts
 topic_edges()      co-occurrence of World Bank topics of the nexus SDGs (2, 3, 6, 7, 10, 13)
 country_edges()    countries mentioned together, for all SDG news and for SDG 2, 6, 7, 13
 articles()         1/10 sample of the SDG-coded articles of 2026-11-25 (article level)
+reproduction_2019  published 2019 country totals of the 2021 package and a 12-day re-extraction
 =================  ===========================================================================
 
 Data terms: GDELT data may be used and redistributed without restriction, provided the GDELT
@@ -28,12 +29,15 @@ Project is cited with a link to https://www.gdeltproject.org/. The WB->SDG mappi
 from __future__ import annotations
 
 import json
-from functools import lru_cache
+from functools import cache
 from importlib import resources
 
 import pandas as pd
 
-from .lens import Lens, SDG_NAMES
+from .lens import SDG_NAMES, Lens
+
+__all__ = ["monthly", "daily", "sdg_sets", "sdg_pairs", "topic_nodes", "topic_edges", "country_edges", "articles",
+           "sample_reference", "reproduction_2019", "long_table", "manifest", "sdg_label", "REGIONS"]
 
 E1 = "sdg_2511_2611_e1.csv.gz"
 E2 = "sdg_2511_2611_e2.csv.gz"
@@ -45,7 +49,7 @@ def _path(name):
     return resources.files("gkgnet") / "data" / name
 
 
-@lru_cache(maxsize=None)
+@cache
 def _long(name: str) -> pd.DataFrame:
     with _path(name).open("rb") as fh:
         df = pd.read_csv(fh, compression="gzip", keep_default_na=False, na_values=[""],
@@ -67,6 +71,7 @@ def long_table(which: str = "all") -> pd.DataFrame:
 
 
 def manifest() -> dict:
+    """Provenance of the bundled data: window, executed SQL, row counts, checksums, scan costs, validation."""
     with _path("MANIFEST.json").open("r", encoding="utf-8") as fh:
         return json.load(fh)
 
@@ -185,5 +190,19 @@ def sample_reference() -> pd.DataFrame:
     return d.reset_index(drop=True)
 
 
+def reproduction_2019() -> pd.DataFrame:
+    """Published 2019 country totals of the 2021 package next to a 12-day re-extraction.
+
+    Columns ``fips, published_total, published_water, sample_total, sample_water, sample_sdg6``.
+    ``published_*`` are the totals of ``country_topic.csv`` of Honti et al. (2021) (all articles with a
+    World Bank topic, and those with topic 137 *Water*); ``sample_*`` were extracted from the 15th day
+    of every month of 2019 with all location types (multiply by 365/12 to compare). Missing values
+    mark countries present in only one of the two sources.
+    """
+    with _path("reproduction_2019.csv").open("rb") as fh:
+        return pd.read_csv(fh, keep_default_na=False, na_values=[""])
+
+
 def sdg_label(g: int, short: bool = False) -> str:
+    """``"SDG 6 Clean water and sanitation"`` (or ``"SDG 6"`` with ``short=True``)."""
     return f"SDG {g}" if short else f"SDG {g} {SDG_NAMES.get(int(g), '')}".strip()

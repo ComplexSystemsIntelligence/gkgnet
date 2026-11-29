@@ -1,7 +1,7 @@
 {
   "title": "gkgnet: networks of news attention from the GDELT Global Knowledge Graph",
   "upload_type": "software",
-  "version": "1.0",
+  "version": "1.1",
   "license": "MIT",
   "description": "Python package, data and companion book for cost-guarded analysis of the GDELT Global Knowledge Graph on Google BigQuery: lenses (bundled 17-SDG lens), mapping-aware goal interlinkages, attention time series, multilayer country comparison and hypergraphs. Bundled data: 79.9 million SDG-coded articles, 1 Nov 2025 - 28 Nov 2026.",
   "creators": [

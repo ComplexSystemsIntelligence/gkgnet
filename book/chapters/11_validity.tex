@@ -1,58 +1,68 @@
 \chapter{Validity, reproduction and limits}\label{ch:validity}
 
-\roadmap{A monitoring tool is only as good as our knowledge of what it measures. This chapter
-reports the reproduction of the 2021 results, summarises the checks built into the package, and
-lists the limits of news-based monitoring of the goals.}
+\begin{roadmap}
+A monitoring tool is only as good as our knowledge of what it measures. This chapter reports the reproduction of the 2021 tables, describes the provenance record and the checks built into the package, and lists the limits of news-based monitoring of the goals. It ends with an outlook on what the same pipeline can do next.
+\end{roadmap}
 
-\section{Reproducing the 2021 tables}
-Before building the package we reproduced the published 2019 country table of the 2021 data
-article \citep{honti2021dib} from a systematic sample of twelve days (one per month), scaling
-counts by the number of days. With all location types, the sample reproduced the published
-country totals with a Spearman correlation of 0.996 over 254 countries and an aggregate ratio of
-0.969; for water (SDG 6) the correlation was 0.989. For Hungary the estimate was 724\,829 articles
-against 733\,408 published. The second published table, of country--topic pairs, matched the city
-location types (3 and 4) up to a constant factor of about 0.83. With the location type hard-coded
-in the published scripts (type 4 only) the United States receives no articles, so the published
-tables cannot have been produced with exactly those scripts. We could not reproduce the total of
-5\,624\,192 SDG 6 articles reported in the article. These differences do not change the qualitative
-conclusions of 2021, but they show why every selection must be a logged parameter.
+\section{Reproducing the 2021 tables}\label{sec:val:reproduction}
 
-Two smaller findings from the pilots are relevant for users. Only about 1.5\% of articles have a tone
-outside $\pm 10$, so thresholds such as ``tone below $-10$'' select a small and unusual minority.
-And 63\% of the weight of the 2019 SDG 6 topic network came from taxonomy-implied edges, a share that
-the 2026 data confirm (Chapter~\ref{ch:topics}).
+Before building the package we reproduced the published 2019 country table of the 2021 data article \cite{honti2021dib} from a systematic sample of twelve days -- the 15th of every month -- and scaled the counts by $365/12$. \code{validate.compare\_totals} reports the aggregate ratio, the rank (Spearman) and log (Pearson) correlations and the distribution of the per-country ratios.
 
-\section{Checks built into the package}
-\begin{itemize}
-\item \textbf{SQL validity}: all builders validate their inputs (dates, table names, prefixes,
-region codes) before interpolating them into SQL.
-\item \textbf{Equivalence}: the pandas twin reproduces the BigQuery aggregates of a real article
-sample exactly (Chapter~\ref{ch:pipeline}); the test runs on every installation.
-\item \textbf{Provenance}: the bundled data come with the executed SQL, row counts, checksums,
-thresholds and scan costs in a manifest; tests verify the checksums.
-\item \textbf{Earlier engine}: the slim-table SQL of the first prototype is checked against a pandas
-reference through a DuckDB translation.
+\pysnippet{examples/08_validation/plot_01_reproduction_2019.py}{compare}
+
+With all location types, the sample reproduced the published country totals with a Spearman correlation of 0.996 over 254 countries and an aggregate ratio of 0.969 (\cref{fig:val:reproduction}); for the topic \emph{Water} (WB 137) the correlation was 0.989. For Hungary the estimate was 724\,829 articles against 733\,408 published. The ratio of published to estimated totals scatters around one for small countries, whose day samples are noisy, and settles slightly below one for the large ones (\cref{fig:val:ratio}). The second published table, of country--topic pairs, matched the city location types (3 and 4) up to a constant factor of about 0.83. With the location type hard-coded in the published scripts (type 4 only) the United States receives no articles (\cref{tab:geo:types}), so the published tables cannot have been produced with exactly those scripts. We could not reproduce the total of 5\,624\,192 SDG 6 articles reported in the article. These differences do not change the qualitative conclusions of 2021, but they show why every selection must be a logged parameter.
+
+\exfig{08_validation/plot_01_reproduction_2019_1}[Reproduction of the 2019 country table]{Published 2019 country totals of the 2021 package against the scaled re-extraction from twelve days of 2019, for all articles with a World Bank topic (left) and for the topic \emph{Water} (right). Produced by \code{examples/08\_validation/plot\_01\_reproduction\_2019.py}.}{val:reproduction}
+
+\exfig[0.66\textwidth]{08_validation/plot_01_reproduction_2019_2}[Per-country ratios of the reproduction]{Interquartile range of the published/estimated ratio of the country totals as a function of the minimum size of a country. Produced by \code{examples/08\_validation/plot\_01\_reproduction\_2019.py}.}{val:ratio}
+
+Two smaller findings of the pilots matter for users. In the SDG 6 articles of the 2019 sample only 1.5\,\% have a tone outside $\pm10$, so thresholds such as ``tone below $-10$'', used for the counts of negative news in 2021, select a small and unusual minority; the package counts articles with negative tone instead. And 63\,\% of the weight of the 2019 SDG 6 topic network came from taxonomy-implied edges, a share that the 2026 data confirm (\cref{ch:topics}).
+
+\section{Provenance}\label{sec:val:provenance}
+
+The bundled data come with a manifest that records the source table and window, the lens and the checksum of its mapping, the regions, the thresholds of the aggregation, the bytes scanned, the row counts and SHA-256 checksums of the files and the results of the validation runs; the executed SQL is shipped with the package.
+
+\pysnippet{examples/08_validation/plot_02_provenance.py}{manifest}
+
+The window has no gaps: every one of the 393 days carries between 110\,000 and 271\,000 SDG-coded articles, with the weekly rhythm throughout (\cref{fig:val:days}). The goal-set table keeps sets with at least 1000 articles worldwide; raising the threshold would lose coverage quickly -- sets with at least 100\,000 articles cover only 61\,\% of the articles (\cref{fig:val:sets}).
+
+\exfig{08_validation/plot_02_provenance_1}[Daily article volume of the bundled window]{Daily number of SDG-coded articles worldwide, 1 November 2025 -- 28 November 2026. Produced by \code{examples/08\_validation/plot\_02\_provenance.py}.}{val:days}
+
+\exfig[0.66\textwidth]{08_validation/plot_02_provenance_2}[Coverage of the goal-set table]{Share of the articles covered by the goal sets with at least a given number of articles, worldwide, twelve months; labels: number of sets kept. Produced by \code{examples/08\_validation/plot\_02\_provenance.py}.}{val:sets}
+
+\section{Checks built into the package}\label{sec:val:checks}
+
+\Cref{tab:val:checks} lists the checks that run with the test suite on every installation.
+
+\begin{table}[htbp]\centering\small
+\caption{Checks built into the package and its test suite.}\label{tab:val:checks}
+\begin{tabularx}{\textwidth}{@{}l X@{}}\toprule
+Check & What is verified\\\midrule
+SQL validity & all builders validate their inputs (dates, table names, prefixes, codes, region members) before interpolating them into SQL\\
+Equivalence & the pandas twin reproduces the BigQuery aggregates of a real article sample exactly (\cref{sec:pipe:twin}); the per-article masks agree with BigQuery\\
+Executed SQL & the extraction SQL built by the package is byte-identical to the executed query\\
+Provenance & the checksums of the bundled files match the manifest\\
+Book numbers & the numbers quoted in the book are recomputed from the bundled data and compared\\
+Earlier engine & the slim-table SQL of the first prototype is checked against a pandas reference through a DuckDB translation\\
+Cost guard & a fake BigQuery client verifies the dry run before a capped run, the refusal of queries over the per-query and session budgets\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Limits of news-based monitoring}\label{sec:val:limits}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Coverage.} GDELT monitors a large but not complete and not stable set of sources, with uneven coverage of languages and regions \cite{kwak2016}. Shares are more robust than counts, and trends within a unit more robust than comparisons between units.
+\item \textbf{Classification.} Themes are assigned automatically; errors in the assignment of topics and the breadth of the expert mapping propagate into the goal shares. Goals are not comparable in absolute terms (\cref{sec:lens:mapping}).
+\item \textbf{Mentions are not subjects.} A location or topic may be mentioned in passing; country statistics measure association with the news, not national performance (\cref{ch:geography}).
+\item \textbf{Structural artefacts.} Mapping-induced co-occurrence and taxonomy-implied co-tagging must be separated from content. The package provides tools for both, but co-tagging at the level of goals -- as in the example of \emph{Information and Communication Technologies} and \emph{Digital Government} (\cref{sec:hyp:sets}) -- can only be diagnosed, not removed, without article-level data.
+\item \textbf{Samples.} Deterministic samples of articles can behave like cluster samples because identical records travel together (\cref{sec:pipe:sample}); compute the published statistics from all articles.
+\item \textbf{Attention is not impact.} Rising attention may reflect a crisis, a policy response or a single event, and attention rises and fades on its own rhythm \cite{downs1972}. Anomalies and emerging pairs are prompts to read the articles.
 \end{itemize}
 
-\section{Limits of news-based monitoring}
-\begin{itemize}
-\item \textbf{Coverage}: GDELT monitors a large but not complete and not stable set of sources, with
-uneven coverage of languages and regions. Shares are more robust than counts, and trends within a
-unit more robust than comparisons between units.
-\item \textbf{Classification}: themes are assigned automatically; topic assignment errors and the
-breadth of the expert mapping propagate into goal shares. Goals are not comparable in absolute terms.
-\item \textbf{Mentions are not subjects}: a location or topic may be mentioned in passing; country
-statistics measure association with the news, not national performance.
-\item \textbf{Structural artefacts}: mapping-induced co-occurrence and taxonomy-implied co-tagging
-must be separated from content; the package provides tools for both, but co-tagging at the level of
-goals (as in the ICT and Digital Government example) can only be diagnosed, not removed, without
-article-level data.
-\item \textbf{Attention is not impact}: rising attention may reflect a crisis, a policy response or
-a single event. Anomalies and emerging pairs are prompts to read the articles.
-\end{itemize}
+\section{Outlook}\label{sec:val:outlook}
 
-\section{Outlook}
-The same pipeline can refresh a public monitoring page every month for about 80~GB of scanning, well
-inside the free tier. Natural extensions are lenses built from GDELT's own environmental themes,
-event-based baselines for anomalies, and linking attention to indicator data, joining the news view
-of this book with the indicator networks of our earlier work.
+The same pipeline can refresh a public monitoring page every month for about 80~GB of scanning, well inside the free tier. Natural extensions are lenses built from GDELT's own environmental themes, event-based baselines for anomalies, and linking attention to indicator data -- joining the news view of this book with the indicator networks, causality analyses and text mining of our earlier work (\cref{sec:att:views}) into one picture of how the goals interact in outcomes, in policy and in public attention.
+
+\begin{summarybox}{Validity}
+The 2019 country table of the 2021 package is reproduced with a rank correlation of 0.996 when all location types are used, and not at all for the location type hard-coded in the published scripts: every selection must be an explicit, logged parameter. The bundled data carry a manifest with the executed SQL, thresholds, scan costs and checksums; the test suite verifies the equivalence of the BigQuery and pandas implementations on real data and recomputes the numbers quoted in the book. News measures attention, not outcomes, and its coverage, classification and structural artefacts limit what it can show. In \code{gkgnet}: \code{validate.compare\_totals}, \code{datasets.reproduction\_2019}, \code{datasets.manifest}, \code{reference}.
+\end{summarybox}

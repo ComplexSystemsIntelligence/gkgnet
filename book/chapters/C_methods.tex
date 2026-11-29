@@ -1,0 +1,61 @@
+\chapter{Method index and migration}\label{app:methods}
+
+This appendix lists the methods of the book with their functions in \code{gkgnet} and their origins, and explains how to move from the 2021 scripts to the package. \emph{Group} marks methods and data developed by the authors at the University of Pannonia, \emph{new} methods introduced in this book; the others implement methods of the literature.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}@{}}
+\toprule Method & API & Origin \\\midrule\endfirsthead
+\toprule Method & API & Origin \\\midrule\endhead
+\bottomrule\endfoot
+\multicolumn{3}{@{}l}{\fcsemi Data and extraction} \\[2pt]
+World Bank -- SDG mapping of 1120 topics (group) & \code{sdg\_lens}, \code{wb\_sdg\_mapping} & \cite{honti2021dib,honti2021mendeley} \\
+SDG news statistics and networks from the GKG (group) & \code{reference}, \code{sql.country\_topic\_sql} & \cite{honti2021dib,czvetko2021heliyon} \\
+Global Knowledge Graph 2.1 & \code{sql.GKG\_TABLE} & \cite{leetaru2013gdelt,gdelt2015gkg} \\
+Lenses, bitmask encoding, mapping-induced co-occurrence (new) & \code{Lens}, \code{custom\_lens}, \code{Lens.article} & \cref{ch:lenses} \\
+One-scan extraction into clustered compact tables (new) & \code{sql.lens\_materialize\_sql} & \cref{ch:pipeline} \\
+Two-stage aggregation by bitmask (new) & \code{sql.lens\_aggregate\_sql}, \code{local.aggregate} & \cref{ch:pipeline} \\
+Cost guard and cost model (new) & \code{bq.GKGSession}, \code{costs} & \cref{ch:bigquery}, \cite{bigquerypricing} \\
+Location-type presets, FIPS lookup (new) & \code{geo.PRESETS}, \code{geo.countries} & \cref{ch:geography} \\[4pt]
+\multicolumn{3}{@{}l}{\fcsemi Attention over time} \\[2pt]
+Shares and multiplicative weekday adjustment & \code{shares}, \code{weekday\_adjust} & classical seasonal indices \\
+Robust anomalies (median, MAD, trailing window) & \code{anomalies} & \cite{hampel1974,rousseeuw1993,leys2013} \\
+Granger-type lead--lag tests with BIC lags & \code{granger}, \code{lead\_lag} & \cite{granger1969} \\
+False discovery rate control & \code{bh} & \cite{benjamini1995} \\[4pt]
+\multicolumn{3}{@{}l}{\fcsemi Interlinkages} \\[2pt]
+Lift (association strength), Jaccard & \code{pair\_table} & \cite{vaneck2009jasist} \\
+Normalised PMI & \code{pair\_table} (\code{npmi}) & \cite{bouma2009npmi} \\
+Log-likelihood ratio $\Gsq$ & \code{g2} & \cite{dunning1993} \\
+Content-supported measures, induced share (new) & \code{pair\_table} (\code{*\_sup}) & \cref{ch:interlinks} \\
+Regional contrasts, emerging pairs & \code{contrast}, \code{emerging} & two-proportion test \\[4pt]
+\multicolumn{3}{@{}l}{\fcsemi Countries, hypergraphs, topics} \\[2pt]
+Relative attention (Balassa index) & \code{relative\_attention} & \cite{balassa1965} \\
+Multilayer networks of the goals (group) & \code{multilayer.layers} & \cite{sebestyen2019jem,sebestyen2019dib} \\
+Multiplex participation coefficient & \code{participation} & \cite{battiston2014pre} \\
+Hypergraphs of goal sets & \code{hypergraph} & \cite{battiston2020physrep} \\
+Frequent and closed itemsets & \code{supports}, \code{closed} & \cite{agrawal1994,pasquier1999} \\
+Higher-order gain (Kirkwood superposition, new use) & \code{higher\_order\_gain} & \cite{kirkwood1935} \\
+Taxonomy-implied edges by maximal confidence (new) & \code{network.flag\_implied} & \cref{ch:topics} \\
+Disparity filter backbone & \code{network.disparity\_filter} & \cite{serrano2009pnas} \\
+Top-$k$ cosine backbone & \code{network.top\_k\_backbone} & \cref{ch:topics} \\
+\end{longtable}}
+
+\section*{Migration from the 2021 scripts}
+\addcontentsline{toc}{section}{Migration from the 2021 scripts}
+
+The 2021 data package \cite{honti2021dib,honti2021mendeley} consists of the World Bank -- SDG mapping, BigQuery scripts for the year 2019 and the resulting tables of country--topic counts; the accompanying articles analysed country and topic networks in Gephi. \Cref{tab:meth:migration} maps them to the package. Three differences matter in practice. First, every fixed choice of the scripts is a parameter: the period, the topic set (a lens of up to 62 groups instead of one goal per run), the location types (the preset \code{mendeley\_scripts} reproduces type 4 alone) and the tone thresholds. Second, the scripts scanned the public table once per analysis; the package scans it once in total and computes every analysis from the compact table, which reduces the bytes scanned by one to two orders of magnitude (\cref{sec:bq:designs}). Third, pair statistics come in two versions, from all and from content-supported co-occurrence, and topic networks carry a flag for taxonomy-implied edges.
+
+\begin{table}[htbp]\centering\small
+\caption{The 2021 scripts and their counterparts in \code{gkgnet}.}\label{tab:meth:migration}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{0.33\textwidth} >{\raggedright\arraybackslash}X@{}}\toprule
+2021 package & \code{gkgnet}\\\midrule
+mapping \code{world\_bank\_to\_sdg.csv} & \code{sdg\_lens()} (bundled, duplicates removed), \code{taxonomy.load\_wb\_sdg} (from Mendeley Data)\\
+year 2019, fixed in the SQL & \code{start}, \code{end} or \code{days} of every builder; \code{sql.sample\_days} for systematic samples\\
+one goal (topic set) per run & one lens with all groups per scan; \code{custom\_lens} for other mappings\\
+location type 4 only & \code{loc\_types} (default \code{"all"}; \code{"mendeley\_scripts"} reproduces the scripts)\\
+country--topic table & \code{sql.country\_topic\_sql} on a slim table, \code{reference.country\_topic} in pandas; the kind \code{cm} of the lens pipeline\\
+country network for Gephi & \code{sql.country\_network\_sql}, the kind \code{ce}; \code{network.export\_gexf}\\
+topic network for Gephi & \code{sql.topic\_network\_sql}, the kinds \code{tn} and \code{te}; \code{network.flag\_implied}\\
+positive and negative news: tone $>10$, $<-10$ & parameters \code{pos}, \code{neg}; the lens pipeline counts articles with negative tone\\
+version-2 columns and document URL & version-1 columns by default; \code{keep\_url} and \code{keep\_source} of \code{sql.slim\_select}\\\bottomrule
+\end{tabularx}
+\end{table}

@@ -17,7 +17,10 @@ The choice is therefore an explicit, logged parameter here.
 """
 from __future__ import annotations
 
-from typing import Iterable
+from collections.abc import Iterable
+
+__all__ = ["LOCATION_TYPES", "PRESETS", "DEFAULT_REGIONS", "EU27_FIPS", "V4_FIPS", "resolve", "countries", "fips_name",
+           "fips_iso_conflicts"]
 
 LOCATION_TYPES = {1: "COUNTRY", 2: "USSTATE", 3: "USCITY", 4: "WORLDCITY", 5: "WORLDSTATE"}
 

@@ -1,14 +1,14 @@
-# gkgnet: one-command builds. Fonts for figures/book are in book/fonts (SIL OFL).
+# gkgnet: one-command builds (see DESIGN.md)
 PY ?= python3
-export GKGNET_FONTS := $(CURDIR)/book/fonts
 
-.PHONY: test figures gallery book docs all dist clean
-test:      ; $(PY) -m pytest -q
-figures:   ; cd docs/figures && $(PY) make_figures.py
-gallery:   ; cd docs/gallery && $(PY) make_interactive.py
-book:      ; cd book && ./build.sh && cp gkgnet-book.pdf gkgnet-book.epub ../docs/_extra/
-docs:      ; sphinx-build -b html docs docs/_build/html
-notebooks: ; $(PY) scripts/make_notebooks.py --execute
-all: test figures gallery book docs
-dist:      ; $(PY) -m build
-clean:     ; rm -rf docs/_build dist build book/build src/*.egg-info
+.PHONY: test lint api docs interactive figures book all dist clean
+test:        ; $(PY) -m pytest -q
+lint:        ; ruff check src tests examples book docs scripts
+api:         ; $(PY) docs/build_api_pages.py
+interactive: ; $(PY) docs/interactive/make_interactive.py
+docs: api    ; MPLBACKEND=Agg sphinx-build -b html docs docs/_build/html
+figures:     ; MPLBACKEND=Agg $(PY) book/build_figures.py
+book:        ; book/build.sh
+all: test lint docs book
+dist:        ; $(PY) -m build
+clean:       ; rm -rf docs/_build docs/auto_examples docs/_gallery_src docs/api/generated dist build book/_build book/figures src/*.egg-info

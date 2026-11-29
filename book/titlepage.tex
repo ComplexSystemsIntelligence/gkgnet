@@ -1,0 +1,42 @@
+% Title page and imprint (verso). Version and date come from main.tex.
+\begin{titlepage}
+\begin{tikzpicture}[remember picture, overlay]
+  \node[anchor=north east, inner sep=0] at ([xshift=-22mm,yshift=-24mm]current page.north east) {\fclogo[0.5]};
+\end{tikzpicture}
+\vspace*{38mm}
+\noindent{\color{fcverm}\rule{1.6cm}{2.2pt}}\par\vspace{14pt}
+\noindent{\fcblack\fontsize{28}{33}\selectfont\color{fcink}Networks of News\\Attention in Python\par}
+\vspace{12pt}
+\noindent{\fcmedium\fontsize{14}{18}\selectfont\color{fcink}Monitoring the Sustainable Development Goals\\with the GDELT Global Knowledge Graph\par}
+\vspace{12pt}
+\noindent{\fcmedium\fontsize{16}{20}\selectfont\color{fcbrand}The \texttt{gkgnet} toolbox\par}
+\vspace{26mm}
+\noindent{\fcsemi\fontsize{14}{20}\selectfont\color{fcink}J\'anos Abonyi\\T\'imea Czvetk\'o\\Attila Ficsor\\Gergely Honti\\Viktor Sebesty\'en\par}
+\vspace{6pt}
+\noindent{\fclightface\fontsize{11}{14}\selectfont\color{fcgray}University of Pannonia, Veszpr\'em\par}
+\vfill
+\noindent{\fcmedium\small\color{fcgray}Version \fcversion\enspace\textperiodcentered\enspace\fcdate\par}
+\end{titlepage}
+\newpage
+\thispagestyle{empty}
+{\small\raggedright
+\vspace*{\fill}
+\noindent\textbf{Networks of News Attention in Python. Monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph. The \texttt{gkgnet} toolbox}\\
+J\'anos Abonyi, T\'imea Czvetk\'o, Attila Ficsor, Gergely Honti, Viktor Sebesty\'en\\
+Version \fcversion, \fcdate
+
+\bigskip
+\noindent\textcopyright~2026 the authors. This book is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0, \url{https://creativecommons.org/licenses/by/4.0/}): it may be copied, redistributed, and adapted for any purpose, provided the source is credited. The \texttt{gkgnet} software described in the book is released under the MIT License.
+
+\bigskip
+\noindent Software: \url{https://github.com/ComplexSystemsIntelligence/gkgnet}\\
+Documentation: \url{https://complexsystemsintelligence.github.io/gkgnet}\\
+Installation: \texttt{pip install gkgnet}\\
+Software archive: \url{https://doi.org/10.5281/zenodo.24648015}
+
+\bigskip
+\noindent The news data come from the GDELT Project (\url{https://www.gdeltproject.org/}), which permits their use and redistribution with citation; they were extracted from the public Global Knowledge Graph table on Google BigQuery on 29 November 2026. The mapping of World Bank topics to the Sustainable Development Goals is published under CC BY 4.0 \parencite{honti2021dib,honti2021mendeley}. The research summarized in this book was supported by the National Research, Development and Innovation Office of Hungary (NKFIH) through the OTKA 143482 project.
+
+\bigskip
+\noindent Typeset with \LaTeX\ in Libertinus Serif, Raleway, and IBM Plex Mono. Every figure that shows a computed result was produced by an example script of the package. The cover shows the daily attention to the seventeen goals over the 393 days of the bundled data, one line per goal in its official colour, and the strongest interlinkages of the goals as arcs.
+\par}

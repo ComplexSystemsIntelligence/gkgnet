@@ -1,82 +1,109 @@
 \chapter{Lenses: from thousands of themes to a few goals}\label{ch:lenses}
 
-\roadmap{A lens maps GKG themes to a small set of analytical groups. This chapter describes the
-SDG lens, explains why one topic belonging to several goals creates spurious links, and shows how
-\texttt{gkgnet} encodes each article as a bitmask so that these links can be separated from
-content.}
+\begin{roadmap}
+A lens maps the themes of the Global Knowledge Graph to a small set of analytical groups. This chapter describes the bundled SDG lens and its structure, defines the lens abstraction of the package, explains why one topic belonging to several goals creates links that no article intended, and shows how \code{gkgnet} encodes each article as a bitmask so that these links can be separated from content at no extra cost.
+\end{roadmap}
 
-\section{The World Bank taxonomy and the SDG mapping}
-GDELT tags articles with several thousand themes, among them the topics of the World Bank
-taxonomy. In 2021 experts assigned 1120 of these topics to the goals they concern
-\citep{honti2021dib,honti2021mendeley}. After removing duplicated rows the mapping has 1601
-topic--goal pairs. 811 topics belong to a single goal, 203 to two, 64 to three and 42 to four to six
-goals. The goals differ in breadth: SDG 8 collects 185 topics and SDG 5 only 39. Shares of
-articles must therefore be compared across time and places for the same goal, not across goals: the
-fact that two thirds of SDG-coded news touches SDG 16 reflects how broadly governance, justice and
-conflict topics are tagged as much as editorial attention.
+\section{The World Bank taxonomy and the SDG mapping}\label{sec:lens:mapping}
 
-\section{The lens abstraction}
-A lens consists of a theme prefix (\texttt{WB\_} for World Bank topics), a set of codes and the
-group or groups of each code. The SDG lens is bundled; others are built from a dictionary:
-\begin{verbatim}
-from gkgnet import custom_lens
-energy = custom_lens("energy", {
-    "renewables": [525, 528, 529, 527],   # Renewable Energy, Solar,
-                                          # Wind, Hydropower
-    "grids":      [510, 517, 522, 524],   # transmission, markets,
-                                          # (off-)grid electrification
-    "efficiency": [533, 537, 538]})
-\end{verbatim}
-Lenses can also use GDELT's own themes (for example \texttt{ENV\_SOLAR}); the SQL then matches whole
-theme labels instead of numeric ids. Up to 62 groups fit into the encoding described next.
+GDELT tags articles with several thousand themes, among them the topics of the World Bank topical taxonomy. In 2021 experts assigned 1120 of these topics to the goals they concern \cite{honti2021dib,honti2021mendeley}; after duplicated rows are removed the mapping has 1601 topic--goal pairs. 811 topics belong to a single goal, 203 to two, 64 to three and 42 to four to six goals. The goals differ in breadth (\cref{fig:lens:breadth}): decent work and economic growth (SDG 8) collects 185 topics, gender equality (SDG 5) only 39, and for several goals most topics are shared with other goals.
 
-\section{Mapping-induced co-occurrence}
-Suppose an article is tagged with \texttt{WB\_3199} (\emph{Hydrological Event}), which the mapping
-assigns to SDG 6 and SDG 7, and with \texttt{WB\_573} (\emph{Climate Risk Management}), assigned to
-SDG 13. Counting goal pairs naively, the article links 6--7, 6--13 and 7--13. The last two reflect
-content: a hydrological event discussed together with climate risk. The link 6--7 does not; it exists
-because one topic was given two goals. We call such co-occurrence \emph{mapping-induced}.
+\pysnippet{examples/01_basics/plot_02_sdg_lens.py}{lens}
 
-Formally, for an article with lens codes $K$ and code--goal sets $G(c)$, let $s_g = |\{c\in K: g\in
-G(c)\}|$ be the number of codes that explain goal $g$. Goals $g$ and $h$ co-occur in the article if
-$s_g,s_h\ge 1$. The co-occurrence is mapping-induced when $s_g=s_h=1$ and the single code explaining
-$g$ also explains $h$. All other co-occurrences are \emph{content-supported}. Each pair statistic in
-\texttt{gkgnet} is available in both versions: $n$ counts every co-occurrence, $n_{\mathrm{sup}}$ only
-the content-supported ones.
+\exfig{01_basics/plot_02_sdg_lens_1}[World Bank topics per goal]{Number of World Bank topics of each goal in the SDG lens; coloured: topics of this goal only, grey: topics shared with other goals. Produced by \code{examples/01\_basics/plot\_02\_sdg\_lens.py}.}{lens:breadth}
 
-\begin{figure}[ht]\centering
-\includegraphics[width=\linewidth]{tikz_bitmask}
-\caption{Bitmask encoding of an article. The goals of each code are OR-ed into \texttt{sm}; the
-goals explained by a single code form \texttt{uu} masks. A pair inside one \texttt{uu} mask is
-mapping-induced.}\label{fig:bitmask}
+Breadth and attention are related but far from proportional (\cref{fig:lens:share}). The correlation between the logarithm of the number of topics and the share of SDG-coded articles is 0.46: zero hunger (SDG 2) is narrow and frequent, quality education (SDG 4) broad and rare. Shares must therefore be compared across time and places for the same goal, not across goals. That two thirds of SDG-coded news touches SDG 16 reflects how broadly governance, justice and conflict topics are tagged as much as editorial attention.
+
+\exfig[0.66\textwidth]{01_basics/plot_02_sdg_lens_2}[Breadth and share of the goals]{Number of topics of each goal against its share of SDG-coded articles over twelve months, worldwide. Produced by \code{examples/01\_basics/plot\_02\_sdg\_lens.py}.}{lens:share}
+
+\section{The lens abstraction}\label{sec:lens:abstraction}
+
+A lens consists of a theme prefix (\code{WB\_} for World Bank topics), a set of codes and the group or groups of each code (\cref{fig:lens:lens}). The SDG lens is bundled; others are built from a dictionary of group names and codes. Lenses can also use GDELT's own themes, such as \code{ENV\_SOLAR}; the SQL then matches whole theme labels instead of numeric identifiers. Up to 62 groups fit into the encoding described below, and the same lens object drives the SQL builders, the pandas twin and every analysis.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=2.2mm and 14mm]
+  \node[data, text width=50mm, align=left, font=\scriptsize\ttfamily] (t1) {WB\_137\_WATER};
+  \node[data, text width=50mm, align=left, font=\scriptsize\ttfamily, below=of t1] (t2) {WB\_3199\_HYDROLOGICAL\_EVENT};
+  \node[data, text width=50mm, align=left, font=\scriptsize\ttfamily, below=of t2] (t3) {WB\_573\_CLIMATE\_RISK\_MANAGEMENT};
+  \node[data, text width=50mm, align=left, font=\scriptsize\ttfamily, below=of t3, draw=fcgray, fill=fcpaper] (t4) {TAX\_FNCACT\_MINISTER\hfill{\normalfont\itshape\color{fcgray} not in the lens}};
+  \node[pn, fill=fcsky!80!fcbrand, right=24mm of t1, yshift=-2mm, minimum size=8mm] (g6) {6};
+  \node[pn, fill=fcorange, below=6mm of g6, minimum size=8mm] (g7) {7};
+  \node[pn, fill=fcgreen!80!black, below=6mm of g7, minimum size=8mm] (g13) {13};
+  \draw[arrow] (t1.east) -- (g6); \draw[arrow] (t2.east) -- (g6); \draw[arrow] (t2.east) -- (g7); \draw[arrow] (t3.east) -- (g13);
+  \node[note, above=1mm of t1] {themes of an article};
+  \node[note, above=1mm of g6] {groups};
+  \node[font=\footnotesize, align=left, anchor=west, text width=36mm] at ([xshift=8mm]g7.east) {prefix \code{WB\_}\\codes $c$, groups $\Gs(c)$\\one code, several groups\\up to 62 groups};
+\end{tikzpicture}
+\caption[A lens]{A lens selects the themes with its prefix, keeps the codes it maps, and assigns each code to one or more groups. \emph{Hydrological Event} belongs to both clean water (SDG 6) and energy (SDG 7).}\label{fig:lens:lens}
 \end{figure}
 
-\section{Bitmask encoding}
-Each code $c$ has a goal mask $m_c=\sum_{g\in G(c)}2^{g-1}$. For an article, \texttt{gkgnet} stores
-\begin{align*}
-\mathtt{sm} &= \textstyle\bigvee_{c\in K} m_c &&\text{(goals touched)},\\
-\mathtt{tw} &= \textstyle\bigvee_{c<c'} (m_c \wedge m_{c'}) &&\text{(goals explained at least twice)},\\
-\mathtt{uu} &= \{\, m_c \wedge (\mathtt{sm}\wedge\neg\mathtt{tw}) : \text{popcount}\ge 2 \,\}.
-\end{align*}
-The masks in \texttt{uu} are disjoint, and a pair $(g,h)$ is mapping-induced exactly when both bits
-lie in one of them. The encoding has three practical advantages. It needs one 64-bit integer per
-article plus a usually empty array, so the compact table stays small. All later statistics become
-bit operations, independent of the number of codes. And because articles can be grouped by their
-mask before any expansion, aggregation cost no longer grows with the number of goals
-(Chapter~\ref{ch:pipeline}).
+\pysnippet{examples/01_basics/plot_02_sdg_lens.py}{custom}
 
-\begin{methodbox}{Method summary: lens encoding of an article}
-\begin{enumerate}
-\item Extract the distinct lens codes $K$ of the article from \texttt{Themes}.
-\item Look up the goal mask $m_c$ of every code (a dense array indexed by code).
-\item Compute \texttt{sm} (OR of masks) and \texttt{tw} (OR of pairwise ANDs).
-\item Single-explained goals are \texttt{sm} AND NOT \texttt{tw}; keep each $m_c$ restricted to them
-if it has at least two bits: these are the \texttt{uu} masks.
-\item A goal pair is content-supported unless both of its bits fall into one \texttt{uu} mask.
-\end{enumerate}
-\end{methodbox}
+\section{Mapping-induced co-occurrence}\label{sec:lens:induced}
 
-In the bundled data 31.2 million of the 79.9 million articles (39\%) carry at least one
-\texttt{uu} mask, yet only 4.6\% of all pair co-occurrences are mapping-induced, because most
-articles mention several topics. The effect is concentrated on a few pairs, which is why it matters
-(Chapter~\ref{ch:interlinks}).
+Suppose an article is tagged with \code{WB\_3199} (\emph{Hydrological Event}), which the mapping assigns to SDG 6 and SDG 7, and with \code{WB\_573} (\emph{Climate Risk Management}), assigned to SDG 13. Counting goal pairs naively, the article links 6--7, 6--13 and 7--13. The last two reflect content: a hydrological event discussed together with climate risk. The link 6--7 does not; it exists because one topic was given two goals. We call such co-occurrence \emph{mapping-induced}.
+
+\begin{definition}[Mapping-induced and content-supported co-occurrence]
+Let $\Ks$ be the lens codes of an article and $\Gs(c)$ the goals of code $c$. The \emph{support} of goal $g$ in the article is $s_g=\abs{\{c\in\Ks: g\in\Gs(c)\}}$, the number of its codes that explain $g$. Goals $g$ and $h$ co-occur if $s_g,s_h\ge 1$. The co-occurrence is \emph{mapping-induced} if $s_g=s_h=1$ and the single code that explains $g$ also explains $h$; otherwise it is \emph{content-supported}.
+\end{definition}
+
+Every pair statistic of \code{gkgnet} is available in both versions: $n_{gh}$ counts all co-occurrences, $\nsup_{gh}$ only the content-supported ones. The definition is deliberately conservative. A pair explained by one shared code \emph{and} by other codes is content-supported, because some part of the article's content links the two goals independently of the mapping.
+
+\section{Bitmask encoding}\label{sec:lens:bitmask}
+
+Each code $c$ has a goal mask $m_c=\sum_{g\in\Gs(c)}2^{g-1}$. For an article, \code{gkgnet} stores
+\begin{align}
+\msm &= \textstyle\bigvee_{c\in\Ks} m_c &&\text{(goals touched)},\label{eq:lens:sm}\\
+\mtw &= \textstyle\bigvee_{c<c'} (m_c \wedge m_{c'}) &&\text{(explained twice or more)},\label{eq:lens:tw}\\
+\muu &= \bigl\{\, m_c \wedge (\msm\wedge\neg\mtw) : c\in\Ks,\ \popcount\ge 2 \,\bigr\} &&\text{(induced sets)}, \label{eq:lens:uu}
+\end{align}
+where $\vee$, $\wedge$ and $\neg$ act bitwise. The masks in $\muu$ are disjoint -- a goal explained by a single code belongs to that code's mask only -- and a pair $(g,h)$ is mapping-induced exactly when both bits lie in one of them (\cref{fig:lens:bitmask}). \Cref{alg:lens:encode} computes the encoding in one pass over the codes; the extraction query of \cref{ch:pipeline} computes it in SQL, and the package checks that both give identical masks for every article of a real sample.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=3mm and 10mm]
+  \node[data, text width=46mm, align=left] (t1) {\code{WB\_3199}\enspace\footnotesize Hydrological Event};
+  \node[data, text width=46mm, align=left, below=7mm of t1] (t2) {\code{WB\_573}\enspace\footnotesize Climate Risk Management};
+  \node[pn, fill=fcsky!80!fcbrand, minimum size=8mm, right=14mm of t1, yshift=6mm] (g6) {6};
+  \node[pn, fill=fcorange, minimum size=8mm, right=14mm of t1, yshift=-6mm] (g7) {7};
+  \node[pn, fill=fcgreen!80!black, minimum size=8mm, right=14mm of t2] (g13) {13};
+  \draw[arrow] (t1.east) -- (g6); \draw[arrow] (t1.east) -- (g7); \draw[arrow] (t2.east) -- (g13);
+  \begin{scope}[on background layer]
+    \node[fit=(g6)(g7), draw=fcverm, dashed, rounded corners=6pt, inner sep=2pt, fill=fcverm!6] (uu) {};
+  \end{scope}
+  \node[font=\footnotesize, align=left, anchor=north west, text width=50mm] at ([xshift=8mm, yshift=9mm]g6.east) {%
+    $\msm$ = goals 6, 7, 13\\
+    $\mtw$ = none (no goal explained twice)\\
+    $\muu$ = $\{\{6,7\}\}$\enspace\textcolor{fcverm}{(dashed)}\\[4pt]
+    6--13, 7--13: \textcolor{fcgreen!70!black}{\textbf{content-supported}}\\
+    6--7: \textcolor{fcverm}{\textbf{mapping-induced}}\\
+    \phantom{6--7: }in $n$, not in $\nsup$};
+\end{tikzpicture}
+\caption[Bitmask encoding of an article]{Bitmask encoding of an article. The goals of each code are OR-ed into $\msm$; the goals explained by a single code form the masks of $\muu$. A pair inside one $\muu$ mask is mapping-induced.}\label{fig:lens:bitmask}
+\end{figure}
+
+\begin{algobox}{Lens encoding of an article}{lens:encode}
+\KwIn{codes of the article's themes, lens with masks $m_c$}
+\KwOut{lens codes $\Ks$, goal mask $\msm$, induced masks $\muu$}
+$\Ks\gets$ distinct codes of the article that belong to the lens\;
+$o\gets 0$; $t\gets 0$\tcp*{goals seen once, goals seen twice}
+\For{$c\in\Ks$}{$t\gets t\vee(o\wedge m_c)$; $o\gets o\vee m_c$\;}
+$\msm\gets o$; $u\gets\msm\wedge\neg t$\tcp*{goals explained by one code}
+$\muu\gets\{m_c\wedge u: c\in\Ks,\ \popcount(m_c\wedge u)\ge 2\}$\;
+\Return $(\Ks,\msm,\muu)$\;
+\end{algobox}
+
+\pysnippet{examples/01_basics/plot_03_bitmask.py}{article}
+
+The encoding has three practical advantages. It needs one 64-bit integer per article plus a usually empty array, so the compact table stays small. All later statistics become bit operations, independent of the number of codes. And because articles can be grouped by their mask before any expansion, the cost of aggregation no longer grows with the number of goals (\cref{sec:pipe:aggregate}).
+
+\section{How common are induced links?}\label{sec:lens:common}
+
+In the bundled data 31.2 million of the 79.9 million articles (39\,\%) carry at least one induced mask, yet only 4.6\,\% of all pair co-occurrences are mapping-induced, because most articles mention several topics and most goals are then explained more than once. The article sample of one day shows the mechanism (\cref{fig:lens:codes}): about a third of the articles carry an induced mask whatever their number of codes, but as the number of codes grows the share of induced pairs falls from all pairs of single-code articles to almost none. The effect is concentrated on a few pairs, which is why it matters (\cref{sec:il:induced}).
+
+\pysnippet{examples/01_basics/plot_03_bitmask.py}{sample}
+
+\exfig{01_basics/plot_03_bitmask_1}[Induced sets and the number of codes]{Share of articles with an induced set (left) and share of goal pairs that are mapping-induced (right) by the number of lens codes of the article; 23\,309 SDG-coded articles of 25 November 2026. Produced by \code{examples/01\_basics/plot\_03\_bitmask.py}.}{lens:codes}
+
+\begin{summarybox}{Lens encoding}
+A lens maps codes of one theme family to at most 62 groups; one code may belong to several groups. An article is encoded by its lens codes $\Ks$, the mask $\msm$ of the goals it touches and the disjoint masks $\muu$ of goals explained by one single shared code. A goal pair is content-supported unless both of its bits fall into one $\muu$ mask; every pair statistic exists for all co-occurrences ($n$) and for the content-supported ones ($\nsup$). The encoding is computed in one pass over the codes, in Python and in SQL, and turns every later statistic into bit operations. In \code{gkgnet}: \code{Lens}, \code{sdg\_lens}, \code{custom\_lens}, \code{Lens.article}, \code{Lens.pair\_supported}.
+\end{summarybox}

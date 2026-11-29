@@ -7,12 +7,15 @@ validation: the same 15-minute slice analysed from the raw file and from BigQuer
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable, Sequence
 from itertools import combinations
-from typing import Iterable, Sequence
 
 import pandas as pd
 
 from . import geo
+
+__all__ = ["read_gkg_csv", "parse_wb", "parse_loc", "parse_tone", "slim_from_raw", "country_topic", "country_network",
+           "topic_network"]
 
 GKG21_COLUMNS = [
     "GKGRECORDID", "DATE", "SourceCollectionIdentifier", "SourceCommonName", "DocumentIdentifier",
@@ -32,6 +35,7 @@ def read_gkg_csv(path, usecols: Sequence[str] = ("GKGRECORDID", "DATE", "SourceC
 
 
 def parse_wb(themes) -> list[int]:
+    """World Bank topic ids of a GKG ``Themes`` field."""
     if not isinstance(themes, str) or not themes:
         return []
     out = set()
@@ -43,6 +47,7 @@ def parse_wb(themes) -> list[int]:
 
 
 def parse_loc(locations) -> list[tuple[int, str]]:
+    """``(type, country)`` pairs of a GKG ``Locations`` field."""
     if not isinstance(locations, str) or not locations:
         return []
     out = set()
@@ -61,6 +66,7 @@ def parse_loc(locations) -> list[tuple[int, str]]:
 
 
 def parse_tone(v2tone) -> float:
+    """Average tone (first value) of a GKG ``V2Tone`` field."""
     try:
         return float(str(v2tone).split(",")[0])
     except (TypeError, ValueError):
@@ -93,6 +99,7 @@ def _prep(slim: pd.DataFrame, topics: Iterable[int] | None, loc_types) -> pd.Dat
 
 
 def country_topic(slim, topics, loc_types="all", *, pos=10, neg=-10) -> pd.DataFrame:
+    """Country x topic table of the 2021 package (counts, mean tone, positive and negative counts)."""
     df = _prep(slim, topics, loc_types)
     tot = df[["id", "cs"]].explode("cs").dropna(subset=["cs"]).groupby("cs").size().rename("TOTAL_NEWS_COUNT")
     x = df.explode("cs").dropna(subset=["cs"]).explode("tp").dropna(subset=["tp"])
@@ -110,6 +117,7 @@ def country_topic(slim, topics, loc_types="all", *, pos=10, neg=-10) -> pd.DataF
 
 
 def country_network(slim, topics, loc_types="all", *, pos=10, neg=-10) -> pd.DataFrame:
+    """Country co-mention edges of the 2021 package (weight, mean tone, positive and negative weights)."""
     df = _prep(slim, topics, loc_types)
     df = df[df["tp"].map(len) > 0]
     rows = []
@@ -126,6 +134,7 @@ def country_network(slim, topics, loc_types="all", *, pos=10, neg=-10) -> pd.Dat
 
 
 def topic_network(slim, topics, loc_types=None) -> pd.DataFrame:
+    """Topic co-occurrence edges of the 2021 package with topic totals and the number of documents."""
     df = _prep(slim, topics, loc_types if loc_types is not None else "all")
     mask = df["tp"].map(len) > 0
     if loc_types is not None:

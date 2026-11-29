@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Build the PDF (XeLaTeX), EPUB and web edition (pandoc) of the gkgnet book from one LaTeX source.
+# Build the book from scratch: cover artwork, example figures, generated
+# appendices and the PDF (book/_build/main.pdf).
+# Requires a TeX Live with the raleway, plex, libertinus and biblatex packages.
 set -euo pipefail
 cd "$(dirname "$0")"
-(cd tikz && for f in *.tex; do xelatex -interaction=nonstopmode "$f" >/dev/null; b=${f%.tex};
-   cp "$b.pdf" ../../docs/_static/figures/tikz_$b.pdf; pdftocairo -png -r 180 -singlefile "$b.pdf" ../../docs/_static/figures/tikz_$b; done)
-latexmk -xelatex -interaction=nonstopmode -quiet main.tex
-cp main.pdf gkgnet-book.pdf
-python3 pandoc_prep.py            # flatten, swap PDF figures for PNG, boxes -> quotes
-pandoc build/flat.tex -f latex -t epub3 --citeproc --bibliography refs.bib --toc --toc-depth=2 \
-  --mathml --metadata-file pandoc/meta.yaml --css pandoc/epub.css --resource-path=../docs/_static/figures \
-  --epub-cover-image=../docs/_static/figures/cover.png -o gkgnet-book.epub
-python3 pandoc_web.py             # one Markdown page per chapter for the Sphinx site
-echo "built gkgnet-book.pdf, gkgnet-book.epub and ../docs/book/*.md"
+python cover/make_cover_art.py
+python cover/make_cover_art.py 12.0 12.8 cover/banner_art.tex
+(cd cover && latexmk -pdf -interaction=nonstopmode -silent cover.tex logo.tex banner.tex news.tex >/dev/null)
+MPLBACKEND=Agg python build_figures.py
+python build_examples_appendix.py
+python build_api_appendix.py
+TEXINPUTS=".:_build:" latexmk -pdf -outdir=_build -interaction=nonstopmode -silent main.tex
+echo "book/_build/main.pdf: $(pdfinfo _build/main.pdf | awk '/Pages/{print $2}') pages"

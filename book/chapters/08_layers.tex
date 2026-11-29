@@ -1,59 +1,91 @@
 \chapter{Countries and layers}\label{ch:layers}
 
-\roadmap{Countries differ in which goals their news emphasises and in whom they are discussed with.
-This chapter measures over-representation of goals in news about Hungary, the V4 and the EU, finds
-the countries with the most similar profiles, and treats the goal-specific co-mention networks as
-layers of a multiplex network.}
+\begin{roadmap}
+Countries differ in which goals their news emphasises and in which other countries they are discussed with. This chapter measures the over-representation of goals in news about Hungary, the V4 and the EU27, finds the countries whose news profiles resemble Hungary's, and treats the goal-specific co-mention networks of the countries as layers of a multiplex network, following our earlier multilayer analysis of the SDG indicators.
+\end{roadmap}
 
-\section{Relative attention}
-The goal profile of a unit is the vector of shares $s_{u,g}=n_{u,g}/n_u$. To compare units of very
-different size we use a Balassa-type index \citep{balassa1965}, the relative attention
-$\mathrm{RAI}_{u,g}=s_{u,g}/s_{\mathrm{world},g}$: values above one mean that goal $g$ is
-over-represented in news about unit $u$.
+\section{Relative attention}\label{sec:lay:rai}
 
-In news mentioning Hungary, energy is the most over-represented goal (RAI 1.46), followed by
-partnerships (1.27) and climate action (1.18), while gender equality (0.65), health (0.69), food
-(0.74) and water (0.83) are under-represented (Figure~\ref{fig:rai}). The V4 shares the energy and
-climate emphasis in weaker form (1.24 and 1.17), and the EU27 profile stays within $\pm 11\%$ of the
-world's for every goal. Measured by the centred cosine similarity of goal profiles, the countries
-whose news looks most like Hungary's are Russia (0.92), Ukraine (0.90), Belarus (0.88), Azerbaijan
-(0.86) and Armenia (0.85), with Estonia, Latvia and Poland next. The similarity concerns the
-composition of coverage, which in this period is shaped strongly by energy supply and regional
-security, not the countries' development outcomes.
+The goal profile of a unit $u$ -- a country or a region -- is the vector of shares $s_{u,g}=n_{u,g}/n_u$ of its SDG-coded articles that mention each goal. To compare units of very different size we use a Balassa-type index \cite{balassa1965}, the relative attention
+\begin{equation}
+\RAI_{u,g}=\frac{s_{u,g}}{s_{\mathrm{ref},g}},\label{eq:lay:rai}
+\end{equation}
+with the world as reference: values above one mean that goal $g$ is over-represented in the news about unit $u$. The index is a ratio of shares, so the breadth of a goal in the mapping (\cref{sec:lens:mapping}) cancels, and goals can be compared with each other.
 
-\begin{figure}[ht]\centering
-\includegraphics[width=\linewidth]{fig_rai}
-\caption{Relative attention (log$_2$ scale) of each goal in news mentioning Hungary, the V4 and the
-EU27, relative to all SDG-coded news, twelve complete months.}\label{fig:rai}
+\pysnippet{examples/05_countries/plot_01_relative_attention.py}{rai}
+
+In news mentioning Hungary, energy is the most over-represented goal (RAI 1.46), followed by partnerships (1.27) and climate action (1.18), while gender equality (0.65), health (0.69), food (0.74) and water (0.83) are under-represented (\cref{fig:lay:rai}). The V4 shares the energy and climate emphasis in weaker form (1.24 and 1.17) and under-represents gender equality even more strongly (0.55); the EU27 profile stays within $-5$ and $+11\,\%$ of the world's for every goal.
+
+\exfig{05_countries/plot_01_relative_attention_1}[Relative attention in Hungary, the V4 and the EU27]{Relative attention (log$_2$ scale) of each goal in news mentioning Hungary, the V4 and the EU27, relative to all SDG-coded news, twelve complete months. Produced by \code{examples/05\_countries/plot\_01\_relative\_attention.py}.}{lay:rai}
+
+Small units have noisy profiles, so profiles are computed only for units with enough articles. \Cref{fig:lay:min} shows how the spread of the energy index over the countries depends on the threshold: the band of the middle 80\,\% of countries hardly narrows, and Hungary's value, 1.46, stays above the median country for every threshold. The analyses below use the 151 countries with at least 50\,000 SDG-coded articles in twelve months.
+
+\exfig[0.72\textwidth]{05_countries/plot_01_relative_attention_2}[Relative attention to energy and the size threshold]{Distribution of the relative attention to energy (SDG 7) over countries as a function of the minimum number of articles of a country; dashed: Hungary. Produced by \code{examples/05\_countries/plot\_01\_relative\_attention.py}.}{lay:min}
+
+\section{Similar profiles}\label{sec:lay:similar}
+
+Two countries are similar when the news that mentions them is distributed over the goals in the same way. Raw profiles are dominated by the common pattern -- every country's news mentions SDG 16 often and SDG 5 rarely -- so profiles are first centred on the mean profile of all units, and the cosine of the centred profiles,
+\begin{equation}
+\cosim(u,v)=\frac{(\mathbf s_u-\bar{\mathbf s})\T(\mathbf s_v-\bar{\mathbf s})}{\lVert\mathbf s_u-\bar{\mathbf s}\rVert\,\lVert\mathbf s_v-\bar{\mathbf s}\rVert},\label{eq:lay:cos}
+\end{equation}
+measures how similarly two countries deviate from it. Without centring, all similarities are close to one.
+
+\pysnippet{examples/05_countries/plot_02_similar_profiles.py}{similar}
+
+The countries whose news looks most like Hungary's are Russia (0.92), Ukraine (0.90), Belarus (0.88), Azerbaijan (0.86) and Armenia (0.85), with Estonia, Latvia and Poland next (\cref{fig:lay:similar}); correlation instead of cosine gives the same order. The similarity concerns the composition of coverage, which in this period is shaped strongly by energy supply and regional security, not the countries' development outcomes. A $k$-nearest-neighbour graph of the profiles connects the 151 countries into two components for $k=2$ and into one for $k\ge5$, which makes it a natural input for community detection.
+
+\exfig[0.62\textwidth]{05_countries/plot_02_similar_profiles_1}[Countries with news profiles similar to Hungary's]{The ten countries whose goal profiles are most similar to Hungary's (centred cosine similarity, countries with at least 50\,000 articles). Produced by \code{examples/05\_countries/plot\_02\_similar\_profiles.py}.}{lay:similar}
+
+\section{Goal layers of the country network}\label{sec:lay:layers}
+
+Two countries are linked in a layer when articles on that goal mention both. The bundled \code{ce} table provides one layer for all SDG-coded news and one each for SDG 2, 6, 7 and 13, with 5\,000--7\,000 links among about 220 countries per layer (\cref{fig:lay:multiplex}). Following our earlier multilayer analysis of the SDG indicators \cite{sebestyen2019jem,sebestyen2019dib} and the multiplex measures of \textcite{battiston2014pre}, \code{multilayer} offers two summaries.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[x=1cm, y=1cm, layer/.style={draw=#1!70!black, fill=#1!8, thick}]
+  \foreach \k/\col/\lab [count=\i from 0] in {0/fcsky/SDG 2, 1/fcbrand/SDG 6, 2/fcorange/SDG 7, 3/fcgreen/SDG 13} {
+    \begin{scope}[yshift=\i*1.25cm]
+      \draw[layer=\col] (0,0) -- (6,0) -- (7.4,0.95) -- (1.4,0.95) -- cycle;
+      \node[font=\footnotesize, anchor=west] at (7.55,0.45) {\lab};
+      \coordinate (A\i) at (1.6,0.35); \coordinate (B\i) at (3.3,0.6); \coordinate (C\i) at (4.9,0.3); \coordinate (D\i) at (5.9,0.7);
+    \end{scope}
+  }
+  % links differ between layers
+  \draw[fcgray, thick] (A0) -- (B0) (B0) -- (C0);
+  \draw[fcgray, thick] (A1) -- (B1) (C1) -- (D1);
+  \draw[fcgray, thick] (B2) -- (C2) (C2) -- (D2) (A2) -- (C2);
+  \draw[fcgray, thick] (B3) -- (C3) (C3) -- (D3) (A3) -- (B3);
+  \foreach \i in {0,1,2,3} \foreach \n in {A,B,C,D} \fill[fcink] (\n\i) circle (2.2pt);
+  \foreach \n in {A,B,C,D} \draw[fcgray!60, dashed] (\n0) -- (\n3);
+  \node[font=\footnotesize, fcink, above] at ([yshift=1pt]B3) {HU};
+\end{tikzpicture}
+\caption[Goal layers of the country network]{Goal layers of the country co-mention network. Every layer has the same nodes (countries) and its own links: two countries are linked when articles on the goal mention both. Dashed lines join the copies of a country. The overlap compares the strongest links of two layers; the participation measures how evenly a country's links spread over the layers.}\label{fig:lay:multiplex}
 \end{figure}
 
-\section{Goal layers of the country network}
-Two countries are linked in a layer when articles on that goal mention both. The bundled
-\texttt{ce} table provides one layer for all SDG-coded news and one each for SDG 2, 6, 7 and 13,
-with 5\,000--7\,000 links among about 220 countries per layer. Following our earlier multilayer
-analysis of SDG indicators \citep{sebestyen2019jem,sebestyen2019dib} and the multiplex measures of
-\citet{battiston2014pre}, \texttt{multilayer} offers two summaries. The overlap of the 200 strongest
-links of two layers (Jaccard index) shows how far goals share their geography of news
-(Figure~\ref{fig:overlap}). Energy and climate are nearly the same network (0.90); food and water
-differ most (0.69). The multiplex participation coefficient
-\[
-P_i=\frac{M}{M-1}\left(1-\sum_{\alpha=1}^{M}\left(s_i^{\alpha}/o_i\right)^2\right),
-\]
-with $s_i^{\alpha}$ the strength of country $i$ in layer $\alpha$ and $o_i$ its total strength, is
-close to one when a country's links are spread evenly over the layers. Hungary's value across the four
-goal layers is 0.97; values close to one are typical, so differences between countries are small and
-the coefficient is more informative for lenses with more heterogeneous layers.
+The overlap of the strongest links of two layers -- the Jaccard index of their top-$k$ edge sets -- shows how far two goals share their geography of news. The \emph{multiplex participation coefficient}
+\begin{equation}
+P_i=\frac{M}{M-1}\left(1-\sum_{\alpha=1}^{M}\Bigl(\frac{s_i^{\alpha}}{o_i}\Bigr)^2\right),\label{eq:lay:participation}
+\end{equation}
+with $s_i^{\alpha}$ the strength of country $i$ in layer $\alpha$, $o_i=\sum_\alpha s_i^\alpha$ its total strength and $M$ the number of layers, is close to one when a country's links are spread evenly over the layers and zero when they are concentrated in one (\cref{alg:lay:multiplex}).
 
-\begin{figure}[ht]\centering
-\includegraphics[width=.55\linewidth]{fig_layer_overlap}
-\caption{Overlap of the strongest country links between goal layers.}\label{fig:overlap}
-\end{figure}
+\begin{algobox}{Layer overlap and multiplex participation}{lay:multiplex}
+\KwIn{country co-mention edges per goal layer $\alpha=1,\dots,M$, number of strongest links $k$}
+\KwOut{overlap matrix $J$, participation coefficients $P_i$}
+\For{each layer $\alpha$}{$T_\alpha\gets$ the $k$ edges of largest weight\;}
+\For{each pair of layers $\alpha,\beta$}{$J_{\alpha\beta}\gets\abs{T_\alpha\cap T_\beta}/\abs{T_\alpha\cup T_\beta}$\;}
+\For{each country $i$}{
+  $s_i^\alpha\gets$ weighted degree of $i$ in layer $\alpha$; $o_i\gets\sum_\alpha s_i^\alpha$\;
+  $P_i\gets\frac{M}{M-1}\bigl(1-\sum_\alpha(s_i^\alpha/o_i)^2\bigr)$\;
+}
+\end{algobox}
 
-\begin{methodbox}{Method summary: country comparison}
-\begin{enumerate}
-\item Build goal profiles of units with enough articles (here at least 50\,000).
-\item Divide by the world profile to obtain relative attention; plot on a log scale.
-\item Compare profiles with centred cosine similarity; build $k$-nearest-neighbour graphs if needed.
-\item Treat goal-specific co-mention networks as layers; report overlap and participation.
-\end{enumerate}
-\end{methodbox}
+\pysnippet{examples/05_countries/plot_03_goal_layers.py}{layers}
+
+Energy and climate are nearly the same network (overlap 0.90 of the 200 strongest links); food and water differ most (0.69; \cref{fig:lay:layers}, left). Hungary's participation over the four goal layers is 0.967, close to the median of all countries (0.961): values close to one are typical, because the strongest country pairs appear in every layer, so the coefficient discriminates little for these layers and is more informative for lenses with more heterogeneous groups (\cref{fig:lay:layers}, right). The overlap depends on how deep into the ranking one looks (\cref{fig:lay:top}): the energy--climate overlap stays at about 0.9 from 50 to 2000 links, whereas food and water overlap least at every depth, rising from 0.67 to 0.84.
+
+\exfig{05_countries/plot_03_goal_layers_1}[Overlap and participation of the goal layers]{Left: Jaccard overlap of the 200 strongest country links of the goal layers. Right: multiplex participation of the countries over the layers of SDG 2, 6, 7 and 13, with Hungary, the United States and China marked. Produced by \code{examples/05\_countries/plot\_03\_goal\_layers.py}.}{lay:layers}
+
+\exfig[0.72\textwidth]{05_countries/plot_03_goal_layers_2}[Layer overlap and the number of links]{Jaccard overlap of four pairs of goal layers as a function of the number of strongest links compared. Produced by \code{examples/05\_countries/plot\_03\_goal\_layers.py}.}{lay:top}
+
+\begin{summarybox}{Country comparison}
+Build goal profiles of units with enough articles and divide them by the world profile to obtain the relative attention, plotted on a log scale; it removes the breadth of the goals in the mapping. Compare profiles with the cosine of centred profiles and connect units with $k$-nearest-neighbour graphs. Treat goal-specific co-mention networks as layers of a multiplex network and summarise them by the overlap of their strongest links and by the participation of the countries. In the bundled data energy is the most over-represented goal in news about Hungary (RAI 1.46), and the energy and climate layers share 90\,\% of their strongest links. In \code{gkgnet}: \code{multilayer.profiles}, \code{relative\_attention}, \code{similarity}, \code{knn\_graph}, \code{layers}, \code{layer\_overlap}, \code{participation}.
+\end{summarybox}

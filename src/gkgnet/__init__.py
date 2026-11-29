@@ -16,11 +16,27 @@ geo         GKG location types, FIPS country lookup, regions (EU27, V4)
 taxonomy    the published 2021 Mendeley package (World Bank taxonomy and mapping)
 costs       empirical cost model from BigQuery dry runs
 validate    reproduction checks against published aggregates
-plotting    matplotlib helpers with the SDG palette
+viz         static figures in the house style of the toolbox family (SDG colours for goals)
 """
-from . import (sql, lens, local, datasets, interlink, timeseries, multilayer, hypergraph,  # noqa: F401
-               network, geo, taxonomy, reference, costs, validate)
-from .lens import Lens, sdg_lens, custom_lens  # noqa: F401
+from . import (  # noqa: F401
+    costs,
+    datasets,
+    geo,
+    hypergraph,
+    interlink,
+    lens,
+    local,
+    multilayer,
+    network,
+    plotting,
+    reference,
+    sql,
+    taxonomy,
+    timeseries,
+    validate,
+    viz,
+)
+from .lens import Lens, custom_lens, sdg_lens  # noqa: F401
 
-__version__ = "1.0"
-__all__ = ["Lens", "sdg_lens", "custom_lens", "__version__"]
+__version__ = "1.1"
+__all__ = ["Lens", "sdg_lens", "custom_lens"]

@@ -14,6 +14,9 @@ from pathlib import Path
 
 import pandas as pd
 
+__all__ = ["load_wb_sdg", "fetch_mendeley", "read_table", "sdg_topics", "sdg_groups", "wb_labels", "MENDELEY_DATASET",
+           "MENDELEY_VERSION"]
+
 MENDELEY_DATASET = "xjzztkh7gt"
 MENDELEY_VERSION = 1
 _FILES = {
@@ -78,6 +81,7 @@ def load_wb_sdg(path=None, cache_dir=None) -> pd.DataFrame:
 
 
 def sdg_topics(mapping: pd.DataFrame, sdg: int) -> list[int]:
+    """World Bank topic ids mapped to goal ``sdg``."""
     return sorted(mapping.loc[mapping["SDG"] == int(sdg), "WB_NUM"].unique().tolist())
 
 
@@ -87,6 +91,7 @@ def sdg_groups(mapping: pd.DataFrame, sdgs=range(1, 18)) -> dict[int, list[int]]
 
 
 def wb_labels(mapping: pd.DataFrame) -> dict[int, str]:
+    """World Bank topic id -> topic name."""
     return dict(zip(mapping["WB_NUM"].astype(int), mapping["WB_NAME"]))
 
 

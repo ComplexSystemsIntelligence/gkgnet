@@ -1,0 +1,101 @@
+\chapter{The example gallery}\label{app:examples}
+\begin{roadmap}
+Every method of the toolbox has at least one runnable example script. The scripts work on the data bundled with the package and need no Google account; they explain the method in their comments and end with a study of the main parameter. The same scripts produce the gallery of the online documentation, the Jupyter notebooks, and every computed figure and code listing of this book. The tables below list them by folder of \code{examples/}, with the first figure of the book that each script produced.
+\end{roadmap}
+
+\section[First steps: the bundled data]{First steps: the bundled data, the SDG lens, the bitmask encoding}
+Folder \code{examples/01\_basics/}. The methods are described in \cref{ch:lenses}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_first\_look.py} & A first look at the bundled data & \ref{fig:att:first} \\[2pt]
+\code{plot\_02\_sdg\_lens.py} & The SDG lens & \ref{fig:lens:breadth} \\[2pt]
+\code{plot\_03\_bitmask.py} & Bitmask encoding and mapping-induced links & \ref{fig:lens:codes} \\[2pt]
+\end{longtable}}
+
+\section[BigQuery: cost model]{BigQuery: cost model, SQL builders and the pandas twin}
+Folder \code{examples/02\_bigquery/}. The methods are described in \cref{ch:pipeline}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_cost\_model.py} & What a scan of the Global Knowledge Graph costs & \ref{fig:bq:scenarios} \\[2pt]
+\code{plot\_02\_sql\_builders.py} & SQL builders: one scan, compact tables, long aggregates & \ref{fig:pipe:threshold} \\[2pt]
+\code{plot\_03\_pandas\_twin.py} & The pandas twin and how large a sample must be & \ref{fig:pipe:twin} \\[2pt]
+\end{longtable}}
+
+\section[Attention over time: shares]{Attention over time: shares, weekly rhythm, anomalies, lead and lag}
+Folder \code{examples/03\_time/}. The methods are described in \cref{ch:time}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_weekly\_rhythm.py} & The weekly rhythm of the news & \ref{fig:time:weekday} \\[2pt]
+\code{plot\_02\_nexus\_year.py} & Water, food, energy and climate over the year & \ref{fig:time:nexus} \\[2pt]
+\code{plot\_03\_anomalies.py} & Robust anomalies against a trailing baseline & \ref{fig:time:anomalies} \\[2pt]
+\code{plot\_04\_lead\_lag.py} & Does attention to one goal lead another? & \ref{fig:time:leadlag} \\[2pt]
+\end{longtable}}
+
+\section[Interlinkages between the goals]{Interlinkages between the goals}
+Folder \code{examples/04\_interlinks/}. The methods are described in \cref{ch:interlinks}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_mapping\_induced.py} & How much co-occurrence does the mapping create? & \ref{fig:il:induced} \\[2pt]
+\code{plot\_02\_npmi\_map.py} & The interlinkage map of the goals & \ref{fig:il:npmi} \\[2pt]
+\code{plot\_03\_world\_and\_hungary.py} & The nexus in the world and in Hungary & \ref{fig:il:networks} \\[2pt]
+\code{plot\_04\_emerging\_pairs.py} & Emerging pairs & \ref{fig:il:emerging} \\[2pt]
+\end{longtable}}
+
+\section[Countries]{Countries and layers: relative attention, similar profiles, multiplex networks}
+Folder \code{examples/05\_countries/}. The methods are described in \cref{ch:layers}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_relative\_attention.py} & Relative attention: which goals does the news about a country emphasise? & \ref{fig:lay:rai} \\[2pt]
+\code{plot\_02\_similar\_profiles.py} & Countries with similar news profiles & \ref{fig:lay:similar} \\[2pt]
+\code{plot\_03\_goal\_layers.py} & Goal layers of the country network & \ref{fig:lay:layers} \\[2pt]
+\end{longtable}}
+
+\section[Beyond pairs: goal combinations as hypergraphs]{Beyond pairs: goal combinations as hypergraphs}
+Folder \code{examples/06\_hypergraphs/}. The methods are described in \cref{ch:hypergraphs}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_goal\_sets.py} & Goal sets as weighted hyperedges & \ref{fig:hyp:sizes} \\[2pt]
+\code{plot\_02\_closed\_itemsets.py} & Frequent and closed itemsets of goals & \ref{fig:hyp:itemsets} \\[2pt]
+\code{plot\_03\_higher\_order.py} & Do triples of goals compose from pairs? & \ref{fig:hyp:gain} \\[2pt]
+\end{longtable}}
+
+\section[Topic networks: taxonomy-implied edges]{Topic networks: taxonomy-implied edges and backbones}
+Folder \code{examples/07\_topics/}. The methods are described in \cref{ch:topics}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_implied\_edges.py} & Taxonomy-implied edges & \ref{fig:top:conf} \\[2pt]
+\code{plot\_02\_topic\_backbone.py} & A readable backbone of the water topics & \ref{fig:top:backbone} \\[2pt]
+\end{longtable}}
+
+\section[Validation: reproduction of the 2021 tables]{Validation: reproduction of the 2021 tables and provenance of the data}
+Folder \code{examples/08\_validation/}. The methods are described in \cref{ch:validity}.
+
+{\small\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.40\textwidth}>{\raggedright\arraybackslash}p{0.44\textwidth}>{\raggedleft\arraybackslash}p{0.09\textwidth}@{}}
+\toprule Script & Topic & Figure \\\midrule\endfirsthead
+\toprule Script & Topic & Figure \\\midrule\endhead
+\bottomrule\endfoot
+\code{plot\_01\_reproduction\_2019.py} & Reproducing the 2019 country table of the 2021 package & \ref{fig:val:reproduction} \\[2pt]
+\code{plot\_02\_provenance.py} & Provenance of the bundled data & \ref{fig:val:days} \\[2pt]
+\end{longtable}}
+

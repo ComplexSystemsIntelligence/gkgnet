@@ -19,14 +19,17 @@ bundled with the package.
 """
 from __future__ import annotations
 
+from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from functools import cached_property
 from importlib import resources
-from typing import Iterable, Mapping, Sequence
 
 import pandas as pd
 
 from . import _checks as C
+
+__all__ = ["Lens", "sdg_lens", "custom_lens", "wb_sdg_mapping", "SDG_NAMES", "SDG_COLORS", "SDG_LINE_COLORS",
+           "MAX_GROUPS"]
 
 #: Short English names of the 17 SDGs (United Nations).
 SDG_NAMES = {
@@ -92,14 +95,17 @@ class Lens:
     # ------------------------------------------------------------------ structure
     @cached_property
     def groups(self) -> list[int]:
+        """Sorted list of the groups of the lens."""
         return sorted(int(x) for x in set(self.mapping["group"]))
 
     @property
     def n_groups(self) -> int:
+        """Number of groups (at most 62)."""
         return max(self.groups)
 
     @cached_property
     def codes(self) -> list:
+        """Sorted list of the codes (topic ids or theme labels) of the lens."""
         vals = set(self.mapping["code"])
         return sorted(int(v) for v in vals) if self.numeric else sorted(str(v) for v in vals)
 
@@ -130,6 +136,7 @@ class Lens:
 
     @staticmethod
     def mask_of(groups: Iterable[int]) -> int:
+        """Bitmask of a set of groups (bit ``g-1`` for group ``g``)."""
         m = 0
         for g in groups:
             m |= 1 << (int(g) - 1)
@@ -173,6 +180,7 @@ class Lens:
         return not any((u & b) == b for u in uu)
 
     def label(self, g: int) -> str:
+        """Label of group ``g`` (the SDG name for the SDG lens)."""
         return self.labels.get(int(g), str(g))
 
 
