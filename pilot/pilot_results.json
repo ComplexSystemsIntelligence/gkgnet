@@ -1,0 +1,273 @@
+{
+ "environment": {
+  "project": "galvanized-yeti-143006 (My First Project, BigQuery Sandbox, no billing)",
+  "source_table": "gdelt-bq.gdeltv2.gkg_partitioned",
+  "date_run": "2026-11-29"
+ },
+ "dry_run_bytes_2019_per_column_GB": {
+  "GKGRECORDID": 3.12,
+  "DATE": 1.19,
+  "SourceCommonName": 2.23,
+  "DocumentIdentifier": 14.76,
+  "Themes": 72.37,
+  "V2Themes": 153.4,
+  "Locations": 19.62,
+  "V2Locations": 57.46,
+  "V2Tone": 14.28,
+  "V2Persons": 7.11,
+  "V2Organizations": 10.59,
+  "GCAM": 1230.0,
+  "AllNames": 32.12,
+  "Quotations": 2.01
+ },
+ "dry_run_other": {
+  "orig_colset_1day_2019-06-15_MB": 510.72,
+  "slim_colset_1day_MB": 222.26,
+  "slim_colset_2025_GB": 80.33,
+  "slim_colset_alltime_TB": 1.24,
+  "same_table_referenced_twice_billed_once": true
+ },
+ "pilotA_2019-06-15": {
+  "n_records": 314846,
+  "n_wb_v1": 203223,
+  "n_wb_v2": 203223,
+  "wb_set_mismatch": 28,
+  "t4_loc_set_mismatch": 431,
+  "n_wb_t4": 100541,
+  "n_wb_anyloc": 168701,
+  "sum_country_total_t4": 128621,
+  "sum_country_total_all": 363057,
+  "us_t4": 0,
+  "us_all": 53672,
+  "us_type1": 30839,
+  "us_type2": 28048,
+  "us_type3": 27307,
+  "sdg6_articles_t4": 19358,
+  "sdg6_sum_country_t4": 25431,
+  "sdg6_sum_country_topic_t4": 38082,
+  "sdg6_sum_country_all": 70019,
+  "bytes_MB": 628.5
+ },
+ "pilotB_12days_bytes_GB": 3.08,
+ "pilotC_slim_table": {
+  "name": "gdelt_pilot.gkg_slim_2019s12_cl",
+  "rows": 3451241,
+  "size_bytes": 527460160,
+  "bytes_scanned_GB": 3.73,
+  "elapsed_s": 5,
+  "note": "first attempt with PARTITION BY d produced 0 rows: sandbox 60-day partition expiration drops 2019 partitions"
+ },
+ "pilotD1_variants_from_slim": {
+  "bytes_MB": 331.52,
+  "all": {
+   "n_countries": 254,
+   "sum_tot": 6072153,
+   "sum_water": 703895,
+   "sum_s6": 1025167,
+   "us_tot": 961093,
+   "hu_tot": 23830,
+   "us_s6": 144980
+  },
+  "t1": {
+   "n_countries": 248,
+   "sum_tot": 4727323,
+   "sum_water": 545611,
+   "sum_s6": 794515,
+   "us_tot": 529218,
+   "hu_tot": 19776,
+   "us_s6": 75577
+  },
+  "t145": {
+   "n_countries": 254,
+   "sum_tot": 5640279,
+   "sum_water": 656042,
+   "sum_s6": 955764,
+   "us_tot": 529219,
+   "hu_tot": 23830,
+   "us_s6": 75577
+  },
+  "t4": {
+   "n_countries": 235,
+   "sum_tot": 2093053,
+   "sum_water": 259473,
+   "sum_s6": 376475,
+   "us_tot": 5,
+   "hu_tot": 8526,
+   "us_s6": 3
+  },
+  "t3": {
+   "n_countries": 1,
+   "sum_tot": 520975,
+   "sum_water": 57733,
+   "sum_s6": 83372,
+   "us_tot": 520975
+  },
+  "t34": {
+   "n_countries": 235,
+   "sum_tot": 2614025,
+   "sum_water": 317203,
+   "sum_s6": 459844,
+   "us_tot": 520977,
+   "hu_tot": 8526,
+   "us_s6": 83372
+  },
+  "t2345": {
+   "n_countries": 235,
+   "sum_tot": 2827964,
+   "sum_water": 337626,
+   "sum_s6": 491000,
+   "us_tot": 701750,
+   "hu_tot": 8608,
+   "us_s6": 108690
+  },
+  "t34_top": "US:520977:83372 CH:253154:56168 UK:158653:23381 RS:100072:15894 IN:88911:14390 TU:82887:12471",
+  "t4_top": "CH:253154:56168 UK:158653:23381 RS:100072:15894 IN:88911:14390 TU:82887:12471 GM:73841:11157 FR:72191:16399 IT:68768:12202 CA:64518:10886 ID:54988:8979 SP:46030:7188 AS:40188:9030"
+ },
+ "pilotE_networks_from_slim": {
+  "bytes_MB": 296.74,
+  "n_sdg6_articles": 544224,
+  "n_tone_gt10": 1107,
+  "n_tone_lt_m10": 7237,
+  "n_tone_gt5": 22260,
+  "n_tone_lt_m5": 72180,
+  "tone_quantiles_5pct": [
+   -29.63,
+   -7.22,
+   -5.7,
+   -4.72,
+   -4.03,
+   -3.41,
+   -2.83,
+   -2.32,
+   -1.85,
+   -1.39,
+   -0.98,
+   -0.54,
+   0.0,
+   0.31,
+   0.76,
+   1.23,
+   1.8,
+   2.43,
+   3.26,
+   4.65,
+   30.49
+  ],
+  "cn_edges": 21571,
+  "cn_weight": 1832777,
+  "cn_pos10": 1389,
+  "cn_neg10": 7426,
+  "cn_top": "CH-US:22441:-0.66 UK-US:17722:-1.27 RS-US:13851:-1.78 FR-US:13358:-1.06 CH-TW:12010:0.34 GM-US:11583:-1.32 CA-US:10979:-0.98 JA-US:9227:-0.47 FR-UK:9034:-1.29 FR-GM:8885:-1.13 CH-RS:8865:-0.77 CH-VM:8752:-0.41",
+  "tn_edges": 818,
+  "tn_weight": 721975,
+  "tn_top": "137-1199:43315:-1.97 139-1199:31707:-2.21 137-139:31707:-2.21 137-140:30156:-1.77 137-151:30114:-1.76 140-151:30114:-1.76 137-1462:29040:-0.36 137-590:27446:-0.81 1199-2003:23352:-2.69 139-2003:23352:-2.69 137-2003:23352:-2.69 137-141:19479:-3.30"
+ },
+ "pilotF_live_2026-11": {
+  "bytes_GB": 1.03,
+  "max_DATE": "20261129050000",
+  "daily": "2026-11-21|200536|133676|17114 2026-11-22|182388|121077|15373 2026-11-23|300734|206415|23803 2026-11-24|329704|229005|24248 2026-11-25|331141|232665|24834 2026-11-26|307726|214990|24048 2026-11-27|287003|198188|22734 2026-11-28|195351|130984|17522 2026-11-29|26018|17011|2460",
+  "note": "first run had a regex escaping bug (\\\\d) giving 0 matches; fixed and re-run"
+ },
+ "published_news_analysis_countries_topics": {
+  "sum_TOTAL_NEWS_COUNT": 66462663,
+  "n_countries_iso": 227,
+  "USA_total": 13138110,
+  "SDG6_sum": 11554338,
+  "SDG6_n_countries": 227,
+  "SDG6_top": "USA:2191593 CHN:1513032 GBR:562710 RUS:386972 FRA:365248 IND:361851 TUR:336720 DEU:303155 ITA:294666 CAN:282334"
+ },
+ "published_country_topic_SDG6": {
+  "sum_country_topic": 46874058,
+  "n_countries": 256,
+  "n_topics_present": 57
+ },
+ "total_bytes_processed_GB_approx": 14.8,
+ "toolbox_generated_sql_on_bigquery": {
+  "variants_summary_sql": {
+   "bytes_MB": 331.52,
+   "all": [
+    254,
+    6072153,
+    1025167,
+    961093,
+    144980,
+    23830,
+    3267
+   ],
+   "city": [
+    235,
+    2614025,
+    459844,
+    520977,
+    83372,
+    8526,
+    1360
+   ],
+   "country": [
+    248,
+    4727323,
+    794515,
+    529218,
+    75577,
+    19776,
+    2662
+   ],
+   "mendeley_scripts": [
+    235,
+    2093053,
+    376475,
+    5,
+    3,
+    8526,
+    1360
+   ],
+   "columns": "n_countries,sum_tot,sum_sel(SDG6),tot_US,sel_US,tot_HU,sel_HU",
+   "matches_pilot": true
+  },
+  "topic_network_sql": {
+   "bytes_MB": 239.86,
+   "n_edges": 818,
+   "sum_w": 721975,
+   "n_docs": 544224,
+   "n_implied_conf098": 118,
+   "w_implied": 454700,
+   "share_edges_implied": 0.1443,
+   "share_weight_implied": 0.6298,
+   "top": "137-1199:43315:373771:43315 139-1199:31707:31707:43315 137-139:31707:373771:31707 137-140:30156:373771:30156 137-151:30114:373771:30114 140-151:30114:30156:30114 137-1462:29040:373771:99451 137-590:27446:373771:117471 1199-2003:23352:43315:23352 137-2003:23352:373771:23352 139-2003:23352:31707:23352 137-141:19479:373771:19479",
+   "matches_pilot": true
+  }
+ },
+ "validation_vs_published_country_topic": {
+  "sample_days": 12,
+  "scale": 30.416666666666668,
+  "aggregate_ratio_total": 0.969,
+  "aggregate_ratio_water": 0.975,
+  "spearman_total_254": 0.9964,
+  "pearson_log_total": 0.9949,
+  "spearman_water": 0.9886,
+  "median_ratio_142_countries_ge100k": 0.978,
+  "iqr": [
+   0.929,
+   1.027
+  ],
+  "water_share_pearson": 0.869,
+  "water_share_mean_abs_diff_pp": 1.41,
+  "HU_pub": 733408,
+  "HU_est": 724829
+ },
+ "validation_vs_published_news_analysis": {
+  "best_variant": "city (types 3+4)",
+  "consistent_ratio_published_over_estimate": 0.83,
+  "examples": {
+   "US_total": 0.829,
+   "US_SDG6": 0.864,
+   "CHN_SDG6": 0.885,
+   "GBR_SDG6": 0.79,
+   "RUS_SDG6": 0.8,
+   "IND_SDG6": 0.83,
+   "SDG6_sum": 0.826
+  },
+  "interpretation": "same definition, different/shorter time window or post-filter (unknown)"
+ },
+ "unresolved": "paper text: 5,624,192 SDG6 articles from 226 countries - not reproduced by any tested definition (published files: SDG6 sum 11,554,338 over 227 ISO countries in news_analysis; 46,874,058 country-topic sum in country_topic)"
+}

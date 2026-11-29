@@ -1,0 +1,18 @@
+{
+  "title": "gkgnet: networks of news attention from the GDELT Global Knowledge Graph",
+  "upload_type": "software",
+  "version": "1.0",
+  "license": "MIT",
+  "description": "Python package, data and companion book for cost-guarded analysis of the GDELT Global Knowledge Graph on Google BigQuery: lenses (bundled 17-SDG lens), mapping-aware goal interlinkages, attention time series, multilayer country comparison and hypergraphs. Bundled data: 79.9 million SDG-coded articles, 1 Nov 2025 - 28 Nov 2026.",
+  "creators": [
+    {"name": "Abonyi, János", "affiliation": "University of Pannonia"},
+    {"name": "Czvetkó, Tímea", "affiliation": "University of Pannonia"},
+    {"name": "Ficsor, Attila", "affiliation": "University of Pannonia"},
+    {"name": "Honti, Gergely", "affiliation": "University of Pannonia"},
+    {"name": "Sebestyén, Viktor", "affiliation": "University of Pannonia"}
+  ],
+  "keywords": ["GDELT", "GKG", "BigQuery", "news analytics", "sustainable development goals", "networks", "hypergraph"],
+  "grants": [],
+  "notes": "Supported by the National Research, Development and Innovation Office of Hungary (NKFIH), OTKA grant 143482.",
+  "related_identifiers": [{"identifier": "10.1016/j.dib.2021.106978", "relation": "isSupplementTo", "scheme": "doi"}]
+}

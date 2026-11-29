@@ -1,0 +1,33 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{fontspec}
+\setmainfont{IBMPlexSans}[Path=../fonts/, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic]
+\usetikzlibrary{positioning,arrows.meta,fit,backgrounds}
+\definecolor{peblue}{HTML}{285780}\definecolor{pelight}{HTML}{E8EEF5}\definecolor{water}{HTML}{1B8FB5}
+\definecolor{ochre}{HTML}{9C6B1F}\definecolor{green}{HTML}{3F7E44}
+\begin{document}
+\begin{tikzpicture}[font=\small, node distance=6mm and 9mm,
+  box/.style={draw=peblue, rounded corners=3pt, fill=white, align=center, minimum height=11mm, text width=30mm, line width=.7pt},
+  data/.style={box, fill=pelight},
+  out/.style={box, text width=26mm, minimum height=9mm},
+  arr/.style={-{Stealth[length=2.4mm]}, line width=.8pt, draw=peblue}]
+\node[data, text width=36mm] (gkg) {\textbf{GDELT GKG 2.1}\\[-1pt]\scriptsize BigQuery, daily partitions\\[-2pt]\scriptsize Themes · Locations · V2Tone};
+\node[box, right=of gkg] (ext) {\textbf{One-scan extraction}\\[-1pt]\scriptsize lens codes $\rightarrow$ bitmask\\[-2pt]\scriptsize sm, uu per article};
+\node[data, right=of ext] (cmp) {\textbf{Compact lens table}\\[-1pt]\scriptsize d, tone, k, cs, sm, uu\\[-2pt]\scriptsize 79.9 M rows, 7.3 GB};
+\node[box, below=12mm of cmp] (agg) {\textbf{Two-stage aggregation}\\[-1pt]\scriptsize group by bitmask first,\\[-2pt]\scriptsize expand bits afterwards};
+\node[data, left=of agg] (long) {\textbf{Long tables}\\[-1pt]\scriptsize kind, p, a, b, c, n, m, x\\[-2pt]\scriptsize cm dd hs pc tn te ce};
+\node[box, left=of long] (an) {\textbf{Analyses}\\[-1pt]\scriptsize interlinks · time series\\[-2pt]\scriptsize layers · hypergraphs};
+\node[data, below=14mm of an, text width=30mm] (raw) {\textbf{Raw GKG files /}\\[-1pt]\textbf{article sample}};
+\node[box, draw=green, right=of raw] (loc) {\textbf{pandas twin}\\[-1pt]\scriptsize gkgnet.local};
+\draw[arr] (gkg) -- node[above,font=\scriptsize]{79 GB} (ext);
+\draw[arr] (ext) -- (cmp);
+\draw[arr] (cmp) -- node[right,font=\scriptsize]{2--7 GB} (agg);
+\draw[arr] (agg) -- (long);
+\draw[arr] (long) -- (an);
+\draw[arr, draw=green] (raw) -- (loc);
+\draw[arr, draw=green] (loc.north) -- (loc.north |- long.south);
+\node[font=\scriptsize, text=green, align=left, anchor=west] at ([xshift=3mm]loc.east) {identical output: 40\,338 aggregate rows\\ checked against BigQuery};
+\begin{scope}[on background layer]
+\node[fit=(ext)(cmp)(agg), draw=peblue!40, dashed, rounded corners=6pt, inner sep=7pt, label={[font=\scriptsize, text=peblue]above:in your BigQuery project}] {};
+\end{scope}
+\end{tikzpicture}
+\end{document}

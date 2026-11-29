@@ -1,0 +1,41 @@
+\chapter{Topic networks and taxonomy-implied edges}\label{ch:topics}
+
+\roadmap{Below the goals lie the World Bank topics. Topic co-occurrence networks show how a goal's
+problems and solutions are connected in the news, but many of their strongest edges restate the
+taxonomy. This chapter shows how to detect such edges and extract a readable backbone, using water
+(SDG 6) as the example.}
+
+\section{Implied edges}
+GDELT tags parent topics together with their children: an article tagged with
+\emph{Sanitation Technologies} is usually also tagged with \emph{Sanitation} and \emph{Water Supply and
+Sanitation}. For an edge between topics $a$ and $b$ with weight $w_{ab}$ and topic totals $n_a,n_b$,
+the maximal confidence $w_{ab}/\min(n_a,n_b)$ is close to one when one topic (almost) always
+implies the other. \texttt{network.flag\_implied} marks such edges and gives their direction.
+
+Among the 244 edges between SDG 6 topics with at least 2\,000 articles in the bundled data, 60 have a
+maximal confidence of at least 0.9, and these carry 64.5\% of the total edge weight. In the 2019 pilot
+the same share was 63\%. A network of raw counts is therefore largely a picture of the taxonomy.
+
+\section{A readable backbone}
+After removing implied edges, the remaining weights are normalised by the cosine measure
+$w_{ab}/\sqrt{n_a n_b}$ and each topic keeps its two strongest links. Figure~\ref{fig:sdg6} shows the
+result: 31 topics and 81 links, with the large hubs \emph{Water} and \emph{Ecosystems} and a dense
+cluster of supply, sanitation, drainage, irrigation and wastewater topics. For larger graphs the disparity filter of
+\citet{serrano2009pnas} (\texttt{network.disparity\_filter}) keeps the edges that are significant
+for at least one endpoint.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{fig_sdg6_backbone}
+\caption{Backbone of SDG 6 topics: implied edges removed, two strongest cosine-normalised links per
+topic. Node size: articles mentioning the topic.}\label{fig:sdg6}
+\end{figure}
+
+\begin{methodbox}{Method summary: topic backbones}
+\begin{enumerate}
+\item Restrict the \texttt{te} edges to the topics of the goal; attach topic totals.
+\item Flag edges with maximal confidence $\ge 0.9$ as taxonomy-implied and set them aside.
+\item Normalise the rest (cosine, Jaccard, lift); keep the $k$ strongest links per topic or apply the
+disparity filter.
+\item Export to GEXF for Gephi with \texttt{network.export\_gexf} if needed.
+\end{enumerate}
+\end{methodbox}

@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "gkgnet: networks of news attention from the GDELT Global Knowledge Graph"
+version: "1.0"
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/ComplexSystemsIntelligence/gkgnet"
+url: "https://complexsystemsintelligence.github.io/gkgnet/"
+keywords: [GDELT, GKG, BigQuery, news analytics, sustainable development goals, network science, hypergraph]
+authors:
+  - family-names: Abonyi
+    given-names: János
+    email: janos@abonyilab.com
+    affiliation: University of Pannonia
+  - family-names: Czvetkó
+    given-names: Tímea
+    affiliation: University of Pannonia
+  - family-names: Ficsor
+    given-names: Attila
+    affiliation: University of Pannonia
+  - family-names: Honti
+    given-names: Gergely
+    affiliation: University of Pannonia
+  - family-names: Sebestyén
+    given-names: Viktor
+    affiliation: University of Pannonia
+references:
+  - type: article
+    title: "Data describing the relationship between world news and sustainable development goals"
+    authors:
+      - {family-names: Honti, given-names: Gergely}
+      - {family-names: Czvetkó, given-names: Tímea}
+      - {family-names: Sebestyén, given-names: Viktor}
+      - {family-names: Abonyi, given-names: János}
+    journal: "Data in Brief"
+    volume: 36
+    start: 106978
+    year: 2021
+    doi: "10.1016/j.dib.2021.106978"

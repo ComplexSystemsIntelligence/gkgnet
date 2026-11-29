@@ -1,0 +1,72 @@
+\chapter{News attention as a sustainability signal}\label{ch:attention}
+
+\roadmap{This chapter explains why news coverage is worth measuring for sustainability policy,
+what the GDELT Global Knowledge Graph records, what the 2021 package did and what \texttt{gkgnet}
+changes. It ends with a map of the rest of the book.}
+
+\section{Attention is a resource}
+Indicators of the Sustainable Development Goals describe outcomes: access to water, emissions,
+undernourishment. They arrive late and say little about which problems societies are currently
+discussing. News coverage measures something different and complementary: the public attention a
+problem receives, the places it is associated with, and the other problems it is discussed with.
+Attention is limited, it shifts quickly, and it shapes which issues reach political agendas. For a
+monitoring tool this makes it a useful early signal, provided that its measurement is transparent
+about what it counts.
+
+Interactions between the goals are a central question of SDG research \citep{nilsson2016nature,
+pradhan2017earthsfuture}. Our earlier work studied them through indicator networks
+\citep{sebestyen2019jem,sebestyen2019dib}, causality analysis of indicator time series
+\citep{dorgo2018sustainability} and text mining of voluntary national reviews
+\citep{sebestyen2020jem}. News adds a fourth view: two goals are linked when the same articles
+discuss them, which captures how problems are framed together rather than how outcomes covary.
+
+\section{The Global Knowledge Graph}
+The GDELT Project monitors print, broadcast and web news worldwide and publishes structured records
+every fifteen minutes \citep{leetaru2013gdelt}. The Global Knowledge Graph (GKG, version 2.1) has
+one record per article with, among others, the themes detected in the text, the locations mentioned,
+persons, organisations and a tone vector \citep{gdelt2015gkg}. The themes include the World Bank
+topical taxonomy: codes such as \texttt{WB\_139\_SANITATION} or \texttt{WB\_507\_ENERGY\_AND\_EXTRACTIVES}.
+The full GKG is available as a public BigQuery table, partitioned by ingestion day, and anyone with
+a Google account can query it; the first terabyte scanned each month is free \citep{bigquerypricing}.
+
+\section{From the 2021 scripts to a package}
+The 2021 data article \citep{honti2021dib} shipped an expert mapping of 1120 World Bank topics to the
+17 goals, SQL scripts for 2019 and the resulting tables, and demonstrated them on SDG 6. Rebuilding
+it as a package meant generalising every fixed choice into a parameter, but it also exposed
+choices that change results. Three of them run through this book:
+\begin{itemize}
+\item \textbf{Location types.} A country can be ``mentioned'' as a country, a state or a city. The
+published scripts keep foreign cities only, which assigns no articles at all to the United States;
+the published country table corresponds to using every type (Chapter~\ref{ch:geography}).
+\item \textbf{Mapping-induced links.} One World Bank topic may belong to several goals. An article
+that mentions only that topic then links those goals although its content says nothing about their
+relation. For some pairs this is close to half of all co-occurrence (Chapter~\ref{ch:interlinks}).
+\item \textbf{Taxonomy-implied edges.} GDELT tags a parent topic together with its children, so the
+strongest edges of a topic network often restate the taxonomy (Chapter~\ref{ch:topics}).
+\end{itemize}
+
+\section{What gkgnet offers}
+The package has four layers. The \emph{extraction layer} builds and runs validated SQL that scans the
+public GKG once and stores a compact table in the user's project, with dry runs, byte caps and a
+ledger guarding the cost. The \emph{lens layer} maps themes to analytical groups; the SDG lens is
+bundled, and any mapping of up to 62 groups can be defined. The \emph{aggregation layer} produces a
+small number of long-format tables, either in BigQuery or with an equivalent pandas implementation.
+The \emph{analysis layer} contains the methods of Chapters~\ref{ch:time}--\ref{ch:topics}.
+
+\begin{verbatim}
+import gkgnet
+from gkgnet import datasets as ds, interlink
+
+monthly, pairs = ds.monthly(), ds.sdg_pairs()
+table = interlink.pair_table(pairs, monthly, region="WORLD")
+table.sort_values("npmi_sup", ascending=False).head()
+\end{verbatim}
+
+\section{Map of the book}
+Chapter~\ref{ch:bigquery} describes the GKG on BigQuery and the cost model. Chapter~\ref{ch:lenses}
+introduces lenses and the bitmask encoding of articles, Chapter~\ref{ch:geography} the geography of
+mentions and Chapter~\ref{ch:pipeline} the extraction pipeline and its validation.
+Chapters~\ref{ch:time}--\ref{ch:topics} analyse the bundled data: attention over time, goal
+interlinkages, countries and layers, goal combinations as hypergraphs, and topic networks.
+Chapter~\ref{ch:validity} reports what we could and could not reproduce from 2021 and lists the
+limits of news-based monitoring.

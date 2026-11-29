@@ -1,0 +1,85 @@
+\chapter{Attention over time}\label{ch:time}
+
+\roadmap{Daily attention series are dominated by the weekly news cycle. This chapter shows how to
+turn counts into shares, remove the weekday profile, detect anomalies robustly and test whether
+attention to one goal leads attention to another. The case study follows the four nexus goals.}
+
+\section{Shares, not counts}
+The bundled window contains on average 203\,000 SDG-coded articles per day, but the volume follows
+a sharp weekly cycle: compared with the weekly mean, Wednesdays carry 19\% more articles and Sundays
+38\% fewer (Figure~\ref{fig:weekday}). Counts therefore mostly measure the news industry. The
+quantity of interest is the share of SDG-coded articles that mention a goal,
+$s_g(t)=n_g(t)/n(t)$, which \texttt{timeseries.shares} computes from the \texttt{dd} table.
+
+Shares have a weekly rhythm too, because the mix of weekend news differs. The share of water news
+(SDG 6) is 6--7\% higher on Saturdays and Sundays than its weekly mean. \texttt{weekday\_adjust} divides
+each series by its mean weekday profile, normalised to one. Figure~\ref{fig:monthly} gives the
+monthly picture for all goals.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{fig_weekday}
+\caption{The weekly cycle of the news. Left: SDG-coded article volume. Right: the share of SDG 6
+among them. Both as \% deviation from the weekly mean, worldwide, November 2025 -- November 2026.}\label{fig:weekday}
+\end{figure}
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{fig_monthly_shares}
+\caption{Monthly share of SDG-coded articles that mention each goal, worldwide. Goals differ in
+the breadth of their topic sets, so compare each row over time rather than rows with each other.}\label{fig:monthly}
+\end{figure}
+
+\section{The nexus over the year}
+Figure~\ref{fig:nexus} shows the weekday-adjusted shares of the four nexus goals. Food (SDG 2) and
+climate (SDG 13) each appear in roughly a third of SDG-coded articles; water (SDG 6) and energy
+(SDG 7) in about a sixth. The clearest movement is seasonal: the share of water news rose from 16.3\%
+between November and February to 21.1\% in July--August 2026, accompanied by smaller rises in
+climate action, life below water and life on land (SDG 13--15; Figure~\ref{fig:monthly}). The
+figure marks the two UN climate conferences in the window, COP30 in Belém (10--21 November 2025)
+and COP31 in Antalya (9--20 November 2026) \citep{unfccc2026cop31}; neither stands out in the share of
+SDG 13 at this scale.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{fig_nexus_daily}
+\caption{Weekday-adjusted daily shares (7-day centred mean) of water, food, energy and climate news,
+worldwide. Shaded: COP30 and COP31.}\label{fig:nexus}
+\end{figure}
+
+\section{Robust anomalies}
+A level shift or a single news event should be detected against the recent past, not the whole
+series. \texttt{timeseries.anomalies} compares each day with the median of the preceding 28 days and
+scales the deviation by the median absolute deviation (MAD, times 1.4826 for consistency with the
+standard deviation under normality; \citealp{rousseeuw1993}). Days with $|z|\ge 3.5$ are flagged.
+Applied to the weekday-adjusted SDG 13 share, the method flags 12 days in the window
+(Figure~\ref{fig:anomaly}); the largest positive anomaly of November falls on 22 November 2026,
+two days after the scheduled end of COP31. For SDG 2 the strongest anomalies cluster on the first
+days of January 2026. Anomalies are prompts for reading the underlying articles, not explanations.
+
+\begin{figure}[ht]\centering
+\includegraphics[width=\linewidth]{fig_anomaly_sdg13}
+\caption{Weekday-adjusted daily share of SDG 13 with its 28-day trailing median and the days
+flagged by the robust z-score.}\label{fig:anomaly}
+\end{figure}
+
+\section{Does attention to one goal lead another?}
+If water news systematically preceded climate news, the water share would help to predict the
+climate share beyond the climate share's own past: a Granger-type relation \citep{granger1969}.
+\texttt{timeseries.lead\_lag} fits, for every ordered pair of goals, autoregressive models of the
+differenced log shares with and without the lags of the other goal, selects the lag order (1--7
+days) by BIC and reports the F test. With many pairs, the p-values are adjusted by the
+Benjamini--Hochberg procedure \citep{benjamini1995}.
+
+For the six goals 2, 3, 6, 7, 10 and 13 (30 ordered pairs) the smallest raw p-value was 0.009
+(SDG 2 $\rightarrow$ SDG 6), but none of the relations survived the false discovery rate control (all
+$q\ge 0.14$). At the daily scale the nexus goals move together within the same day rather than one
+after the other. This negative result is useful: it warns against reading causal chains into
+co-movement of attention, and it suggests that lead--lag effects, if any, should be sought at other
+time scales or in specific events.
+
+\begin{methodbox}{Method summary: attention time series}
+\begin{enumerate}
+\item Convert counts to shares of all lens articles in the region.
+\item Remove the weekday profile multiplicatively; smooth only for display.
+\item Flag anomalies against a trailing median with a MAD scale.
+\item Test lead--lag on differenced log shares; select lags by BIC; control the FDR.
+\end{enumerate}
+\end{methodbox}

@@ -1,0 +1,17 @@
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-Regular.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/IBMPlexSans-SemiBold.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "IBM Plex Serif"; src: url("fonts/IBMPlexSerif-Regular.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "IBM Plex Serif"; src: url("fonts/IBMPlexSerif-Italic.woff2") format("woff2"); font-style: italic; }
+@font-face { font-family: "Raleway"; src: url("fonts/raleway-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+@font-face { font-family: "Raleway"; src: url("fonts/raleway-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+h1, h2, h3 { font-family: "Raleway", "IBM Plex Sans", sans-serif; font-weight: 800; color: var(--color-brand-primary); }
+h1 { font-weight: 900; }
+article p, article li { font-family: "IBM Plex Serif", Georgia, serif; }
+blockquote { border-left: 3px solid #285780; background: rgba(40, 87, 128, .07); padding: .4em .9em; }
+figure img { max-width: 100%; }
+figcaption { font-size: .9em; }
+.pe-band { background: #285780; color: #fff; padding: 1.4em 1.6em 2.2em; margin: 0 0 1.5em;
+           clip-path: polygon(0 0, 100% 0, 100% 82%, 0 100%); }
+.pe-band h1 { color: #fff; margin: 0 0 .2em; font-size: 2.3em; }
+.pe-band p { color: #e8eef5; font-family: "IBM Plex Sans", sans-serif; margin: 0; }
+iframe.gallery { width: 100%; border: 1px solid #ddd; border-radius: 4px; }

@@ -1,0 +1,254 @@
+fips,iso3,iso2,name,region,subregion,source
+AA,ABW,AW,Aruba,Americas,Latin America and the Caribbean,country-codes
+AC,ATG,AG,Antigua and Barbuda,Americas,Latin America and the Caribbean,country-codes
+AE,ARE,AE,United Arab Emirates,Asia,Western Asia,country-codes
+AF,AFG,AF,Afghanistan,Asia,Southern Asia,country-codes
+AG,DZA,DZ,Algeria,Africa,Northern Africa,country-codes
+AJ,AZE,AZ,Azerbaijan,Asia,Western Asia,country-codes
+AL,ALB,AL,Albania,Europe,Southern Europe,country-codes
+AM,ARM,AM,Armenia,Asia,Western Asia,country-codes
+AN,AND,AD,Andorra,Europe,Southern Europe,country-codes
+AO,AGO,AO,Angola,Africa,Sub-Saharan Africa,country-codes
+AQ,ASM,AS,American Samoa,Oceania,Polynesia,country-codes
+AR,ARG,AR,Argentina,Americas,Latin America and the Caribbean,country-codes
+AS,AUS,AU,Australia,Oceania,Australia and New Zealand,country-codes
+AU,AUT,AT,Austria,Europe,Western Europe,country-codes
+AV,AIA,AI,Anguilla,Americas,Latin America and the Caribbean,country-codes
+AY,ATA,AQ,Antarctica,,,country-codes
+BA,BHR,BH,Bahrain,Asia,Western Asia,country-codes
+BB,BRB,BB,Barbados,Americas,Latin America and the Caribbean,country-codes
+BC,BWA,BW,Botswana,Africa,Sub-Saharan Africa,country-codes
+BD,BMU,BM,Bermuda,Americas,Northern America,country-codes
+BE,BEL,BE,Belgium,Europe,Western Europe,country-codes
+BF,BHS,BS,Bahamas,Americas,Latin America and the Caribbean,country-codes
+BG,BGD,BD,Bangladesh,Asia,Southern Asia,country-codes
+BH,BLZ,BZ,Belize,Americas,Latin America and the Caribbean,country-codes
+BK,BIH,BA,Bosnia and Herzegovina,Europe,Southern Europe,country-codes
+BL,BOL,BO,Bolivia (Plurinational State of),Americas,Latin America and the Caribbean,country-codes
+BM,MMR,MM,Myanmar,Asia,South-eastern Asia,country-codes
+BN,BEN,BJ,Benin,Africa,Sub-Saharan Africa,country-codes
+BO,BLR,BY,Belarus,Europe,Eastern Europe,country-codes
+BP,SLB,SB,Solomon Islands,Oceania,Melanesia,country-codes
+BR,BRA,BR,Brazil,Americas,Latin America and the Caribbean,country-codes
+BT,BTN,BT,Bhutan,Asia,Southern Asia,country-codes
+BU,BGR,BG,Bulgaria,Europe,Eastern Europe,country-codes
+BV,BVT,BV,Bouvet Island,Americas,Latin America and the Caribbean,country-codes
+BX,BRN,BN,Brunei Darussalam,Asia,South-eastern Asia,country-codes
+BY,BDI,BI,Burundi,Africa,Sub-Saharan Africa,country-codes
+CA,CAN,CA,Canada,Americas,Northern America,country-codes
+CB,KHM,KH,Cambodia,Asia,South-eastern Asia,country-codes
+CD,TCD,TD,Chad,Africa,Sub-Saharan Africa,country-codes
+CE,LKA,LK,Sri Lanka,Asia,Southern Asia,country-codes
+CF,COG,CG,Congo,Africa,Sub-Saharan Africa,country-codes
+CG,COD,CD,Democratic Republic of the Congo,Africa,Sub-Saharan Africa,country-codes
+CH,CHN,CN,China,Asia,Eastern Asia,country-codes
+CI,CHL,CL,Chile,Americas,Latin America and the Caribbean,country-codes
+CJ,CYM,KY,Cayman Islands,Americas,Latin America and the Caribbean,country-codes
+CK,CCK,CC,Cocos Islands,Oceania,Australia and New Zealand,country-codes
+CM,CMR,CM,Cameroon,Africa,Sub-Saharan Africa,country-codes
+CN,COM,KM,Comoros,Africa,Sub-Saharan Africa,country-codes
+CO,COL,CO,Colombia,Americas,Latin America and the Caribbean,country-codes
+CQ,MNP,MP,Northern Mariana Islands,Oceania,Micronesia,country-codes
+CS,CRI,CR,Costa Rica,Americas,Latin America and the Caribbean,country-codes
+CT,CAF,CF,Central African Republic,Africa,Sub-Saharan Africa,country-codes
+CU,CUB,CU,Cuba,Americas,Latin America and the Caribbean,country-codes
+CV,CPV,CV,Cabo Verde,Africa,Sub-Saharan Africa,country-codes
+CW,COK,CK,Cook Islands **,Oceania,Polynesia,country-codes
+CY,CYP,CY,Cyprus,Asia,Western Asia,country-codes
+DA,DNK,DK,Denmark,Europe,Northern Europe,country-codes
+DJ,DJI,DJ,Djibouti,Africa,Sub-Saharan Africa,country-codes
+DO,DMA,DM,Dominica,Americas,Latin America and the Caribbean,country-codes
+DR,DOM,DO,Dominican Republic,Americas,Latin America and the Caribbean,country-codes
+EC,ECU,EC,Ecuador,Americas,Latin America and the Caribbean,country-codes
+EG,EGY,EG,Egypt,Africa,Northern Africa,country-codes
+EI,IRL,IE,Ireland,Europe,Northern Europe,country-codes
+EK,GNQ,GQ,Equatorial Guinea,Africa,Sub-Saharan Africa,country-codes
+EN,EST,EE,Estonia,Europe,Northern Europe,country-codes
+ER,ERI,ER,Eritrea,Africa,Sub-Saharan Africa,country-codes
+ES,SLV,SV,El Salvador,Americas,Latin America and the Caribbean,country-codes
+ET,ETH,ET,Ethiopia,Africa,Sub-Saharan Africa,country-codes
+EZ,CZE,CZ,Czechia,Europe,Eastern Europe,country-codes
+FG,GUF,GF,French Guiana,Americas,Latin America and the Caribbean,country-codes
+FI,FIN,FI,Finland,Europe,Northern Europe,country-codes
+FJ,FJI,FJ,Fiji,Oceania,Melanesia,country-codes
+FK,FLK,FK,Falkland Islands,Americas,Latin America and the Caribbean,country-codes
+FM,FSM,FM,Micronesia (Federated States of),Oceania,Micronesia,country-codes
+FO,FRO,FO,Faroe Islands,Europe,Northern Europe,country-codes
+FP,PYF,PF,French Polynesia,Oceania,Polynesia,country-codes
+FR,FRA,FR,France,Europe,Western Europe,country-codes
+FS,ATF,TF,French Southern Territories,Africa,Sub-Saharan Africa,country-codes
+GA,GMB,GM,Gambia,Africa,Sub-Saharan Africa,country-codes
+GB,GAB,GA,Gabon,Africa,Sub-Saharan Africa,country-codes
+GG,GEO,GE,Georgia,Asia,Western Asia,country-codes
+GH,GHA,GH,Ghana,Africa,Sub-Saharan Africa,country-codes
+GI,GIB,GI,Gibraltar,Europe,Southern Europe,country-codes
+GJ,GRD,GD,Grenada,Americas,Latin America and the Caribbean,country-codes
+GK,GGY,GG,Guernsey,Europe,Northern Europe,country-codes
+GL,GRL,GL,Greenland,Americas,Northern America,country-codes
+GM,DEU,DE,Germany,Europe,Western Europe,country-codes
+GP,GLP,GP,Guadeloupe,Americas,Latin America and the Caribbean,country-codes
+GQ,GUM,GU,Guam,Oceania,Micronesia,country-codes
+GR,GRC,GR,Greece,Europe,Southern Europe,country-codes
+GT,GTM,GT,Guatemala,Americas,Latin America and the Caribbean,country-codes
+GV,GIN,GN,Guinea,Africa,Sub-Saharan Africa,country-codes
+GY,GUY,GY,Guyana,Americas,Latin America and the Caribbean,country-codes
+GZ,,,Gaza Strip,Asia,Western Asia,NOAA NCEI FIPS list
+HA,HTI,HT,Haiti,Americas,Latin America and the Caribbean,country-codes
+HK,HKG,HK,Hong Kong,Asia,Eastern Asia,country-codes
+HM,HMD,HM,Heard & McDonald Islands,Oceania,Australia and New Zealand,country-codes
+HO,HND,HN,Honduras,Americas,Latin America and the Caribbean,country-codes
+HQ,,,Howland Island,Oceania,Micronesia,NOAA NCEI FIPS list
+HR,HRV,HR,Croatia,Europe,Southern Europe,country-codes
+HU,HUN,HU,Hungary,Europe,Eastern Europe,country-codes
+IC,ISL,IS,Iceland,Europe,Northern Europe,country-codes
+ID,IDN,ID,Indonesia,Asia,South-eastern Asia,country-codes
+IM,IMN,IM,Isle of Man,Europe,Northern Europe,country-codes
+IN,IND,IN,India,Asia,Southern Asia,country-codes
+IO,IOT,IO,British Indian Ocean Territory,Africa,Sub-Saharan Africa,country-codes
+IR,IRN,IR,Iran (Islamic Republic of),Asia,Southern Asia,country-codes
+IS,ISR,IL,Israel,Asia,Western Asia,country-codes
+IT,ITA,IT,Italy,Europe,Southern Europe,country-codes
+IV,CIV,CI,Côte d’Ivoire,Africa,Sub-Saharan Africa,country-codes
+IZ,IRQ,IQ,Iraq,Asia,Western Asia,country-codes
+JA,JPN,JP,Japan,Asia,Eastern Asia,country-codes
+JE,JEY,JE,Jersey,Europe,Northern Europe,country-codes
+JM,JAM,JM,Jamaica,Americas,Latin America and the Caribbean,country-codes
+JO,JOR,JO,Jordan,Asia,Western Asia,country-codes
+KE,KEN,KE,Kenya,Africa,Sub-Saharan Africa,country-codes
+KG,KGZ,KG,Kyrgyzstan,Asia,Central Asia,country-codes
+KN,PRK,KP,Democratic People's Republic of Korea,Asia,Eastern Asia,country-codes
+KR,KIR,KI,Kiribati,Oceania,Micronesia,country-codes
+KS,KOR,KR,Republic of Korea,Asia,Eastern Asia,country-codes
+KT,CXR,CX,Christmas Island,Oceania,Australia and New Zealand,country-codes
+KU,KWT,KW,Kuwait,Asia,Western Asia,country-codes
+KV,,,Kosovo,Europe,Southern Europe,NOAA NCEI FIPS list
+KZ,KAZ,KZ,Kazakhstan,Asia,Central Asia,country-codes
+LA,LAO,LA,Lao People's Democratic Republic,Asia,South-eastern Asia,country-codes
+LE,LBN,LB,Lebanon,Asia,Western Asia,country-codes
+LG,LVA,LV,Latvia,Europe,Northern Europe,country-codes
+LH,LTU,LT,Lithuania,Europe,Northern Europe,country-codes
+LI,LBR,LR,Liberia,Africa,Sub-Saharan Africa,country-codes
+LO,SVK,SK,Slovakia,Europe,Eastern Europe,country-codes
+LQ,,,Palmyra Atoll,Oceania,Polynesia,NOAA NCEI FIPS list
+LS,LIE,LI,Liechtenstein,Europe,Western Europe,country-codes
+LT,LSO,LS,Lesotho,Africa,Sub-Saharan Africa,country-codes
+LU,LUX,LU,Luxembourg,Europe,Western Europe,country-codes
+LY,LBY,LY,Libya,Africa,Northern Africa,country-codes
+MA,MDG,MG,Madagascar,Africa,Sub-Saharan Africa,country-codes
+MB,MTQ,MQ,Martinique,Americas,Latin America and the Caribbean,country-codes
+MC,MAC,MO,Macao,Asia,Eastern Asia,country-codes
+MD,MDA,MD,Republic of Moldova,Europe,Eastern Europe,country-codes
+MF,MYT,YT,Mayotte,Africa,Sub-Saharan Africa,country-codes
+MG,MNG,MN,Mongolia,Asia,Eastern Asia,country-codes
+MH,MSR,MS,Montserrat,Americas,Latin America and the Caribbean,country-codes
+MI,MWI,MW,Malawi,Africa,Sub-Saharan Africa,country-codes
+MJ,MNE,ME,Montenegro,Europe,Southern Europe,country-codes
+MK,MKD,MK,North Macedonia,Europe,Southern Europe,country-codes
+ML,MLI,ML,Mali,Africa,Sub-Saharan Africa,country-codes
+MN,MCO,MC,Monaco,Europe,Western Europe,country-codes
+MO,MAR,MA,Morocco,Africa,Northern Africa,country-codes
+MP,MUS,MU,Mauritius,Africa,Sub-Saharan Africa,country-codes
+MR,MRT,MR,Mauritania,Africa,Sub-Saharan Africa,country-codes
+MT,MLT,MT,Malta,Europe,Southern Europe,country-codes
+MU,OMN,OM,Oman,Asia,Western Asia,country-codes
+MV,MDV,MV,Maldives,Asia,Southern Asia,country-codes
+MX,MEX,MX,Mexico,Americas,Latin America and the Caribbean,country-codes
+MY,MYS,MY,Malaysia,Asia,South-eastern Asia,country-codes
+MZ,MOZ,MZ,Mozambique,Africa,Sub-Saharan Africa,country-codes
+NC,NCL,NC,New Caledonia,Oceania,Melanesia,country-codes
+NE,NIU,NU,Niue **,Oceania,Polynesia,country-codes
+NF,NFK,NF,Norfolk Island,Oceania,Australia and New Zealand,country-codes
+NG,NER,NE,Niger,Africa,Sub-Saharan Africa,country-codes
+NH,VUT,VU,Vanuatu,Oceania,Melanesia,country-codes
+NI,NGA,NG,Nigeria,Africa,Sub-Saharan Africa,country-codes
+NL,NLD,NL,Netherlands,Europe,Western Europe,country-codes
+NN,SXM,SX,Sint Maarten,Americas,Latin America and the Caribbean,country-codes
+NO,NOR,NO,Norway,Europe,Northern Europe,country-codes
+NP,NPL,NP,Nepal,Asia,Southern Asia,country-codes
+NR,NRU,NR,Nauru,Oceania,Micronesia,country-codes
+NS,SUR,SR,Suriname,Americas,Latin America and the Caribbean,country-codes
+NT,,,Netherlands Antilles,Americas,Latin America and the Caribbean,NOAA NCEI FIPS list
+NU,NIC,NI,Nicaragua,Americas,Latin America and the Caribbean,country-codes
+NZ,NZL,NZ,New Zealand,Oceania,Australia and New Zealand,country-codes
+OD,SSD,SS,South Sudan,Africa,Sub-Saharan Africa,country-codes
+PA,PRY,PY,Paraguay,Americas,Latin America and the Caribbean,country-codes
+PC,PCN,PN,Pitcairn,Oceania,Polynesia,country-codes
+PE,PER,PE,Peru,Americas,Latin America and the Caribbean,country-codes
+PF,,,Paracel Islands,Asia,South-eastern Asia,NOAA NCEI FIPS list
+PG,,,Spratly Islands,Asia,South-eastern Asia,NOAA NCEI FIPS list
+PK,PAK,PK,Pakistan,Asia,Southern Asia,country-codes
+PL,POL,PL,Poland,Europe,Eastern Europe,country-codes
+PM,PAN,PA,Panama,Americas,Latin America and the Caribbean,country-codes
+PO,PRT,PT,Portugal,Europe,Southern Europe,country-codes
+PP,PNG,PG,Papua New Guinea,Oceania,Melanesia,country-codes
+PS,PLW,PW,Palau,Oceania,Micronesia,country-codes
+PU,GNB,GW,Guinea-Bissau,Africa,Sub-Saharan Africa,country-codes
+QA,QAT,QA,Qatar,Asia,Western Asia,country-codes
+RE,REU,RE,Réunion,Africa,Sub-Saharan Africa,country-codes
+RI,SRB,RS,Serbia,Europe,Southern Europe,NOAA NCEI FIPS list
+RM,MHL,MH,Marshall Islands,Oceania,Micronesia,country-codes
+RN,MAF,MF,St. Martin,Americas,Latin America and the Caribbean,country-codes
+RO,ROU,RO,Romania,Europe,Eastern Europe,country-codes
+RP,PHL,PH,Philippines,Asia,South-eastern Asia,country-codes
+RQ,PRI,PR,Puerto Rico,Americas,Latin America and the Caribbean,country-codes
+RS,RUS,RU,Russian Federation,Europe,Eastern Europe,country-codes
+RW,RWA,RW,Rwanda,Africa,Sub-Saharan Africa,country-codes
+SA,SAU,SA,Saudi Arabia,Asia,Western Asia,country-codes
+SB,SPM,PM,St. Pierre & Miquelon,Americas,Northern America,country-codes
+SC,KNA,KN,Saint Kitts and Nevis,Americas,Latin America and the Caribbean,country-codes
+SE,SYC,SC,Seychelles,Africa,Sub-Saharan Africa,country-codes
+SF,ZAF,ZA,South Africa,Africa,Sub-Saharan Africa,country-codes
+SG,SEN,SN,Senegal,Africa,Sub-Saharan Africa,country-codes
+SH,SHN,SH,St. Helena,Africa,Sub-Saharan Africa,country-codes
+SI,SVN,SI,Slovenia,Europe,Southern Europe,country-codes
+SL,SLE,SL,Sierra Leone,Africa,Sub-Saharan Africa,country-codes
+SM,SMR,SM,San Marino,Europe,Southern Europe,country-codes
+SN,SGP,SG,Singapore,Asia,South-eastern Asia,country-codes
+SO,SOM,SO,Somalia,Africa,Sub-Saharan Africa,country-codes
+SP,ESP,ES,Spain,Europe,Southern Europe,country-codes
+ST,LCA,LC,Saint Lucia,Americas,Latin America and the Caribbean,country-codes
+SU,SDN,SD,Sudan,Africa,Northern Africa,country-codes
+SV,,,Svalbard,Europe,Northern Europe,NOAA NCEI FIPS list
+SW,SWE,SE,Sweden,Europe,Northern Europe,country-codes
+SX,SGS,GS,South Georgia & South Sandwich Islands,Americas,Latin America and the Caribbean,country-codes
+SY,SYR,SY,Syrian Arab Republic,Asia,Western Asia,country-codes
+SZ,CHE,CH,Switzerland,Europe,Western Europe,country-codes
+TB,BLM,BL,St. Barthélemy,Americas,Latin America and the Caribbean,country-codes
+TD,TTO,TT,Trinidad and Tobago,Americas,Latin America and the Caribbean,country-codes
+TH,THA,TH,Thailand,Asia,South-eastern Asia,country-codes
+TI,TJK,TJ,Tajikistan,Asia,Central Asia,country-codes
+TK,TCA,TC,Turks & Caicos Islands,Americas,Latin America and the Caribbean,country-codes
+TL,TKL,TK,Tokelau,Oceania,Polynesia,country-codes
+TN,TON,TO,Tonga,Oceania,Polynesia,country-codes
+TO,TGO,TG,Togo,Africa,Sub-Saharan Africa,country-codes
+TP,STP,ST,Sao Tome and Principe,Africa,Sub-Saharan Africa,country-codes
+TS,TUN,TN,Tunisia,Africa,Northern Africa,country-codes
+TT,TLS,TL,Timor-Leste,Asia,South-eastern Asia,country-codes
+TU,TUR,TR,Türkiye,Asia,Western Asia,country-codes
+TV,TUV,TV,Tuvalu,Oceania,Polynesia,country-codes
+TW,TWN,TW,Taiwan,Asia,Eastern Asia,country-codes
+TX,TKM,TM,Turkmenistan,Asia,Central Asia,country-codes
+TZ,TZA,TZ,United Republic of Tanzania,Africa,Sub-Saharan Africa,country-codes
+UC,CUW,CW,Curaçao,Americas,Latin America and the Caribbean,country-codes
+UG,UGA,UG,Uganda,Africa,Sub-Saharan Africa,country-codes
+UK,GBR,GB,United Kingdom of Great Britain and Northern Ireland,Europe,Northern Europe,country-codes
+UP,UKR,UA,Ukraine,Europe,Eastern Europe,country-codes
+US,USA,US,United States of America,Americas,Northern America,country-codes
+UV,BFA,BF,Burkina Faso,Africa,Sub-Saharan Africa,country-codes
+UY,URY,UY,Uruguay,Americas,Latin America and the Caribbean,country-codes
+UZ,UZB,UZ,Uzbekistan,Asia,Central Asia,country-codes
+VC,VCT,VC,Saint Vincent and the Grenadines,Americas,Latin America and the Caribbean,country-codes
+VE,VEN,VE,Venezuela (Bolivarian Republic of),Americas,Latin America and the Caribbean,country-codes
+VI,VGB,VG,British Virgin Islands,Americas,Latin America and the Caribbean,country-codes
+VM,VNM,VN,Viet Nam,Asia,South-eastern Asia,country-codes
+VQ,VIR,VI,U.S. Virgin Islands,Americas,Latin America and the Caribbean,country-codes
+VT,VAT,VA,Holy See *,Europe,Southern Europe,country-codes
+WA,NAM,NA,Namibia,Africa,Sub-Saharan Africa,country-codes
+WE,,,West Bank,Asia,Western Asia,NOAA NCEI FIPS list
+WF,WLF,WF,Wallis & Futuna,Oceania,Polynesia,country-codes
+WI,ESH,EH,Western Sahara,Africa,Northern Africa,country-codes
+WS,WSM,WS,Samoa,Oceania,Polynesia,country-codes
+WZ,SWZ,SZ,Eswatini,Africa,Sub-Saharan Africa,country-codes
+YM,YEM,YE,Yemen,Asia,Western Asia,country-codes
+ZA,ZMB,ZM,Zambia,Africa,Sub-Saharan Africa,country-codes
+ZI,ZWE,ZW,Zimbabwe,Africa,Sub-Saharan Africa,country-codes

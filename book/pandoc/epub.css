@@ -1,0 +1,10 @@
+body { font-family: "IBM Plex Serif", Georgia, serif; line-height: 1.45; color: #222; }
+h1, h2, h3 { font-family: "Raleway", "IBM Plex Sans", sans-serif; color: #285780; font-weight: 800; }
+h1 { border-bottom: 2px solid #285780; padding-bottom: .2em; }
+blockquote { background: #E8EEF5; border-left: 3px solid #285780; margin: 1em 0; padding: .5em .9em; font-size: .95em; }
+code, pre { font-family: "IBM Plex Mono", Menlo, monospace; font-size: .88em; }
+pre { background: #f6f8fa; padding: .6em; overflow-x: auto; }
+figure img, img { max-width: 100%; }
+figcaption { font-size: .9em; color: #444; }
+table { border-collapse: collapse; } th, td { padding: .2em .6em; border-bottom: 1px solid #ccc; }
+.roadmap { color: #1f4466; font-family: "IBM Plex Sans", sans-serif; font-size: .95em; }

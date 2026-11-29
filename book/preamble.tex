@@ -1,0 +1,34 @@
+\usepackage[paperwidth=170mm,paperheight=240mm,inner=22mm,outer=18mm,top=22mm,bottom=24mm]{geometry}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\setmainfont{IBMPlexSerif}[Path=fonts/, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setsansfont{IBMPlexSans}[Path=fonts/, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-SemiBold, ItalicFont=*-Italic]
+\newfontfamily\titlefont{Raleway}[Path=fonts/, Extension=.ttf, UprightFont=*-Black, BoldFont=*-Black]
+\newfontfamily\headfont{Raleway}[Path=fonts/, Extension=.ttf, UprightFont=*-ExtraBold, BoldFont=*-Black]
+\setmathfont{latinmodern-math.otf}
+\usepackage{xcolor}
+\definecolor{peblue}{HTML}{285780}\definecolor{pelight}{HTML}{E8EEF5}\definecolor{ink}{HTML}{222222}
+\usepackage{graphicx}\graphicspath{{../docs/_static/figures/}}
+\usepackage{booktabs,array,tabularx}
+\usepackage[font=small,labelfont={bf,color=peblue},format=plain]{caption}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{microtype}
+\usepackage{titlesec}
+\titleformat{\chapter}[display]{\headfont\color{peblue}\raggedright}{\Large CHAPTER \thechapter}{4pt}{\titlefont\huge}[\vspace{2pt}{\color{peblue}\rule{\textwidth}{1.2pt}}]
+\titlespacing*{\chapter}{0pt}{-10pt}{18pt}
+\titleformat{\section}{\headfont\Large\color{peblue}}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\headfont\large\color{peblue}}{\thesubsection}{0.8em}{}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[LE]{\small\sffamily\thepage\quad\leftmark}\fancyhead[RO]{\small\sffamily\rightmark\quad\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{methodbox}[1]{enhanced, colback=pelight, colframe=peblue, boxrule=0.6pt, arc=2pt,
+  fonttitle=\sffamily\bfseries\small, title={#1}, fontupper=\small, left=6pt, right=6pt, top=4pt, bottom=4pt}
+\newcommand{\roadmap}[1]{\noindent{\sffamily\small\color{peblue!85!black}#1}\par\medskip}
+\makeatletter\def\verbatim@font{\small\ttfamily}\makeatother
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={News attention networks with gkgnet}, pdfauthor={J. Abonyi, T. Czvetkó, A. Ficsor, G. Honti, V. Sebestyén}}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{4em}
+\tolerance=2500\hbadness=3000

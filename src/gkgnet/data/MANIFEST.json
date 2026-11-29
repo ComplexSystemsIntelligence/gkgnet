@@ -1,0 +1,147 @@
+{
+ "title": "GDELT GKG news attention to the 17 SDGs, 2025-11-01 to 2026-11-28 (gkgnet sample data)",
+ "created": "2026-11-29",
+ "source": {
+  "table": "gdelt-bq.gdeltv2.gkg_partitioned",
+  "columns": [
+   "_PARTITIONTIME",
+   "Themes",
+   "Locations",
+   "V2Tone"
+  ],
+  "window": [
+   "2025-11-01",
+   "2026-11-28"
+  ],
+  "days": 393,
+  "location_types": "all (1-5)",
+  "terms": "GDELT Project data: unlimited use and redistribution with citation of the GDELT Project and a link to https://www.gdeltproject.org/"
+ },
+ "lens": {
+  "name": "sdg",
+  "mapping": "Honti, Czvetko, Sebestyen, Abonyi (2021) Data in Brief 36:106978, doi:10.17632/xjzztkh7gt.1 (CC BY 4.0)",
+  "codes": 1120,
+  "rows": 1601,
+  "mapping_sha256": "3b30b297ba5dc0e82ebb1d536f4c4d3cded5cda89a77465fa0ba7900a35504fa"
+ },
+ "compact_table": {
+  "articles": 79873737,
+  "with_mapping_induced_sets": 31226974,
+  "mean_sdgs_per_article": 4.846,
+  "mean_countries_per_article": 1.752,
+  "stored_gb": 7.26
+ },
+ "regions": {
+  "HU": [
+   "HU"
+  ],
+  "V4": [
+   "HU",
+   "PL",
+   "EZ",
+   "LO"
+  ],
+  "EU27": [
+   "AU",
+   "BE",
+   "BU",
+   "HR",
+   "CY",
+   "EZ",
+   "DA",
+   "EN",
+   "FI",
+   "FR",
+   "GM",
+   "GR",
+   "HU",
+   "EI",
+   "IT",
+   "LG",
+   "LH",
+   "LU",
+   "MT",
+   "NL",
+   "PL",
+   "PO",
+   "RO",
+   "LO",
+   "SI",
+   "SP",
+   "SW"
+  ]
+ },
+ "thresholds": {
+  "hs_world": 1000,
+  "hs_region": 100,
+  "te": 2000,
+  "ce_all": 3000,
+  "ce_group": 1000
+ },
+ "focus_groups": [
+  2,
+  3,
+  6,
+  7,
+  10,
+  13
+ ],
+ "country_groups": [
+  2,
+  6,
+  7,
+  13
+ ],
+ "cost": {
+  "extraction_gb_processed": 79.0,
+  "aggregate_e1_gb": 2.31,
+  "aggregate_e2_gb": 6.76,
+  "sample_gb": 0.042,
+  "billing": "BigQuery sandbox, on-demand; all within the free 1 TiB/month, cost USD 0"
+ },
+ "files": {
+  "sdg_2511_2611_e1.csv.gz": {
+   "kinds": {
+    "cm": 59871,
+    "dd": 28296,
+    "hs": 12249
+   },
+   "sha256": "6f186d7db0b18f94e6e57e73e994f1be544344e5e6530263bd9f91d59d8468d3",
+   "bytes": 1812501
+  },
+  "sdg_2511_2611_e2.csv.gz": {
+   "kinds": {
+    "pc": 7072,
+    "tn": 852,
+    "te": 7428,
+    "ce": 30514
+   },
+   "sha256": "e303de7598b91879a9d05ed8ff6fd453293de1dae24e6e4361b38e59efb8ecb7",
+   "bytes": 865295
+  },
+  "sdg_articles_20261125.csv.gz": {
+   "kinds": {
+    "ar": 23309,
+    "qcm": 3777,
+    "qdd": 72,
+    "qhs": 4782,
+    "qpc": 539,
+    "qtn": 555,
+    "qte": 7538,
+    "qce": 23075
+   },
+   "note": "1/10 deterministic sample (FARM_FINGERPRINT) of the SDG-coded articles of 2026-11-25; q* rows are the BigQuery aggregates of the sample with all thresholds = 1",
+   "sha256": "6cf97998b550b2ff1e34abd17bef43994b5ffcdb3568f911ea554c3aae9ed3b6",
+   "bytes": 814165
+  }
+ },
+ "validation": {
+  "sample_equivalence": "local.aggregate == BigQuery for all 40,338 q* rows: counts identical, max |diff| of means 1.4e-14; per-article sm and |uu| identical for 23,309 articles",
+  "package_sql": "gkgnet.sql.lens_extract_sql is byte-identical to the executed extraction; lens_aggregate_sql re-run on the sample gives identical per-kind row counts and sums"
+ },
+ "sql": {
+  "extract.sql": "executed extraction (byte-identical to gkgnet.sql.lens_materialize_sql)",
+  "executed_e1.sql / executed_e2.sql": "aggregation queries as executed",
+  "aggregate_e1.sql / aggregate_e2.sql": "the same aggregations as built by gkgnet 1.0 (lens_aggregate_sql); equivalence verified on the article sample"
+ }
+}
