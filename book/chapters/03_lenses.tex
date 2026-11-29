@@ -53,11 +53,11 @@ Every pair statistic of \code{gkgnet} is available in both versions: $n_{gh}$ co
 
 Each code $c$ has a goal mask $m_c=\sum_{g\in\Gs(c)}2^{g-1}$. For an article, \code{gkgnet} stores
 \begin{align}
-\msm &= \textstyle\bigvee_{c\in\Ks} m_c &&\text{(goals touched)},\label{eq:lens:sm}\\
-\mtw &= \textstyle\bigvee_{c<c'} (m_c \wedge m_{c'}) &&\text{(explained twice or more)},\label{eq:lens:tw}\\
-\muu &= \bigl\{\, m_c \wedge (\msm\wedge\neg\mtw) : c\in\Ks,\ \popcount\ge 2 \,\bigr\} &&\text{(induced sets)}, \label{eq:lens:uu}
+\msm &= \textstyle\bigvee_{c\in\Ks} m_c ,\label{eq:lens:sm}\\
+\mtw &= \textstyle\bigvee_{c<c'} (m_c \wedge m_{c'}) ,\label{eq:lens:tw}\\
+\muu &= \bigl\{\, u_c : c\in\Ks,\ \popcount(u_c)\ge 2 \,\bigr\},\qquad u_c = m_c \wedge \msm\wedge\neg\mtw , \label{eq:lens:uu}
 \end{align}
-where $\vee$, $\wedge$ and $\neg$ act bitwise. The masks in $\muu$ are disjoint -- a goal explained by a single code belongs to that code's mask only -- and a pair $(g,h)$ is mapping-induced exactly when both bits lie in one of them (\cref{fig:lens:bitmask}). \Cref{alg:lens:encode} computes the encoding in one pass over the codes; the extraction query of \cref{ch:pipeline} computes it in SQL, and the package checks that both give identical masks for every article of a real sample.
+where $\vee$, $\wedge$ and $\neg$ act bitwise: $\msm$ marks the goals the article touches, $\mtw$ the goals explained by two or more of its codes, and $\muu$ collects the induced sets. The masks in $\muu$ are disjoint -- a goal explained by a single code belongs to that code's mask only -- and a pair $(g,h)$ is mapping-induced exactly when both bits lie in one of them (\cref{fig:lens:bitmask}). \Cref{alg:lens:encode} computes the encoding in one pass over the codes; the extraction query of \cref{ch:pipeline} computes it in SQL, and the package checks that both give identical masks for every article of a real sample.
 
 \begin{figure}[htbp]\centering
 \begin{tikzpicture}[node distance=3mm and 10mm]

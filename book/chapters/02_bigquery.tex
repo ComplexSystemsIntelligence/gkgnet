@@ -78,7 +78,7 @@ Every query that \code{gkgnet} sends goes through a \code{GKGSession} (\cref{alg
 \KwIn{SQL text $q$, per-query cap $c_q$, session budget $c_s$, bytes already spent $b$}
 \KwOut{result table, ledger entry}
 $h\gets$ hash of $q$\;
-\lIf{a cached result for $h$ exists}{\Return it\tcp*{no bytes billed}}
+\lIf{a cached result for $h$ exists}{\Return the cached result, with no bytes billed}
 $\hat b\gets$ bytes of a dry run of $q$\tcp*{free}
 \lIf{$\hat b>c_q$ or $b+\hat b>c_s$}{raise \code{BudgetExceeded}}
 run $q$ with \code{maximum\_bytes\_billed} $=1.05\,\max(\hat b, 10\text{ MB})$\tcp*{enforced by the server}
