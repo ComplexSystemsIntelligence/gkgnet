@@ -141,3 +141,8 @@ mathjax3_config = {"tex": {"macros": {"bm": ["\\boldsymbol{#1}", 1]}}}
 
 # the interactive views (plotly) are self-contained HTML files under _static/interactive
 suppress_warnings = ["myst.header"]
+
+# GoatCounter page-view counter (added by add_goatcounter.py)
+html_js_files = list(globals().get("html_js_files", [])) + [
+    ("https://gc.zgo.at/count.js", {"async": "async", "data-goatcounter": "https://complexsystemsintelligence.goatcounter.com/count"}),
+]
