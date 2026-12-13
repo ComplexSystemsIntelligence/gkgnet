@@ -1,0 +1,12 @@
+﻿gkgnet.interlink.emerging
+=========================
+
+.. currentmodule:: gkgnet.interlink
+
+.. autofunction:: emerging
+
+.. include:: gkgnet.interlink.emerging.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

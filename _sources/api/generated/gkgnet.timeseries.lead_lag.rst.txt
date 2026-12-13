@@ -1,0 +1,12 @@
+﻿gkgnet.timeseries.lead\_lag
+===========================
+
+.. currentmodule:: gkgnet.timeseries
+
+.. autofunction:: lead_lag
+
+.. include:: gkgnet.timeseries.lead_lag.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

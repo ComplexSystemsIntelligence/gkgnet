@@ -1,0 +1,12 @@
+﻿gkgnet.hypergraph.higher\_order\_gain
+=====================================
+
+.. currentmodule:: gkgnet.hypergraph
+
+.. autofunction:: higher_order_gain
+
+.. include:: gkgnet.hypergraph.higher_order_gain.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>B The example gallery · Networks of News Attention in Python</title>
+<meta name="description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor, Gergely Honti, Viktor Sebestyén" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/gkgnet/book/b-the-example-gallery.html" />
+<meta property="og:title" content="B The example gallery · Networks of News Attention in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/gkgnet/book/b-the-example-gallery.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/gkgnet/book/cover.png" />
+<meta property="og:description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Networks of News Attention in Python</b><small>Monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph. The gkgnet toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../gkgnet-book.pdf'>PDF</a><a href='../gkgnet-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-news-attention-as-a-sustainability.html'><span class='num'>1</span>News attention as a sustainability signal</a></li><li><a href='02-the-global-knowledge-graph-on.html'><span class='num'>2</span>The Global Knowledge Graph on BigQuery</a></li><li><a href='03-lenses-from-thousands-of-themes.html'><span class='num'>3</span>Lenses: from thousands of themes to a few goals</a></li><li><a href='04-where-the-news-is-about.html'><span class='num'>4</span>Where the news is about: locations and regions</a></li><li><a href='05-the-pipeline-one-scan-compact.html'><span class='num'>5</span>The pipeline: one scan, compact tables, verified aggregates</a></li><li><a href='06-attention-over-time.html'><span class='num'>6</span>Attention over time</a></li><li><a href='07-interlinkages-between-the-goals.html'><span class='num'>7</span>Interlinkages between the goals</a></li><li><a href='08-countries-and-layers.html'><span class='num'>8</span>Countries and layers</a></li><li><a href='09-beyond-pairs-goal-combinations-as.html'><span class='num'>9</span>Beyond pairs: goal combinations as hypergraphs</a></li><li><a href='10-topic-networks-and-taxonomy-implied.html'><span class='num'>10</span>Topic networks and taxonomy-implied edges</a></li><li><a href='11-validity-reproduction-and-limits.html'><span class='num'>11</span>Validity, reproduction and limits</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li class='current'><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="the-example-gallery"><span class="titlemark">Appendix B</span><br/> <a id="x15-82000B"></a>The example gallery</h2>
+<div class="box roadmap">
+<!-- l. 3 --><p class="indent">   Every method of the toolbox has at least one runnable example script. The
+scripts work on the data bundled with the package and need no Google account;
+they explain the method in their comments and end with a study of the main
+parameter. The same scripts produce the gallery of the online documentation, the
+Jupyter notebooks, and every computed figure and code listing of this book. The
+tables below list them by folder of <span class="ec-lmtt-10x-x-109">examples/</span>, with the first figure of the book
+that each script produced.
+</p>
+</div>
+<h3 class="sectionHead" id="first-steps-the-bundled-data"><span class="titlemark">B.1   </span> <a id="x15-83000B.1"></a>First steps: the bundled data, the SDG lens, the bitmask
+encoding</h3>
+<!-- l. 7 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/01_basics/</span>. The methods are described in chapter <a href="03-lenses-from-thousands-of-themes.html#lenses-from-thousands-of-themes-to-a-few-goals">3</a>.
+</p><!-- l. 9 --><p class="indent">
+<a id="x15-83001r1"></a></p> <!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-27"><colgroup id="TBL-27-1g"><col id="TBL-27-1"/><col id="TBL-27-2"/><col id="TBL-27-3"/></colgroup>
+<tr id="TBL-27-1-"><td class="td01" colspan="3" id="TBL-27-1-1" style="text-align:left;"></td></tr><tr id="TBL-27-2-"><td class="td01" id="TBL-27-2-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-27-2-2" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-27-2-3" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-27-3-"><td class="td01" colspan="3" id="TBL-27-3-1" style="text-align:left;"></td></tr><tr id="TBL-27-5-"><td class="td01" id="TBL-27-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-27-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-27-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-27-14-"><td class="td01" id="TBL-27-14-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-10">plot_01_first_look.py</span> </p></td><td class="td11" id="TBL-27-14-2" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">A
+  first
+  look
+  at
+  the
+  bundled
+  data</span> </p></td><td class="td10" id="TBL-27-14-3" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><a href="01-news-attention-as-a-sustainability.html#monthly-shares-of-the-goals-worldwide"><span class="ec-lmr-10">1.3</span><!-- tex4ht:ref: fig:att:first  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-15-"><td class="td01" id="TBL-27-15-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmtt-10">plot_02_sdg_lens.py</span> </p></td><td class="td11" id="TBL-27-15-2" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmr-10">The
+  SDG
+  lens</span> </p></td><td class="td10" id="TBL-27-15-3" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><a href="03-lenses-from-thousands-of-themes.html#world-bank-topics-per-goal"><span class="ec-lmr-10">3.1</span><!-- tex4ht:ref: fig:lens:breadth  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-27-16-"><td class="td01" id="TBL-27-16-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmtt-10">plot_03_bitmask.py</span> </p></td><td class="td11" id="TBL-27-16-2" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">Bitmask
+  encoding
+  and
+  mapping-induced
+  links</span> </p></td><td class="td10" id="TBL-27-16-3" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><a href="03-lenses-from-thousands-of-themes.html#induced-sets-and-the-number-of-codes"><span class="ec-lmr-10">3.5</span><!-- tex4ht:ref: fig:lens:codes  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-27-11-"><td class="td01" colspan="3" id="TBL-27-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="bigquery-cost-model"><span class="titlemark">B.2   </span> <a id="x15-84000B.2"></a>BigQuery: cost model, SQL builders and the pandas twin</h3>
+<!-- l. 19 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/02_bigquery/</span>. The methods are described in chapter <a href="05-the-pipeline-one-scan-compact.html#the-pipeline-one-scan-compact-tables-verified-aggregates">5</a>.
+</p><!-- l. 21 --><p class="indent">
+<a id="x15-84001r2"></a></p> <!-- l. 22 --><div class="longtable"> <table class="longtable" id="TBL-28"><colgroup id="TBL-28-1g"><col id="TBL-28-1"/><col id="TBL-28-2"/><col id="TBL-28-3"/></colgroup>
+<tr id="TBL-28-1-"><td class="td01" colspan="3" id="TBL-28-1-1" style="text-align:left;"></td></tr><tr id="TBL-28-2-"><td class="td01" id="TBL-28-2-1" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-28-2-2" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-28-2-3" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-28-3-"><td class="td01" colspan="3" id="TBL-28-3-1" style="text-align:left;"></td></tr><tr id="TBL-28-5-"><td class="td01" id="TBL-28-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-28-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-28-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-28-14-"><td class="td01" id="TBL-28-14-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">plot_01_cost_model.py</span> </p></td><td class="td11" id="TBL-28-14-2" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">What
+  a
+  scan
+  of
+  the
+  Global
+  Knowledge
+  Graph
+  costs</span> </p></td><td class="td10" id="TBL-28-14-3" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><a href="02-the-global-knowledge-graph-on.html#scan-volume-of-four-designs"><span class="ec-lmr-10">2.2</span><!-- tex4ht:ref: fig:bq:scenarios  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-28-15-"><td class="td01" id="TBL-28-15-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-10">plot_02_sql_builders.py</span> </p></td><td class="td11" id="TBL-28-15-2" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-10">SQL
+  builders:
+  one
+  scan,
+  compact
+  tables,
+  long
+  aggregates</span> </p></td><td class="td10" id="TBL-28-15-3" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><a href="05-the-pipeline-one-scan-compact.html#the-goalset-threshold"><span class="ec-lmr-10">5.2</span><!-- tex4ht:ref: fig:pipe:threshold  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-28-16-"><td class="td01" id="TBL-28-16-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10">plot_03_pandas_twin.py</span> </p></td><td class="td11" id="TBL-28-16-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">The
+  pandas
+  twin
+  and
+  how
+  large
+  a
+  sample
+  must
+  be</span> </p></td><td class="td10" id="TBL-28-16-3" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><a href="05-the-pipeline-one-scan-compact.html#bigquery-and-the-pandas-twin"><span class="ec-lmr-10">5.3</span><!-- tex4ht:ref: fig:pipe:twin  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-28-11-"><td class="td01" colspan="3" id="TBL-28-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="attention-over-time-shares"><span class="titlemark">B.3   </span> <a id="x15-85000B.3"></a>Attention over time: shares, weekly rhythm, anomalies, lead and
+lag</h3>
+<!-- l. 31 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/03_time/</span>. The methods are described in chapter <a href="06-attention-over-time.html#attention-over-time">6</a>.
+</p><!-- l. 33 --><p class="indent">
+<a id="x15-85001r3"></a></p> <!-- l. 34 --><div class="longtable"> <table class="longtable" id="TBL-29"><colgroup id="TBL-29-1g"><col id="TBL-29-1"/><col id="TBL-29-2"/><col id="TBL-29-3"/></colgroup>
+<tr id="TBL-29-1-"><td class="td01" colspan="3" id="TBL-29-1-1" style="text-align:left;"></td></tr><tr id="TBL-29-2-"><td class="td01" id="TBL-29-2-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-29-2-2" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-29-2-3" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-29-3-"><td class="td01" colspan="3" id="TBL-29-3-1" style="text-align:left;"></td></tr><tr id="TBL-29-5-"><td class="td01" id="TBL-29-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-29-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-29-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-29-14-"><td class="td01" id="TBL-29-14-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmtt-10">plot_01_weekly_rhythm.py</span> </p></td><td class="td11" id="TBL-29-14-2" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">The
+  weekly
+  rhythm
+  of
+  the
+  news</span> </p></td><td class="td10" id="TBL-29-14-3" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><a href="06-attention-over-time.html#the-weekly-rhythm-of-the-news"><span class="ec-lmr-10">6.1</span><!-- tex4ht:ref: fig:time:weekday  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-29-15-"><td class="td01" id="TBL-29-15-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmtt-10">plot_02_nexus_year.py</span> </p></td><td class="td11" id="TBL-29-15-2" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-10">Water,
+  food,
+  energy
+  and
+  climate
+  over
+  the
+  year</span> </p></td><td class="td10" id="TBL-29-15-3" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><a href="06-attention-over-time.html#the-nexus-goals-over-the-year"><span class="ec-lmr-10">6.3</span><!-- tex4ht:ref: fig:time:nexus  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-29-16-"><td class="td01" id="TBL-29-16-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmtt-10">plot_03_anomalies.py</span> </p></td><td class="td11" id="TBL-29-16-2" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">Robust
+  anomalies
+  against
+  a
+  trailing
+  baseline</span> </p></td><td class="td10" id="TBL-29-16-3" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><a href="06-attention-over-time.html#robust-anomalies-of-the-sdg-share"><span class="ec-lmr-10">6.5</span><!-- tex4ht:ref: fig:time:anomalies  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-29-17-"><td class="td01" id="TBL-29-17-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmtt-10">plot_04_lead_lag.py</span> </p></td><td class="td11" id="TBL-29-17-2" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-10">Does
+  attention
+  to
+  one
+  goal
+  lead
+  another?</span> </p></td><td class="td10" id="TBL-29-17-3" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><a href="06-attention-over-time.html#leadlag-tests"><span class="ec-lmr-10">6.7</span><!-- tex4ht:ref: fig:time:leadlag  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-29-11-"><td class="td01" colspan="3" id="TBL-29-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="interlinkages-between-the-goals1"><span class="titlemark">B.4   </span> <a id="x15-86000B.4"></a>Interlinkages between the goals</h3>
+<!-- l. 44 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/04_interlinks/</span>. The methods are described in chapter <a href="07-interlinkages-between-the-goals.html#interlinkages-between-the-goals">7</a>.
+</p><!-- l. 46 --><p class="indent">
+<a id="x15-86001r4"></a></p> <!-- l. 47 --><div class="longtable"> <table class="longtable" id="TBL-30"><colgroup id="TBL-30-1g"><col id="TBL-30-1"/><col id="TBL-30-2"/><col id="TBL-30-3"/></colgroup>
+<tr id="TBL-30-1-"><td class="td01" colspan="3" id="TBL-30-1-1" style="text-align:left;"></td></tr><tr id="TBL-30-2-"><td class="td01" id="TBL-30-2-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-30-2-2" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-30-2-3" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-30-3-"><td class="td01" colspan="3" id="TBL-30-3-1" style="text-align:left;"></td></tr><tr id="TBL-30-5-"><td class="td01" id="TBL-30-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-30-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-30-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-30-14-"><td class="td01" id="TBL-30-14-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmtt-10">plot_01_mapping_induced.py</span> </p></td><td class="td11" id="TBL-30-14-2" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-10">How
+  much
+  co-occurrence
+  does
+  the
+  mapping
+  create?</span> </p></td><td class="td10" id="TBL-30-14-3" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><a href="07-interlinkages-between-the-goals.html#mappinginduced-share-of-goal-pairs"><span class="ec-lmr-10">7.2</span><!-- tex4ht:ref: fig:il:induced  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-30-15-"><td class="td01" id="TBL-30-15-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmtt-10">plot_02_npmi_map.py</span> </p></td><td class="td11" id="TBL-30-15-2" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmr-10">The
+  interlinkage
+  map
+  of
+  the
+  goals</span> </p></td><td class="td10" id="TBL-30-15-3" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><a href="07-interlinkages-between-the-goals.html#the-interlinkage-map-of-the-goals"><span class="ec-lmr-10">7.5</span><!-- tex4ht:ref: fig:il:npmi  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-30-16-"><td class="td01" id="TBL-30-16-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmtt-10">plot_03_world_and_hungary.py</span> </p></td><td class="td11" id="TBL-30-16-2" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmr-10">The
+  nexus
+  in
+  the
+  world
+  and
+  in
+  Hungary</span> </p></td><td class="td10" id="TBL-30-16-3" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><a href="07-interlinkages-between-the-goals.html#goal-networks-of-the-world-and-of-hungary"><span class="ec-lmr-10">7.7</span><!-- tex4ht:ref: fig:il:networks  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-30-17-"><td class="td01" id="TBL-30-17-1" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmtt-10">plot_04_emerging_pairs.py</span> </p></td><td class="td11" id="TBL-30-17-2" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmr-10">Emerging
+  pairs</span> </p></td><td class="td10" id="TBL-30-17-3" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><a href="07-interlinkages-between-the-goals.html#emerging-pairs-in-the-summer-of-"><span class="ec-lmr-10">7.10</span><!-- tex4ht:ref: fig:il:emerging  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-30-11-"><td class="td01" colspan="3" id="TBL-30-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="countries"><span class="titlemark">B.5   </span> <a id="x15-87000B.5"></a>Countries and layers: relative attention, similar profiles, multiplex
+networks</h3>
+<!-- l. 57 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/05_countries/</span>. The methods are described in chapter <a href="08-countries-and-layers.html#countries-and-layers">8</a>.
+</p><!-- l. 59 --><p class="indent">
+<a id="x15-87001r5"></a></p> <!-- l. 60 --><div class="longtable"> <table class="longtable" id="TBL-31"><colgroup id="TBL-31-1g"><col id="TBL-31-1"/><col id="TBL-31-2"/><col id="TBL-31-3"/></colgroup>
+<tr id="TBL-31-1-"><td class="td01" colspan="3" id="TBL-31-1-1" style="text-align:left;"></td></tr><tr id="TBL-31-2-"><td class="td01" id="TBL-31-2-1" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-31-2-2" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-31-2-3" style="text-align:left;">
+<!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-31-3-"><td class="td01" colspan="3" id="TBL-31-3-1" style="text-align:left;"></td></tr><tr id="TBL-31-5-"><td class="td01" id="TBL-31-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-31-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-31-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-31-14-"><td class="td01" id="TBL-31-14-1" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmtt-10">plot_01_relative_attention.py</span> </p> </td><td class="td11" id="TBL-31-14-2" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><span class="ec-lmr-10">Relative
+  attention:
+  which
+  goals
+  does
+  the
+  news
+  about
+  a
+  country
+  emphasise?</span> </p></td><td class="td10" id="TBL-31-14-3" style="text-align:left;">
+<!-- l. 63 --><p class="noindent"><a href="08-countries-and-layers.html#relative-attention-in-hungary-the-v-and-the-eu"><span class="ec-lmr-10">8.1</span><!-- tex4ht:ref: fig:lay:rai  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-31-15-"><td class="td01" id="TBL-31-15-1" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmtt-10">plot_02_similar_profiles.py</span> </p></td><td class="td11" id="TBL-31-15-2" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmr-10">Countries
+  with
+  similar
+  news
+  profiles</span> </p></td><td class="td10" id="TBL-31-15-3" style="text-align:left;">
+<!-- l. 64 --><p class="noindent"><a href="08-countries-and-layers.html#countries-with-news-profiles-similar-to-hungarys"><span class="ec-lmr-10">8.3</span><!-- tex4ht:ref: fig:lay:similar  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-31-16-"><td class="td01" id="TBL-31-16-1" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmtt-10">plot_03_goal_layers.py</span> </p></td><td class="td11" id="TBL-31-16-2" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><span class="ec-lmr-10">Goal
+  layers
+  of
+  the
+  country
+  network</span> </p></td><td class="td10" id="TBL-31-16-3" style="text-align:left;">
+<!-- l. 65 --><p class="noindent"><a href="08-countries-and-layers.html#overlap-and-participation-of-the-goal-layers"><span class="ec-lmr-10">8.5</span><!-- tex4ht:ref: fig:lay:layers  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-31-11-"><td class="td01" colspan="3" id="TBL-31-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="beyond-pairs-goal-combinations-as-hypergraphs1"><span class="titlemark">B.6   </span> <a id="x15-88000B.6"></a>Beyond pairs: goal combinations as hypergraphs</h3>
+<!-- l. 69 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/06_hypergraphs/</span>. The methods are described in chapter <a href="09-beyond-pairs-goal-combinations-as.html#beyond-pairs-goal-combinations-as-hypergraphs">9</a>.
+</p><!-- l. 71 --><p class="indent">
+<a id="x15-88001r6"></a></p> <!-- l. 72 --><div class="longtable"> <table class="longtable" id="TBL-32"><colgroup id="TBL-32-1g"><col id="TBL-32-1"/><col id="TBL-32-2"/><col id="TBL-32-3"/></colgroup>
+<tr id="TBL-32-1-"><td class="td01" colspan="3" id="TBL-32-1-1" style="text-align:left;"></td></tr><tr id="TBL-32-2-"><td class="td01" id="TBL-32-2-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-32-2-2" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-32-2-3" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-32-3-"><td class="td01" colspan="3" id="TBL-32-3-1" style="text-align:left;"></td></tr><tr id="TBL-32-5-"><td class="td01" id="TBL-32-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-32-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-32-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-32-14-"><td class="td01" id="TBL-32-14-1" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmtt-10">plot_01_goal_sets.py</span> </p></td><td class="td11" id="TBL-32-14-2" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-10">Goal
+  sets
+  as
+  weighted
+  hyperedges</span> </p></td><td class="td10" id="TBL-32-14-3" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><a href="09-beyond-pairs-goal-combinations-as.html#number-of-goals-per-article"><span class="ec-lmr-10">9.2</span><!-- tex4ht:ref: fig:hyp:sizes  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-15-"><td class="td01" id="TBL-32-15-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmtt-10">plot_02_closed_itemsets.py</span> </p></td><td class="td11" id="TBL-32-15-2" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmr-10">Frequent
+  and
+  closed
+  itemsets
+  of
+  goals</span> </p></td><td class="td10" id="TBL-32-15-3" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><a href="09-beyond-pairs-goal-combinations-as.html#the-most-frequent-closed-goal-combinations"><span class="ec-lmr-10">9.3</span><!-- tex4ht:ref: fig:hyp:itemsets  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-32-16-"><td class="td01" id="TBL-32-16-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmtt-10">plot_03_higher_order.py</span> </p></td><td class="td11" id="TBL-32-16-2" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-10">Do
+  triples
+  of
+  goals
+  compose
+  from
+  pairs?</span> </p></td><td class="td10" id="TBL-32-16-3" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><a href="09-beyond-pairs-goal-combinations-as.html#higherorder-gain-of-goal-triples"><span class="ec-lmr-10">9.5</span><!-- tex4ht:ref: fig:hyp:gain  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-32-11-"><td class="td01" colspan="3" id="TBL-32-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="topic-networks-taxonomyimplied-edges"><span class="titlemark">B.7   </span> <a id="x15-89000B.7"></a>Topic networks: taxonomy-implied edges and backbones</h3>
+<!-- l. 81 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/07_topics/</span>. The methods are described in chapter <a href="10-topic-networks-and-taxonomy-implied.html#topic-networks-and-taxonomyimplied-edges">10</a>.
+</p><!-- l. 83 --><p class="indent">
+<a id="x15-89001r7"></a></p> <!-- l. 84 --><div class="longtable"> <table class="longtable" id="TBL-33"><colgroup id="TBL-33-1g"><col id="TBL-33-1"/><col id="TBL-33-2"/><col id="TBL-33-3"/></colgroup>
+<tr id="TBL-33-1-"><td class="td01" colspan="3" id="TBL-33-1-1" style="text-align:left;"></td></tr><tr id="TBL-33-2-"><td class="td01" id="TBL-33-2-1" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-33-2-2" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-33-2-3" style="text-align:left;">
+<!-- l. 84 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-33-3-"><td class="td01" colspan="3" id="TBL-33-3-1" style="text-align:left;"></td></tr><tr id="TBL-33-5-"><td class="td01" id="TBL-33-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-33-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-33-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-33-14-"><td class="td01" id="TBL-33-14-1" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmtt-10">plot_01_implied_edges.py</span> </p></td><td class="td11" id="TBL-33-14-2" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><span class="ec-lmr-10">Taxonomy-implied
+  edges</span> </p></td><td class="td10" id="TBL-33-14-3" style="text-align:left;">
+<!-- l. 87 --><p class="noindent"><a href="10-topic-networks-and-taxonomy-implied.html#maximal-confidence-of-the-sdg-topic-edges"><span class="ec-lmr-10">10.2</span><!-- tex4ht:ref: fig:top:conf  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-33-15-"><td class="td01" id="TBL-33-15-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmtt-10">plot_02_topic_backbone.py</span> </p></td><td class="td11" id="TBL-33-15-2" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-10">A
+  readable
+  backbone
+  of
+  the
+  water
+  topics</span> </p></td><td class="td10" id="TBL-33-15-3" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><a href="10-topic-networks-and-taxonomy-implied.html#backbone-of-the-sdg-topics"><span class="ec-lmr-10">10.4</span><!-- tex4ht:ref: fig:top:backbone  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-33-11-"><td class="td01" colspan="3" id="TBL-33-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="validation-reproduction-of-the-tables"><span class="titlemark">B.8   </span> <a id="x15-90000B.8"></a>Validation: reproduction of the 2021 tables and provenance of the
+data</h3>
+<!-- l. 92 --><p class="noindent">Folder <span class="ec-lmtt-10x-x-109">examples/08_validation/</span>. The methods are described in chapter <a href="11-validity-reproduction-and-limits.html#validity-reproduction-and-limits">11</a>.
+</p><!-- l. 94 --><p class="indent">
+<a id="x15-90001r8"></a></p> <!-- l. 95 --><div class="longtable"> <table class="longtable" id="TBL-34"><colgroup id="TBL-34-1g"><col id="TBL-34-1"/><col id="TBL-34-2"/><col id="TBL-34-3"/></colgroup>
+<tr id="TBL-34-1-"><td class="td01" colspan="3" id="TBL-34-1-1" style="text-align:left;"></td></tr><tr id="TBL-34-2-"><td class="td01" id="TBL-34-2-1" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">Script</span> </p></td><td class="td11" id="TBL-34-2-2" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">Topic</span> </p></td><td class="td10" id="TBL-34-2-3" style="text-align:left;">
+<!-- l. 95 --><p class="noindent"><span class="ec-lmr-10">Figure</span></p></td>
+</tr><tr id="TBL-34-3-"><td class="td01" colspan="3" id="TBL-34-3-1" style="text-align:left;"></td></tr><tr id="TBL-34-5-"><td class="td01" id="TBL-34-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-34-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-34-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-34-14-"><td class="td01" id="TBL-34-14-1" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmtt-10">plot_01_reproduction_2019.py</span> </p></td><td class="td11" id="TBL-34-14-2" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><span class="ec-lmr-10">Reproducing
+  the
+  2019
+  country
+  table
+  of
+  the
+  2021
+  package</span> </p></td><td class="td10" id="TBL-34-14-3" style="text-align:left;">
+<!-- l. 98 --><p class="noindent"><a href="11-validity-reproduction-and-limits.html#reproduction-of-the-country-table"><span class="ec-lmr-10">11.1</span><!-- tex4ht:ref: fig:val:reproduction  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-34-15-"><td class="td01" id="TBL-34-15-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmtt-10">plot_02_provenance.py</span> </p></td><td class="td11" id="TBL-34-15-2" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-10">Provenance
+  of
+  the
+  bundled
+  data</span> </p></td><td class="td10" id="TBL-34-15-3" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><a href="11-validity-reproduction-and-limits.html#daily-article-volume-of-the-bundled-window"><span class="ec-lmr-10">11.3</span><!-- tex4ht:ref: fig:val:days  --></a></p></td>
+</tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr>
+<tr id="TBL-34-11-"><td class="td01" colspan="3" id="TBL-34-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap2.html"></a> </p>
+<nav class='pager'><a class='prev' href='a-api-reference.html'><small>Previous</small>API reference</a><a class='next' href='c-method-index-and-migration.html'><small>Next</small>Method index and migration</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x15-83000B.1'>B.1 First steps: the bundled data, the SDG lens, the bitmask
+encoding</a></li><li><a href='#x15-84000B.2'>B.2 BigQuery: cost model, SQL builders and the pandas twin</a></li><li><a href='#x15-85000B.3'>B.3 Attention over time: shares, weekly rhythm, anomalies, lead and
+lag</a></li><li><a href='#x15-86000B.4'>B.4 Interlinkages between the goals</a></li><li><a href='#x15-87000B.5'>B.5 Countries and layers: relative attention, similar profiles, multiplex
+networks</a></li><li><a href='#x15-88000B.6'>B.6 Beyond pairs: goal combinations as hypergraphs</a></li><li><a href='#x15-89000B.7'>B.7 Topic networks: taxonomy-implied edges and backbones</a></li><li><a href='#x15-90000B.8'>B.8 Validation: reproduction of the 2021 tables and provenance of the
+data</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 the authors, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../gkgnet-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">gkgnet</a> (MIT) · <code>pip install gkgnet</code></footer>
+</body>
+</html>

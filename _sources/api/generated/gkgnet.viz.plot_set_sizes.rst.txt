@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_set\_sizes
+===========================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_set_sizes
+
+.. include:: gkgnet.viz.plot_set_sizes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

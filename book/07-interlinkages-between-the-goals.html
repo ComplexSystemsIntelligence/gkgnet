@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>7 Interlinkages between the goals · Networks of News Attention in Python</title>
+<meta name="description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor, Gergely Honti, Viktor Sebestyén" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/gkgnet/book/07-interlinkages-between-the-goals.html" />
+<meta property="og:title" content="7 Interlinkages between the goals · Networks of News Attention in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/gkgnet/book/07-interlinkages-between-the-goals.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/gkgnet/book/cover.png" />
+<meta property="og:description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Networks of News Attention in Python</b><small>Monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph. The gkgnet toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../gkgnet-book.pdf'>PDF</a><a href='../gkgnet-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-news-attention-as-a-sustainability.html'><span class='num'>1</span>News attention as a sustainability signal</a></li><li><a href='02-the-global-knowledge-graph-on.html'><span class='num'>2</span>The Global Knowledge Graph on BigQuery</a></li><li><a href='03-lenses-from-thousands-of-themes.html'><span class='num'>3</span>Lenses: from thousands of themes to a few goals</a></li><li><a href='04-where-the-news-is-about.html'><span class='num'>4</span>Where the news is about: locations and regions</a></li><li><a href='05-the-pipeline-one-scan-compact.html'><span class='num'>5</span>The pipeline: one scan, compact tables, verified aggregates</a></li><li><a href='06-attention-over-time.html'><span class='num'>6</span>Attention over time</a></li><li class='current'><a href='07-interlinkages-between-the-goals.html'><span class='num'>7</span>Interlinkages between the goals</a></li><li><a href='08-countries-and-layers.html'><span class='num'>8</span>Countries and layers</a></li><li><a href='09-beyond-pairs-goal-combinations-as.html'><span class='num'>9</span>Beyond pairs: goal combinations as hypergraphs</a></li><li><a href='10-topic-networks-and-taxonomy-implied.html'><span class='num'>10</span>Topic networks and taxonomy-implied edges</a></li><li><a href='11-validity-reproduction-and-limits.html'><span class='num'>11</span>Validity, reproduction and limits</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+<span id="examplesinterlinksplotemergingpairspy"></span><span id="examplesinterlinksplotworldandhungarypy1"></span><span id="examplesinterlinksplotworldandhungarypy"></span><span id="examplesinterlinksplotnpmimappy"></span>
+<!-- l. 1 -->
+<h2 class="chapterHead" id="interlinkages-between-the-goals"><span class="titlemark">Chapter 7</span><br/> <a id="x9-410007"></a>Interlinkages between the goals</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   Which goals does the news discuss together? This chapter defines association
+measures for goal pairs, shows how much of the raw co-occurrence the
+mapping itself produces and how removing it changes the picture, maps the
+content-supported interlinkages of the world and compares them with Hungary
+and the European Union, and finds the pairs whose co-occurrence rose during the
+summer of 2026.
+</p>
+</div>
+<h3 class="sectionHead" id="measuring-association"><span class="titlemark">7.1   </span> <a id="x9-420007.1"></a>Measuring association</h3>
+<!-- l. 9 --><p class="noindent">For a region and a period let <!-- l. 9 --><math display="inline"><mi>N</mi></math>
+be the number of SDG-coded articles,
+<!-- l. 9 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub></math> and
+<!-- l. 9 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>b</mi></mrow></msub></math> the numbers
+mentioning goals <!-- l. 9 --><math display="inline"><mi>a</mi></math>
+and <!-- l. 9 --><math display="inline"><mi>b</mi></math>,
+and <!-- l. 9 --><math display="inline"><msub><mrow><mi>n</mi></mrow><mrow><mi>ab</mi></mrow></msub></math>
+the number mentioning both (fig. <a href="#the-contingency-table-of-a-goal-pair">7.1</a>). Under independence one expects
+<!-- l. 9 --><math display="inline"><mrow><msub><mrow><mi>E</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>=</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub><msub><mrow><mi>n</mi></mrow><mrow><mi>b</mi></mrow></msub><mo>∕</mo><mi>N</mi></mrow></math> joint
+mentions. The <span class="ec-lmri-10x-x-109">lift</span>, also called association strength [<a id="x9-42001"></a><a id="page.121"></a><a href="#X0-vaneck2009jasist">25</a>], </p><table class="equation"><tr><td>
+<!-- l. 10 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-42002r1"></mstyle><!-- endlabel --><msub><mrow><mi>L</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>ab</mi></mrow></msub></mrow>
+<mrow><msub><mrow><mi>E</mi></mrow><mrow><mi>ab</mi></mrow></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>ab</mi></mrow></msub><mi>N</mi></mrow>
+<mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub><msub><mrow><mi>n</mi></mrow><mrow><mi>b</mi></mrow></msub></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(7.1)</td></tr></table>
+<!-- l. 12 --><p class="noindent">is one under independence. Its logarithm is the pointwise mutual information,
+                                                                     
+
+                                                                     
+and the normalised version </p><table class="equation"><tr><td>
+<!-- l. 14 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-42003r2"></mstyle><!-- endlabel --><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">NPMI</mtext></mstyle></mrow><mrow><mi>ab</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><msub><mrow><mi>L</mi></mrow><mrow><mi>ab</mi></mrow></msub></mrow>
+<mrow><mo>−</mo><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>∕</mo><mi>N</mi><mo>)</mo></mrow></mfrac><mo>∈</mo><mo>[</mo><mo>−</mo><mn>1</mn><mo>,</mo><mn>1</mn><mo>]</mo></mrow></math></td><td class="eq-no">(7.2)</td></tr></table>
+<!-- l. 16 --><p class="noindent">is <!-- l. 17 --><math display="inline"><mn>1</mn></math>
+when the two goals always appear together,
+<!-- l. 17 --><math display="inline"><mn>0</mn></math> under independence
+and tends to <!-- l. 17 --><math display="inline"><mo>−</mo><mn>1</mn></math> when
+they never do; unlike the lift it does not grow without bound for rare pairs [<a id="x9-42004"></a><a id="page.122"></a><a href="#X0-bouma2009npmi">26</a>]. The Jaccard index
+<!-- l. 17 --><math display="inline"><mrow><msub><mrow><mi>n</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>∕</mo><mo>(</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>a</mi></mrow></msub><mo>+</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>b</mi></mrow></msub><mo>−</mo><msub><mrow><mi>n</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>)</mo></mrow></math> measures overlap, and
+the log-likelihood ratio <!-- l. 17 --><math display="inline"><mi>G</mi><mn>2</mn></math>
+of the <!-- l. 17 --><math display="inline"><mn>2</mn><mo>×</mo><mn>2</mn></math>
+table measures significance [<a id="x9-42005"></a><a href="#X0-dunning1993">27</a>]. With tens of millions of articles almost
+every deviation is significant, so effect sizes – NPMI and lift – carry the
+interpretation. <span class="ec-lmtt-10x-x-109">interlink.pair_table </span>computes all of these, each also from
+<!-- l. 17 --><math display="inline"><mrow><mi>n</mi><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sup</mtext></mstyle></mrow><mrow><mi>ab</mi></mrow></msub></mrow></math>, the
+content-supported co-occurrence of section <a href="03-lenses-from-thousands-of-themes.html#mappinginduced-cooccurrence">3.3</a>.
+</p>
+<figure class="figure">
+<!-- l. 20 --><p class="noindent" id="the-contingency-table-of-a-goal-pair"><img alt="Figure 7.1" src="main_web13x.svg"/>
+<a id="x9-42006r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.1.                                                                           </span></span><span class="content"><span class="ec-lmr-10">The</span>
+<!-- l. 34 --><math display="inline"><mn>2</mn><mo>×</mo><mn>2</mn></math>
+<span class="ec-lmr-10">contingency          table          of          a          goal          pair          among</span>
+<!-- l. 34 --><math display="inline"><mi>N</mi></math>
+<span class="ec-lmr-10">articles. Association measures compare the joint count with its expectation under
+independence.</span>
+</span></figcaption><!-- tex4ht:label?: x9-42006r1  -->
+</figure>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web14x.svg"/><a id="x9-42007r1"></a><a id="x9-42008r6"></a><a id="x9-42009r1"></a><a id="x9-42010r2"></a><a id="x9-42011r3"></a><a id="x9-42012r4"></a><a id="x9-42013r5"></a>
+</p><h3 class="sectionHead" id="how-much-of-the-cooccurrence-does-the-mapping-create"><span class="titlemark">7.2   </span> <a id="x9-430007.2"></a>How much of the co-occurrence does the mapping create?</h3>
+<!-- l. 50 --><p class="noindent">Across all pairs, 4.6 % of the co-occurrences in the twelve complete months are
+mapping-induced. The share is very uneven (fig. <a href="#mappinginduced-share-of-goal-pairs">7.2</a>): 45 % for water and energy
+(SDG 6–7), 42 % for poverty and inequality (1–10), 41 % for climate and oceans
+(13–14) and 39 % for energy and oceans (7–14). The raw lift of the water–energy
+pair, 2.58, falls to 1.43 when only content-supported articles are counted
+(fig. <a href="#lift-before-and-after-the-correction">7.3</a>).
+</p>
+<!-- l. 52 --><pre class="lstinputlisting" id="listing-18"><span class="label"><a id="x9-43001r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">t</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= interlink.pair_table(pairs, monthly, region=</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">WORLD</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">months=months)</span> 
+</span><span class="label"><a id="x9-43002r25"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">mapping</span></span><span style="color:#008662"><span class="ec-lmtt-9">-</span></span><span style="color:#008662"><span class="ec-lmtt-9">induced</span></span><span style="color:#008662"> <span class="ec-lmtt-9">share of all co-occurrence: {1 - t.n_supported.sum() / t.n.sum():.1%}"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-43003r26"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">t</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">sort_values</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">induced_share</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ascending=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-43004r27"></a></span><span style="color:#000000">       <span class="ec-lmtt-9">.head(4)[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sdg_a</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sdg_b</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">induced_share</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lift</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">lift_sup</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 54 --><p class="noindent" id="mappinginduced-share-of-goal-pairs"><img alt="Figure 7.2" class="exfig" src="figures/04_interlinks/plot_01_mapping_induced_1.png"/> <a id="x9-43007r2"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.2.                                      </span></span><span class="content"><span class="ec-lmr-10">Share                                      of
+the co-occurrence of each goal pair produced by a single World Bank topic mapped
+to both goals; the twelve pairs with the largest share, worldwide, twelve months.
+Produced by </span><span class="ec-lmtt-10">examples/04_interlinks/plot_01_mapping_induced.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-43007r2  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/gkgnet/blob/gh-pages/notebooks/auto_examples/04_interlinks/plot_01_mapping_induced.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_interlinks/plot_01_mapping_induced.html" target="_blank" rel="noopener">Example <code>plot_01_mapping_induced.py</code> in the gallery</a></p></figure>
+<!-- l. 56 --><p class="indent">   The ranking of the pairs changes accordingly (fig. <a href="#ranks-before-and-after-the-correction">7.4</a>). Rankings by raw and
+by content-supported NPMI agree overall (Spearman correlation 0.94), but
+individual links move far: peace–partnerships (16–17) ranks 21st of 136 pairs by
+raw NPMI and 129th after the correction, its content-supported NPMI being
+slightly negative. Rankings are robust; individual links that matter for nexus
+questions are not.
+</p>
+<figure class="figure">
+<!-- l. 58 --><p class="noindent" id="lift-before-and-after-the-correction"><img alt="Figure 7.3" class="exfig" src="figures/04_interlinks/plot_01_mapping_induced_2.png"/> <a id="x9-43008r3"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.3.              </span></span><span class="content"><span class="ec-lmr-10">Lift              of              all              136              goal
+pairs from all co-occurrences and from content-supported ones only. Points below
+the diagonal lose association when mapping-induced links are removed. Produced
+by </span><span class="ec-lmtt-10">examples/04_interlinks/plot_01_mapping_induced.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-43008r3  -->
+</figure>
+<figure class="figure">
+<!-- l. 60 --><p class="noindent" id="ranks-before-and-after-the-correction"><img alt="Figure 7.4" class="exfig" src="figures/04_interlinks/plot_01_mapping_induced_3.png"/> <a id="x9-43009r4"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.4.   </span></span><span class="content"><span class="ec-lmr-10">Rank   of   the   136   pairs   by   raw   and   by   content-supported
+NPMI;  pairs  that  move  more  than  30  places  in  vermilion.  Produced  by
+</span><span class="ec-lmtt-10">examples/04_interlinks/plot_01_mapping_induced.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-43009r4  -->
+</figure>
+<h3 class="sectionHead" id="the-interlinkage-map"><span class="titlemark">7.3   </span> <a id="x9-440007.3"></a>The interlinkage map</h3>
+<!-- l. 64 --><p class="noindent">Figure <a href="#the-interlinkage-map-of-the-goals">7.5</a> shows the content-supported NPMI of all pairs worldwide. The
+strongest link is food and health (2–3, NPMI 0.80), followed by energy and
+climate (7–13, 0.64), industry and consumption (9–12, 0.59), consumption and
+partnerships (12–17, 0.51) and industry and partnerships (9–17, 0.50). A cluster
+of environmental goals forms around life on land (SDG 15), which is linked to
+food, water, climate, oceans and energy with NPMI between 0.34 and 0.39. The
+weakest associations are slightly negative, such as gender equality and water (5–6,
+<!-- l. 64 --><math display="inline"><mo>−</mo><mn>0.07</mn></math>) or health and
+industry (3–9, <!-- l. 64 --><math display="inline"><mo>−</mo><mn>0.05</mn></math>).
+</p>
+<!-- l. 66 --><pre class="lstinputlisting" id="listing-19"><span class="label"><a id="x9-44001r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">t</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= interlink.pair_table(pairs, monthly,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">WORLD</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">months)</span> 
+</span><span class="label"><a id="x9-44002r24"></a></span><span style="color:#000000"><span class="ec-lmtt-9">M</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= interlink.matrix(t,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">npmi_sup</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-44003r25"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">t</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">nlargest</span></span><span style="color:#000000"><span class="ec-lmtt-9">(5,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">npmi_sup</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sdg_a</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sdg_b</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">npmi_sup</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_string</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">index</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">False</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 68 --><p class="noindent" id="the-interlinkage-map-of-the-goals"><img alt="Figure 7.5" class="exfig" src="figures/04_interlinks/plot_02_npmi_map_1.png"/> <a id="x9-44006r5"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.5. </span></span><span class="content"><span class="ec-lmr-10">Normalised PMI of goal pairs from content-supported co-occurrence,
+worldwide,          twelve          complete          months.          Produced          by
+</span><span class="ec-lmtt-10">examples/04_interlinks/plot_02_npmi_map.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-44006r5  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/gkgnet/blob/gh-pages/notebooks/auto_examples/04_interlinks/plot_02_npmi_map.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_interlinks/plot_02_npmi_map.html" target="_blank" rel="noopener">Example <code>plot_02_npmi_map.py</code> in the gallery</a></p></figure>
+<!-- l. 70 --><p class="indent">   The choice of the measure matters less than the correction (fig. <a href="#agreement-of-the-association-measures">7.6</a>). Lift, NPMI and
+the signed <!-- l. 70 --><math display="inline"><mi>G</mi><mn>2</mn></math>
+rank the pairs almost identically (Spearman correlations 0.91–0.98); Jaccard
+favours pairs of frequent goals and agrees least with the others (0.46–0.67). NPMI
+is the default of the package because it is bounded and comparable between
+regions of very different size.
+</p>
+<figure class="figure">
+<!-- l. 72 --><p class="noindent" id="agreement-of-the-association-measures"><img alt="Figure 7.6" class="exfig" src="figures/04_interlinks/plot_02_npmi_map_2.png"/> <a id="x9-44007r6"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.6.   </span></span><span class="content"><span class="ec-lmr-10">Spearman   correlations   of   the   rankings   of   the   136   pairs
+by   four   association   measures,   content-supported,   worldwide.   Produced   by
+</span><span class="ec-lmtt-10">examples/04_interlinks/plot_02_npmi_map.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-44007r6  -->
+</figure>
+<h3 class="sectionHead" id="the-nexus-in-the-world-and-in-hungary"><span class="titlemark">7.4   </span> <a id="x9-450007.4"></a>The nexus in the world and in Hungary</h3>
+<!-- l. 76 --><p class="noindent">Within the nexus, energy–climate is by far the strongest link worldwide (NPMI
+0.64), followed by water–climate (0.31), food–climate (0.14), food–water
+(0.12) and water–energy (0.11), while food and energy are practically
+independent (0.01). The values for the EU27 and the V4 are close to the
+world’s. In Hungarian news the energy–climate link is stronger (0.71 against
+0.61 in the EU27), and so is food–water (0.19 against 0.12), whereas the
+water–climate link is weaker (0.24 against 0.30). Figure <a href="#goal-networks-of-the-world-and-of-hungary">7.7</a> compares the full
+networks.
+</p>
+<!-- l. 78 --><pre class="lstinputlisting" id="listing-20"><span class="label"><a id="x9-45001r32"></a></span><span style="color:#000000"><span class="ec-lmtt-9">nexus</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= [(2, 6), (2, 7), (2, 13), (6, 7), (6, 13), (7, 13)]</span> 
+</span><span class="label"><a id="x9-45002r33"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">region</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">WORLD</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">EU27</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">V4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HU</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]:</span></span> 
+<span class="label"><a id="x9-45003r34"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">t = interlink.pair_table(pairs, monthly, region, months).set_index([</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sdg_a</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sdg_b</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x9-45004r35"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">region</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">ljust</span></span><span style="color:#000000"><span class="ec-lmtt-9">(5)</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"> <span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">join</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">a</span></span><span style="color:#008662"><span class="ec-lmtt-9">}-{</span></span><span style="color:#008662"><span class="ec-lmtt-9">b</span></span><span style="color:#008662"><span class="ec-lmtt-9">}:{</span></span><span style="color:#008662"><span class="ec-lmtt-9">t</span></span><span style="color:#008662"><span class="ec-lmtt-9">.</span></span><span style="color:#008662"><span class="ec-lmtt-9">loc</span></span><span style="color:#008662"><span class="ec-lmtt-9">[(</span></span><span style="color:#008662"><span class="ec-lmtt-9">a</span></span><span style="color:#008662"><span class="ec-lmtt-9">,</span></span><span style="color:#008662"> <span class="ec-lmtt-9">b), ’npmi_sup’]:.2f}"</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">a, b</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">nexus))</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 80 --><p class="noindent" id="goal-networks-of-the-world-and-of-hungary"><img alt="Figure 7.7" class="exfig" src="figures/04_interlinks/plot_03_world_and_hungary_1.png"/> <a id="x9-45007r7"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.7.        </span></span><span class="content"><span class="ec-lmr-10">Goal        networks        of        content-supported        NPMI</span>
+<!-- l. 80 --><math display="inline"><mo>≥</mo><mn>0.15</mn></math><span class="ec-lmr-10">,
+worldwide      and      for      news      mentioning      Hungary.      Node      size:
+share       of       articles       mentioning       the       goal.       Produced       by
+</span><span class="ec-lmtt-10">examples/04_interlinks/plot_03_world_and_hungary.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-45007r7  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/gkgnet/blob/gh-pages/notebooks/auto_examples/04_interlinks/plot_03_world_and_hungary.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_interlinks/plot_03_world_and_hungary.html" target="_blank" rel="noopener">Example <code>plot_03_world_and_hungary.py</code> in the gallery</a></p></figure>
+<!-- l. 82 --><p class="indent"> <span class="ec-lmtt-10x-x-109">interlink.contrast </span>lists the pairs whose association differs most between
+two regions (fig. <a href="#hungary-against-the-eu">7.8</a>). Against the EU27, Hungarian news links land with health
+(3–15) and with food (2–15) more strongly, and industry with consumption
+(9–12) and energy with climate (7–13). Most of the largest negative differences
+involve energy – with land (7–15), work (7–8), partnerships (7–17) and
+consumption (7–12) – together with climate and land (13–15): in Hungarian news
+energy is tied more closely to climate and less to land, work, partnerships and
+consumption.
+</p>
+<!-- l. 84 --><pre class="lstinputlisting" id="listing-21"><span class="label"><a id="x9-45008r42"></a></span><span style="color:#000000"><span class="ec-lmtt-9">ct</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= interlink.contrast(pairs, monthly,</span> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HU</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">EU27</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">months)</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 86 --><p class="noindent" id="hungary-against-the-eu"><img alt="Figure 7.8" class="exfig" src="figures/04_interlinks/plot_03_world_and_hungary_2.png"/> <a id="x9-45011r8"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.8.  </span></span><span class="content"><span class="ec-lmr-10">Pairs  with  the  largest  positive  (blue)  and  negative  (vermilion)
+differences of content-supported NPMI between Hungary and the EU27. Produced
+by </span><span class="ec-lmtt-10">examples/04_interlinks/plot_03_world_and_hungary.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-45011r8  -->
+</figure>
+<!-- l. 88 --><p class="indent">   A network drawn at one threshold hides how quickly the picture changes around it. At NPMI
+<!-- l. 88 --><math display="inline"><mo>≥</mo><mn>0.15</mn></math> the four regions
+have 22–28 links, at <!-- l. 88 --><math display="inline"><mn>0.10</mn></math>
+about 40 in the world, the EU27 and the V4 but 53 in Hungary; above
+<!-- l. 88 --><math display="inline"><mn>0.2</mn></math> the
+regions are indistinguishable (fig. <a href="#links-above-the-threshold">7.9</a>). Comparisons of network density between
+regions therefore need the whole curve, not one threshold.
+</p>
+<figure class="figure">
+<!-- l. 90 --><p class="noindent" id="links-above-the-threshold"><img alt="Figure 7.9" class="exfig" src="figures/04_interlinks/plot_03_world_and_hungary_3.png"/> <a id="x9-45012r9"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.9.  </span></span><span class="content"><span class="ec-lmr-10">Number  of  goal  pairs  above  an  NPMI  threshold  in  each  region.
+Produced by </span><span class="ec-lmtt-10">examples/04_interlinks/plot_03_world_and_hungary.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-45012r9  -->
+</figure>
+<h3 class="sectionHead" id="emerging-pairs"><span class="titlemark">7.5   </span> <a id="x9-460007.5"></a>Emerging pairs</h3>
+<!-- l. 94 --><p class="noindent">Which pairs gained attention in a given month? <span class="ec-lmtt-10x-x-109">interlink.emerging </span>compares the
+rate <!-- l. 94 --><math display="inline"><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>=</mo><mi>n</mi><msub><mrow><mstyle mathvariant="normal"><mtext mathvariant="normal">sup</mtext></mstyle></mrow><mrow><mi>ab</mi></mrow></msub><mo>∕</mo><mi>N</mi></mrow></math>
+at which a pair appears in one month with its rate
+<!-- l. 94 --><math display="inline"><msubsup><mrow><mi>r</mi></mrow><mrow><mi>ab</mi></mrow><mrow><mn>0</mn></mrow></msubsup></math> in a baseline period,
+using the log rate ratio <!-- l. 94 --><math display="inline"><mrow><mi class="loglike">log</mi><mo>⁡<!-- FUNCTION APPLICATION --></mo><!-- nolimits --><mo>(</mo><msub><mrow><mi>r</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>∕</mo><msubsup><mrow><mi>r</mi></mrow><mrow><mi>ab</mi></mrow><mrow><mn>0</mn></mrow></msubsup><mo>)</mo></mrow></math>
+as effect size and the two-proportion statistic </p><table class="equation"><tr><td>
+<!-- l. 95 --><math class="equation" display="block"><mrow>
+<mstyle class="label" id="x9-46001r3"></mstyle><!-- endlabel --><msub><mrow><mi>z</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mrow><mi>r</mi></mrow><mrow><mi>ab</mi></mrow></msub><mo>−</mo><msubsup><mrow><mi>r</mi></mrow><mrow><mi>ab</mi></mrow><mrow><mn>0</mn></mrow></msubsup></mrow>
+<mrow><msqrt><mrow><msub><mrow><mover accent="true"><mrow><mi>r</mi></mrow><mo accent="true">¯</mo></mover> </mrow><mrow><mi>ab</mi></mrow> </msub><mo>(</mo><mn>1</mn><mo>−</mo><msub><mrow> <mover accent="true"><mrow><mi>r</mi></mrow><mo accent="true">¯</mo></mover> </mrow><mrow><mi>ab</mi></mrow> </msub><mo>)</mo><mspace class="thinspace" width="0.17em"></mspace><mo>(</mo><mn>1</mn><mo>∕</mo><mi>N</mi><mo>+</mo><mn>1</mn><mo>∕</mo><msup><mrow><mi>N</mi></mrow><mrow><mn>0</mn></mrow> </msup><mo>)</mo></mrow></msqrt></mrow></mfrac><mo>,</mo></mrow></math></td><td class="eq-no">(7.3)</td></tr></table>
+<!-- l. 97 --><p class="noindent">with the pooled rate <!-- l. 98 --><math display="inline"><msub><mrow><mover accent="true"><mrow><mi>r</mi></mrow><mo accent="true">¯</mo></mover></mrow><mrow><mi>ab</mi></mrow></msub></math>,
+for ranking (algorithm <a href="#x9-46002r2">7.2</a>).
+</p>
+<p><img alt="Algorithm\special {t4ht^+}" class="algobox" src="main_web15x.svg"/><a id="x9-46002r2"></a><a id="x9-46003r7"></a><a id="x9-46004r1"></a><a id="x9-46005r2"></a><a id="x9-46006r3"></a><a id="x9-46007r4"></a>
+<!-- l. 110 --></p><p class="indent">   Against November 2025 – May 2026, the pairs that grew most in July and
+August 2026 all involve water (fig. <a href="#emerging-pairs-in-the-summer-of-">7.10</a>): water–oceans (6–14) by 33–37 %,
+water–land (6–15) by 32–33 %, water–climate (6–13) by 28–30 % and water–cities
+(6–11) by 26–29 %. The summer rise of water news seen in chapter <a href="06-attention-over-time.html#attention-over-time">6</a> was
+therefore not isolated: water became more strongly connected to the
+environmental goals and to cities. The month-by-month view shows the rise
+beginning in June and fading by October (fig. <a href="#water-pairs-month-by-month">7.11</a>). In November 2026 the
+fastest-growing pairs against the same baseline involve education (SDG 4 with 8,
+16 and 17).
+</p>
+<!-- l. 112 --><pre class="lstinputlisting" id="listing-22"><span class="label"><a id="x9-46008r23"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">axes = plt.subplots(1, 2, figsize=(7.6, 3.0), sharex=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-46009r24"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">ax, month</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">zip</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">axes</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-07</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">2026-08</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span><span style="color:#000000"><span class="ec-lmtt-9">:</span></span> 
+<span class="label"><a id="x9-46010r25"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">e = interlink.emerging(pairs, monthly, month, baseline=baseline)</span> 
+</span><span class="label"><a id="x9-46011r26"></a></span><span style="color:#000000">    </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">month</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> <span class="ec-lmtt-9">e.head(3)[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sdg_a</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">sdg_b</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">log_ratio</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">z</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]].</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">records</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-46012r27"></a></span><span style="color:#000000">    <span class="ec-lmtt-9">viz.plot_emerging(e, top=10, ax=ax, title=f</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">{</span></span><span style="color:#008662"><span class="ec-lmtt-9">month</span></span><span style="color:#008662"><span class="ec-lmtt-9">}</span></span><span style="color:#008662"> <span class="ec-lmtt-9">against Nov 2025 – May 2026"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x9-46013r28"></a></span><span style="color:#000000"><span class="ec-lmtt-9">fig</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">tight_layout</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span>
+   </pre>
+<figure class="figure">
+<!-- l. 114 --><p class="noindent" id="emerging-pairs-in-the-summer-of-"><img alt="Figure 7.10" class="exfig" src="figures/04_interlinks/plot_04_emerging_pairs_1.png"/> <a id="x9-46016r10"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.10.</span>
+</span><span class="content"><span class="ec-lmr-10">Pairs with the largest increase of the content-supported co-occurrence rate in July
+and August 2026 relative to November 2025 – May 2026, worldwide. Produced by
+</span><span class="ec-lmtt-10">examples/04_interlinks/plot_04_emerging_pairs.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-46016r10  -->
+<p class="runbox"><a class="colab" href="https://colab.research.google.com/github/ComplexSystemsIntelligence/gkgnet/blob/gh-pages/notebooks/auto_examples/04_interlinks/plot_04_emerging_pairs.ipynb" target="_blank" rel="noopener">Open in Colab</a><a href="../auto_examples/04_interlinks/plot_04_emerging_pairs.html" target="_blank" rel="noopener">Example <code>plot_04_emerging_pairs.py</code> in the gallery</a></p></figure>
+<figure class="figure">
+<!-- l. 116 --><p class="noindent" id="water-pairs-month-by-month"><img alt="Figure 7.11" class="exfig" src="figures/04_interlinks/plot_04_emerging_pairs_2.png"/> <a id="x9-46017r11"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 7.11.        </span></span><span class="content"><span class="ec-lmr-10">Change        of        the        co-occurrence        rate        of
+four water pairs in every month against November 2025 – May 2026. Produced by
+</span><span class="ec-lmtt-10">examples/04_interlinks/plot_04_emerging_pairs.py</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x9-46017r11  -->
+</figure>
+<div class="box summarybox">
+<!-- l. 118 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Goal interlinkages</span>
+</p><!-- l. 119 --><p class="indent">   Sum <!-- l. 119 --><math display="inline"><mi>n</mi></math>
+and <!-- l. 119 --><math display="inline"><mrow><mi>n</mi><mstyle mathvariant="normal"><mtext mathvariant="normal">sup</mtext></mstyle></mrow></math> of
+each pair and the goal marginals over the chosen months; compute lift, NPMI, Jaccard
+and <!-- l. 119 --><math display="inline"><mi>G</mi><mn>2</mn></math>
+from both and report the mapping-induced share. Up to 45 % of the co-occurrence of
+single pairs is produced by the mapping, which can move a pair by more than a
+hundred places in the ranking; use the content-supported measures. Compare
+regions by differences of NPMI and over a range of thresholds, periods by rate
+ratios with a two-proportion test; with millions of articles interpret effect sizes,
+not significance. In <span class="ec-lmtt-10x-x-109">gkgnet</span>: <span class="ec-lmtt-10x-x-109">interlink.pair_table</span>, <span class="ec-lmtt-10x-x-109">matrix</span>, <span class="ec-lmtt-10x-x-109">contrast</span>,
+<span class="ec-lmtt-10x-x-109">emerging</span>, <span class="ec-lmtt-10x-x-109">g2</span>; <span class="ec-lmtt-10x-x-109">viz.plot_matrix</span>, <span class="ec-lmtt-10x-x-109">plot_goal_network</span>, <span class="ec-lmtt-10x-x-109">plot_contrast</span>,
+<span class="ec-lmtt-10x-x-109">plot_emerging</span>.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch7.html"></a> </p>
+<nav class='pager'><a class='prev' href='06-attention-over-time.html'><small>Previous</small>Attention over time</a><a class='next' href='08-countries-and-layers.html'><small>Next</small>Countries and layers</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x9-420007.1'>7.1 Measuring association</a></li><li><a href='#x9-430007.2'>7.2 How much of the co-occurrence does the mapping create?</a></li><li><a href='#x9-440007.3'>7.3 The interlinkage map</a></li><li><a href='#x9-450007.4'>7.4 The nexus in the world and in Hungary</a></li><li><a href='#x9-460007.5'>7.5 Emerging pairs</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 the authors, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../gkgnet-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">gkgnet</a> (MIT) · <code>pip install gkgnet</code></footer>
+</body>
+</html>

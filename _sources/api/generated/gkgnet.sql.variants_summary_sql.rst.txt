@@ -1,0 +1,12 @@
+﻿gkgnet.sql.variants\_summary\_sql
+=================================
+
+.. currentmodule:: gkgnet.sql
+
+.. autofunction:: variants_summary_sql
+
+.. include:: gkgnet.sql.variants_summary_sql.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

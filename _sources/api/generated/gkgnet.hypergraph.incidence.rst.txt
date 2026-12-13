@@ -1,0 +1,12 @@
+﻿gkgnet.hypergraph.incidence
+===========================
+
+.. currentmodule:: gkgnet.hypergraph
+
+.. autofunction:: incidence
+
+.. include:: gkgnet.hypergraph.incidence.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

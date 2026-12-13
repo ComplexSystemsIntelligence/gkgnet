@@ -1,0 +1,12 @@
+﻿gkgnet.reference.country\_topic
+===============================
+
+.. currentmodule:: gkgnet.reference
+
+.. autofunction:: country_topic
+
+.. include:: gkgnet.reference.country_topic.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

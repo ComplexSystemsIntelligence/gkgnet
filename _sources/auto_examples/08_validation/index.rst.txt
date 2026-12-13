@@ -1,0 +1,66 @@
+
+
+.. _sphx_glr_auto_examples_08_validation:
+
+Validation: reproduction of the 2021 tables and provenance of the data
+----------------------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Before the package was built, the published 2019 country table of the 2021 data article (Honti et al., 2021) was re-extracted from a systematic sample of twelve days -- the 15th of every month -- and scaled by 365/12. validate.compare_totals reports the aggregate ratio, rank and log correlations and the spread of the per-country ratios.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_validation/images/thumb/sphx_glr_plot_01_reproduction_2019_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_validation/plot_01_reproduction_2019`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Reproducing the 2019 country table of the 2021 package</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="Every bundled table comes with a manifest: the source table and window, the lens and the checksum of its mapping, the thresholds of the aggregation, the bytes scanned, SHA-256 checksums of the files and the results of the validation runs. The executed SQL is shipped with the package.">
+
+.. only:: html
+
+  .. image:: /auto_examples/08_validation/images/thumb/sphx_glr_plot_02_provenance_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/08_validation/plot_02_provenance`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Provenance of the bundled data</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/08_validation/plot_01_reproduction_2019
+   /auto_examples/08_validation/plot_02_provenance
+

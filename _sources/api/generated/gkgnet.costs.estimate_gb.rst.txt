@@ -1,0 +1,12 @@
+﻿gkgnet.costs.estimate\_gb
+=========================
+
+.. currentmodule:: gkgnet.costs
+
+.. autofunction:: estimate_gb
+
+.. include:: gkgnet.costs.estimate_gb.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

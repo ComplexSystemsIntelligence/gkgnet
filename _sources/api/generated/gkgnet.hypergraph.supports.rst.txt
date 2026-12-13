@@ -1,0 +1,12 @@
+﻿gkgnet.hypergraph.supports
+==========================
+
+.. currentmodule:: gkgnet.hypergraph
+
+.. autofunction:: supports
+
+.. include:: gkgnet.hypergraph.supports.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

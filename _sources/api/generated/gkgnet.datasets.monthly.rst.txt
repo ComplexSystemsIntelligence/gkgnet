@@ -1,0 +1,12 @@
+﻿gkgnet.datasets.monthly
+=======================
+
+.. currentmodule:: gkgnet.datasets
+
+.. autofunction:: monthly
+
+.. include:: gkgnet.datasets.monthly.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

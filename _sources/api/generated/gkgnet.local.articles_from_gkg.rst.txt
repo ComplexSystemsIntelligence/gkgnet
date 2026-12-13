@@ -1,0 +1,12 @@
+﻿gkgnet.local.articles\_from\_gkg
+================================
+
+.. currentmodule:: gkgnet.local
+
+.. autofunction:: articles_from_gkg
+
+.. include:: gkgnet.local.articles_from_gkg.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

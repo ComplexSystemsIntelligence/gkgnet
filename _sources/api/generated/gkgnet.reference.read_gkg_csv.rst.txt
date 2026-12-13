@@ -1,0 +1,12 @@
+﻿gkgnet.reference.read\_gkg\_csv
+===============================
+
+.. currentmodule:: gkgnet.reference
+
+.. autofunction:: read_gkg_csv
+
+.. include:: gkgnet.reference.read_gkg_csv.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

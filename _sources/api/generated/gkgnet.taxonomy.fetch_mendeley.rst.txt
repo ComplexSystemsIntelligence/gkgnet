@@ -1,0 +1,12 @@
+﻿gkgnet.taxonomy.fetch\_mendeley
+===============================
+
+.. currentmodule:: gkgnet.taxonomy
+
+.. autofunction:: fetch_mendeley
+
+.. include:: gkgnet.taxonomy.fetch_mendeley.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

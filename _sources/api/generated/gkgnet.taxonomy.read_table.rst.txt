@@ -1,0 +1,12 @@
+﻿gkgnet.taxonomy.read\_table
+===========================
+
+.. currentmodule:: gkgnet.taxonomy
+
+.. autofunction:: read_table
+
+.. include:: gkgnet.taxonomy.read_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_induced\_share
+===============================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_induced_share
+
+.. include:: gkgnet.viz.plot_induced_share.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

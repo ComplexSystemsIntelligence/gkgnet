@@ -1,0 +1,12 @@
+﻿gkgnet.geo.fips\_iso\_conflicts
+===============================
+
+.. currentmodule:: gkgnet.geo
+
+.. autofunction:: fips_iso_conflicts
+
+.. include:: gkgnet.geo.fips_iso_conflicts.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

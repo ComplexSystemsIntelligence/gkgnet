@@ -1,0 +1,12 @@
+﻿gkgnet.datasets.sdg\_sets
+=========================
+
+.. currentmodule:: gkgnet.datasets
+
+.. autofunction:: sdg_sets
+
+.. include:: gkgnet.datasets.sdg_sets.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

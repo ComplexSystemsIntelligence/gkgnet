@@ -1,0 +1,2206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>A API reference · Networks of News Attention in Python</title>
+<meta name="description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor, Gergely Honti, Viktor Sebestyén" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/gkgnet/book/a-api-reference.html" />
+<meta property="og:title" content="A API reference · Networks of News Attention in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/gkgnet/book/a-api-reference.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/gkgnet/book/cover.png" />
+<meta property="og:description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Networks of News Attention in Python</b><small>Monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph. The gkgnet toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../gkgnet-book.pdf'>PDF</a><a href='../gkgnet-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-news-attention-as-a-sustainability.html'><span class='num'>1</span>News attention as a sustainability signal</a></li><li><a href='02-the-global-knowledge-graph-on.html'><span class='num'>2</span>The Global Knowledge Graph on BigQuery</a></li><li><a href='03-lenses-from-thousands-of-themes.html'><span class='num'>3</span>Lenses: from thousands of themes to a few goals</a></li><li><a href='04-where-the-news-is-about.html'><span class='num'>4</span>Where the news is about: locations and regions</a></li><li><a href='05-the-pipeline-one-scan-compact.html'><span class='num'>5</span>The pipeline: one scan, compact tables, verified aggregates</a></li><li><a href='06-attention-over-time.html'><span class='num'>6</span>Attention over time</a></li><li><a href='07-interlinkages-between-the-goals.html'><span class='num'>7</span>Interlinkages between the goals</a></li><li><a href='08-countries-and-layers.html'><span class='num'>8</span>Countries and layers</a></li><li><a href='09-beyond-pairs-goal-combinations-as.html'><span class='num'>9</span>Beyond pairs: goal combinations as hypergraphs</a></li><li><a href='10-topic-networks-and-taxonomy-implied.html'><span class='num'>10</span>Topic networks and taxonomy-implied edges</a></li><li><a href='11-validity-reproduction-and-limits.html'><span class='num'>11</span>Validity, reproduction and limits</a></li><li class='current'><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="api-reference"><span class="titlemark">Appendix A</span><br/> <a id="x14-64000A"></a>API reference</h2>
+<!-- l. 3 --><p class="noindent">This appendix lists every public class, function and constant of <span class="ec-lmtt-10x-x-109">gkgnet</span>, module
+by module, with the first sentence of its docstring. The lists are generated from
+the <span class="ec-lmtt-10x-x-109">__all__ </span>attribute of each module by <span class="ec-lmtt-10x-x-109">book/build_api_appendix.py</span>, so they
+are complete by construction; the full signatures and parameters are in the online
+documentation and in the docstrings (<span class="ec-lmtt-10x-x-109">help(gkgnet.interlink.pair_table)</span>).
+Analyses take the tidy tables of <span class="ec-lmtt-10x-x-109">gkgnet.datasets </span>or the long-format output of
+an own extraction (table <a href="05-the-pipeline-one-scan-compact.html#the-seven-kinds-of-longformat-output">5.1</a>) and return pandas objects; every function of
+<span class="ec-lmtt-10x-x-109">gkgnet.viz </span>returns its matplotlib Axes.
+   
+</p>
+<h3 class="sectionHead" id="gkgnet"><span class="titlemark"><span class="ec-lmr-9">A.1   </span></span> <a id="x14-65000A.1"></a><span class="ec-lmtt-9">gkgnet</span><span class="ec-lmr-9">: Core objects</span></h3>
+<!-- l. 9 --><p class="noindent">
+<a id="x14-65001r1"></a></p>
+<!-- l. 10 --><div class="longtable"> <table class="longtable" id="TBL-10"><colgroup id="TBL-10-1g"><col id="TBL-10-1"/><col id="TBL-10-2"/><col id="TBL-10-3"/></colgroup>
+<tr id="TBL-10-1-"><td class="td01" colspan="3" id="TBL-10-1-1" style="text-align:left;"></td></tr><tr id="TBL-10-2-"><td class="td01" id="TBL-10-2-1" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-10-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-10-2-3" style="text-align:left;">
+<!-- l. 10 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-10-3-"><td class="td01" colspan="3" id="TBL-10-3-1" style="text-align:left;"></td></tr><tr id="TBL-10-5-"><td class="td01" id="TBL-10-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-10-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-10-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-10-14-"><td class="td01" id="TBL-10-14-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-9">Lens</span> </p></td><td class="td11" id="TBL-10-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-10-14-3" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmr-9">A
+  theme
+  -&gt;
+  group
+  mapping</span> </p></td>
+</tr><tr id="TBL-10-15-"><td class="td01" id="TBL-10-15-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmtt-9">sdg_lens</span> </p></td><td class="td11" id="TBL-10-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-15-3" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmr-9">The
+  17-goal
+  SDG
+  lens
+  over
+  World
+  Bank
+  topics</span> </p></td>
+</tr><tr id="TBL-10-16-"><td class="td01" id="TBL-10-16-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmtt-9">custom_lens</span> </p></td><td class="td11" id="TBL-10-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-10-16-3" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-9">Build
+  a
+  lens
+  from
+  {group_label:
+  [codes...]}</span> </p></td>
+</tr>
+<tr id="TBL-10-11-"><td class="td01" colspan="3" id="TBL-10-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetlens"><span class="titlemark"><span class="ec-lmr-9">A.2   </span></span> <a id="x14-66000A.2"></a><span class="ec-lmtt-9">gkgnet.lens</span><span class="ec-lmr-9">: Lenses</span></h3>
+<!-- l. 19 --><p class="noindent">
+<a id="x14-66001r2"></a></p>
+<!-- l. 20 --><div class="longtable"> <table class="longtable" id="TBL-11"><colgroup id="TBL-11-1g"><col id="TBL-11-1"/><col id="TBL-11-2"/><col id="TBL-11-3"/></colgroup>
+<tr id="TBL-11-1-"><td class="td01" colspan="3" id="TBL-11-1-1" style="text-align:left;"></td></tr><tr id="TBL-11-2-"><td class="td01" id="TBL-11-2-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-11-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-11-2-3" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-11-3-"><td class="td01" colspan="3" id="TBL-11-3-1" style="text-align:left;"></td></tr><tr id="TBL-11-5-"><td class="td01" id="TBL-11-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-11-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-11-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-11-14-"><td class="td01" id="TBL-11-14-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmtt-9">Lens</span> </p></td><td class="td11" id="TBL-11-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class       </span></td><td class="td10" id="TBL-11-14-3" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmr-9">A
+  theme
+  -&gt;
+  group
+  mapping</span> </p></td>
+</tr><tr id="TBL-11-15-"><td class="td01" id="TBL-11-15-1" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmtt-9">sdg_lens</span> </p></td><td class="td11" id="TBL-11-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-15-3" style="text-align:left;">
+<!-- l. 24 --><p class="noindent"><span class="ec-lmr-9">The
+  17-goal
+  SDG
+  lens
+  over
+  World
+  Bank
+  topics</span> </p></td>
+</tr><tr id="TBL-11-16-"><td class="td01" id="TBL-11-16-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-9">custom_lens</span> </p></td><td class="td11" id="TBL-11-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-16-3" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmr-9">Build
+  a
+  lens
+  from
+  {group_label:
+  [codes...]}</span> </p></td>
+</tr><tr id="TBL-11-17-"><td class="td01" id="TBL-11-17-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-9">wb_sdg_mapping</span> </p></td><td class="td11" id="TBL-11-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-11-17-3" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-9">The
+  expert
+  World
+  Bank
+  -&gt;
+  SDG
+  mapping
+  (Honti
+  et
+  al.
+  2021,
+  CC
+  BY
+  4.0),
+  duplicates
+  removed</span> </p></td>
+</tr><tr id="TBL-11-18-"><td class="td01" id="TBL-11-18-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-9">SDG_NAMES</span> </p></td><td class="td11" id="TBL-11-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-11-18-3" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-9">Short
+  English
+  names
+  of
+  the
+  17
+  goals</span> </p></td>
+</tr><tr id="TBL-11-19-"><td class="td01" id="TBL-11-19-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-9">SDG_COLORS</span> </p></td><td class="td11" id="TBL-11-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-11-19-3" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-9">Official
+  colours
+  of
+  the
+  17
+  goals</span> </p></td>
+</tr><tr id="TBL-11-20-"><td class="td01" id="TBL-11-20-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-9">SDG_LINE_COLORS</span> </p></td><td class="td11" id="TBL-11-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-11-20-3" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-9">Darker
+  variants
+  of
+  four
+  goal
+  colours
+  for
+  thin
+  lines</span> </p></td>
+</tr><tr id="TBL-11-21-"><td class="td01" id="TBL-11-21-1" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmtt-9">MAX_GROUPS</span> </p></td><td class="td11" id="TBL-11-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-11-21-3" style="text-align:left;">
+<!-- l. 30 --><p class="noindent"><span class="ec-lmr-9">Maximal
+  number
+  of
+  groups
+  of
+  a
+  lens
+  (62)</span> </p></td>
+</tr>
+<tr id="TBL-11-11-"><td class="td01" colspan="3" id="TBL-11-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetsql"><span class="titlemark"><span class="ec-lmr-9">A.3   </span></span> <a id="x14-67000A.3"></a><span class="ec-lmtt-9">gkgnet.sql</span><span class="ec-lmr-9">: SQL builders</span></h3>
+<!-- l. 34 --><p class="noindent">
+<a id="x14-67001r3"></a></p>
+<!-- l. 35 --><div class="longtable"> <table class="longtable" id="TBL-12"><colgroup id="TBL-12-1g"><col id="TBL-12-1"/><col id="TBL-12-2"/><col id="TBL-12-3"/></colgroup>
+<tr id="TBL-12-1-"><td class="td01" colspan="3" id="TBL-12-1-1" style="text-align:left;"></td></tr><tr id="TBL-12-2-"><td class="td01" id="TBL-12-2-1" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-12-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-12-2-3" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-12-3-"><td class="td01" colspan="3" id="TBL-12-3-1" style="text-align:left;"></td></tr><tr id="TBL-12-5-"><td class="td01" id="TBL-12-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-12-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-12-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-12-14-"><td class="td01" id="TBL-12-14-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmtt-9">GKG_TABLE</span> </p></td><td class="td11" id="TBL-12-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-12-14-3" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-9">Identifier
+  of
+  the
+  public
+  GKG
+  table
+  on
+  BigQuery</span> </p></td>
+</tr><tr id="TBL-12-15-"><td class="td01" id="TBL-12-15-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmtt-9">KINDS</span> </p></td><td class="td11" id="TBL-12-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-12-15-3" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-9">Kinds
+  of
+  the
+  long-format
+  output
+  and
+  their
+  content</span> </p></td>
+</tr><tr id="TBL-12-16-"><td class="td01" id="TBL-12-16-1" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmtt-9">DEFAULT_THRESHOLDS</span> </p></td><td class="td11" id="TBL-12-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-12-16-3" style="text-align:left;">
+<!-- l. 40 --><p class="noindent"><span class="ec-lmr-9">Default
+  minimum
+  counts
+  of
+  the
+  aggregation</span> </p></td>
+</tr><tr id="TBL-12-17-"><td class="td01" id="TBL-12-17-1" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmtt-9">lens_extract_sql</span> </p></td><td class="td11" id="TBL-12-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-17-3" style="text-align:left;">
+<!-- l. 41 --><p class="noindent"><span class="ec-lmr-9">One
+  scan
+  of
+  the
+  public
+  GKG
+  -&gt;
+  compact
+  lens
+  table
+  d,
+  tone,
+  k,
+  cs,
+  sm,
+  uu</span> </p></td>
+</tr><tr id="TBL-12-18-"><td class="td01" id="TBL-12-18-1" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmtt-9">lens_materialize_sql</span> </p></td><td class="td11" id="TBL-12-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-18-3" style="text-align:left;">
+<!-- l. 42 --><p class="noindent"><span class="ec-lmr-9">CREATE
+  OR
+  REPLACE
+  TABLE
+  dest
+  CLUSTER
+  BY
+  d
+  AS
+  +
+  lens_extract_sql</span> </p></td>
+</tr><tr id="TBL-12-19-"><td class="td01" id="TBL-12-19-1" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmtt-9">lens_aggregate_sql</span> </p></td><td class="td11" id="TBL-12-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-19-3" style="text-align:left;">
+<!-- l. 43 --><p class="noindent"><span class="ec-lmr-9">Long-format
+  aggregates
+  kind,
+  p,
+  a,
+  b,
+  c,
+  n,
+  m,
+  x
+  from
+  a
+  compact
+  lens
+  table</span> </p></td>
+</tr><tr id="TBL-12-20-"><td class="td01" id="TBL-12-20-1" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmtt-9">partition_filter</span> </p></td><td class="td11" id="TBL-12-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-20-3" style="text-align:left;">
+<!-- l. 44 --><p class="noindent"><span class="ec-lmr-9">Partition-pruning
+  predicate
+  on
+  _PARTITIONTIME</span> </p></td>
+</tr><tr id="TBL-12-21-"><td class="td01" id="TBL-12-21-1" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmtt-9">sample_days</span> </p></td><td class="td11" id="TBL-12-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-21-3" style="text-align:left;">
+<!-- l. 45 --><p class="noindent"><span class="ec-lmr-9">Systematic
+  sample
+  of
+  days
+  (e.g.
+  one
+  day
+  per
+  ~month)
+  for
+  cheap
+  pilot
+  estimates</span> </p></td>
+</tr><tr id="TBL-12-22-"><td class="td01" id="TBL-12-22-1" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmtt-9">slim_select</span> </p></td><td class="td11" id="TBL-12-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-22-3" style="text-align:left;">
+<!-- l. 46 --><p class="noindent"><span class="ec-lmr-9">Article-level
+  slim
+  extraction</span> </p></td>
+</tr><tr id="TBL-12-23-"><td class="td01" id="TBL-12-23-1" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmtt-9">materialize_sql</span> </p></td><td class="td11" id="TBL-12-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-23-3" style="text-align:left;">
+<!-- l. 47 --><p class="noindent"><span class="ec-lmr-9">CREATE
+  OR
+  REPLACE
+  TABLE
+  wrapper</span> </p></td>
+</tr><tr id="TBL-12-24-"><td class="td01" id="TBL-12-24-1" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmtt-9">country_topic_sql</span> </p></td><td class="td11" id="TBL-12-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-24-3" style="text-align:left;">
+<!-- l. 48 --><p class="noindent"><span class="ec-lmr-9">Per
+  country
+  x
+  topic
+  statistics
+  (cf</span> </p></td>
+</tr><tr id="TBL-12-25-"><td class="td01" id="TBL-12-25-1" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmtt-9">country_group_sql</span> </p></td><td class="td11" id="TBL-12-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-25-3" style="text-align:left;">
+<!-- l. 49 --><p class="noindent"><span class="ec-lmr-9">Per
+  country
+  x
+  topic
+  </span><span class="ec-lmri-9">group
+  </span><span class="ec-lmr-9">(e.g.
+  SDG)
+  statistics;
+  an
+  article
+  counts
+  once
+  per
+  group</span> </p></td>
+</tr><tr id="TBL-12-26-"><td class="td01" id="TBL-12-26-1" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmtt-9">country_network_sql</span> </p></td><td class="td11" id="TBL-12-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-26-3" style="text-align:left;">
+<!-- l. 50 --><p class="noindent"><span class="ec-lmr-9">Country
+  co-occurrence
+  network
+  (undirected,
+  Source
+  &lt;
+  Target)
+  of
+  articles
+  on
+  topics</span> </p></td>
+</tr><tr id="TBL-12-27-"><td class="td01" id="TBL-12-27-1" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmtt-9">topic_network_sql</span> </p></td><td class="td11" id="TBL-12-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-27-3" style="text-align:left;">
+<!-- l. 51 --><p class="noindent"><span class="ec-lmr-9">Topic
+  co-occurrence
+  network
+  with
+  node
+  totals
+  (SOURCE_TOTAL,
+  TARGET_TOTAL,
+  N_DOCS)</span> </p></td>
+</tr><tr id="TBL-12-28-"><td class="td01" id="TBL-12-28-1" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmtt-9">daily_series_sql</span> </p></td><td class="td11" id="TBL-12-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-28-3" style="text-align:left;">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmr-9">Daily
+  article
+  counts
+  and
+  mean
+  tone
+  (per
+  country),
+  the
+  basis
+  of
+  monitoring
+  dashboards</span> </p></td>
+</tr><tr id="TBL-12-29-"><td class="td01" id="TBL-12-29-1" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmtt-9">variants_summary_sql</span> </p></td><td class="td11" id="TBL-12-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-12-29-3" style="text-align:left;">
+<!-- l. 53 --><p class="noindent"><span class="ec-lmr-9">Compare
+  location-type
+  variants
+  in
+  one
+  scan
+  of
+  the
+  slim
+  table
+  (pilot
+  query
+  D1)</span> </p></td>
+</tr>
+<tr id="TBL-12-11-"><td class="td01" colspan="3" id="TBL-12-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetbq"><span class="titlemark"><span class="ec-lmr-9">A.4   </span></span> <a id="x14-68000A.4"></a><span class="ec-lmtt-9">gkgnet.bq</span><span class="ec-lmr-9">: BigQuery session</span></h3>
+<!-- l. 57 --><p class="noindent">
+<a id="x14-68001r4"></a></p>
+<!-- l. 58 --><div class="longtable"> <table class="longtable" id="TBL-13"><colgroup id="TBL-13-1g"><col id="TBL-13-1"/><col id="TBL-13-2"/><col id="TBL-13-3"/></colgroup>
+<tr id="TBL-13-1-"><td class="td01" colspan="3" id="TBL-13-1-1" style="text-align:left;"></td></tr><tr id="TBL-13-2-"><td class="td01" id="TBL-13-2-1" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-13-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-13-2-3" style="text-align:left;">
+<!-- l. 58 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-13-3-"><td class="td01" colspan="3" id="TBL-13-3-1" style="text-align:left;"></td></tr><tr id="TBL-13-5-"><td class="td01" id="TBL-13-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-13-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-13-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-13-14-"><td class="td01" id="TBL-13-14-1" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmtt-9">GKGSession</span> </p></td><td class="td11" id="TBL-13-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class  </span></td><td class="td10" id="TBL-13-14-3" style="text-align:left;">
+<!-- l. 61 --><p class="noindent"><span class="ec-lmr-9">Cost-guarded
+  BigQuery
+  session</span> </p></td>
+</tr><tr id="TBL-13-15-"><td class="td01" id="TBL-13-15-1" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmtt-9">BudgetExceeded</span> </p></td><td class="td11" id="TBL-13-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">class  </span></td><td class="td10" id="TBL-13-15-3" style="text-align:left;">
+<!-- l. 62 --><p class="noindent"><span class="ec-lmr-9">Raised
+  when
+  a
+  dry-run
+  estimate
+  exceeds
+  the
+  configured
+  byte
+  cap</span> </p></td>
+</tr>
+<tr id="TBL-13-11-"><td class="td01" colspan="3" id="TBL-13-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetcosts"><span class="titlemark"><span class="ec-lmr-9">A.5   </span></span> <a id="x14-69000A.5"></a><span class="ec-lmtt-9">gkgnet.costs</span><span class="ec-lmr-9">: Cost model</span></h3>
+<!-- l. 66 --><p class="noindent">
+<a id="x14-69001r5"></a></p>
+<!-- l. 67 --><div class="longtable"> <table class="longtable" id="TBL-14"><colgroup id="TBL-14-1g"><col id="TBL-14-1"/><col id="TBL-14-2"/><col id="TBL-14-3"/></colgroup>
+<tr id="TBL-14-1-"><td class="td01" colspan="3" id="TBL-14-1-1" style="text-align:left;"></td></tr><tr id="TBL-14-2-"><td class="td01" id="TBL-14-2-1" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-14-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-14-2-3" style="text-align:left;">
+<!-- l. 67 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-14-3-"><td class="td01" colspan="3" id="TBL-14-3-1" style="text-align:left;"></td></tr><tr id="TBL-14-5-"><td class="td01" id="TBL-14-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-14-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-14-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-14-14-"><td class="td01" id="TBL-14-14-1" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmtt-9">estimate_gb</span> </p></td><td class="td11" id="TBL-14-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-14-3" style="text-align:left;">
+<!-- l. 70 --><p class="noindent"><span class="ec-lmr-9">Rough
+  estimate
+  by
+  pro-rating
+  2019
+  per-column
+  volumes;
+  use
+  GKGSession.dry_run
+  for
+  exact</span> </p></td>
+</tr><tr id="TBL-14-15-"><td class="td01" id="TBL-14-15-1" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmtt-9">usd</span> </p></td><td class="td11" id="TBL-14-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-15-3" style="text-align:left;">
+<!-- l. 71 --><p class="noindent"><span class="ec-lmr-9">On-demand
+  price
+  in
+  USD
+  of
+  scanning
+  gb
+  gigabytes,
+  after
+  free_tib_left
+  TiB
+  of
+  free
+  tier</span> </p></td>
+</tr><tr id="TBL-14-16-"><td class="td01" id="TBL-14-16-1" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmtt-9">scenario_table</span> </p></td><td class="td11" id="TBL-14-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-14-16-3" style="text-align:left;">
+<!-- l. 72 --><p class="noindent"><span class="ec-lmr-9">Bytes
+  processed
+  for
+  one
+  full
+  year
+  (2019
+  volumes)
+  under
+  three
+  designs</span> </p></td>
+</tr><tr id="TBL-14-17-"><td class="td01" id="TBL-14-17-1" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmtt-9">COLUMN_GB_2019</span> </p></td><td class="td11" id="TBL-14-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-14-17-3" style="text-align:left;">
+<!-- l. 73 --><p class="noindent"><span class="ec-lmr-9">Measured
+  bytes
+  per
+  GKG
+  column
+  for
+  2019</span> </p></td>
+</tr><tr id="TBL-14-18-"><td class="td01" id="TBL-14-18-1" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmtt-9">SLIM_GB</span> </p></td><td class="td11" id="TBL-14-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-14-18-3" style="text-align:left;">
+<!-- l. 74 --><p class="noindent"><span class="ec-lmr-9">Measured
+  bytes
+  of
+  the
+  slim
+  column
+  set
+  for
+  some
+  periods</span> </p></td>
+</tr><tr id="TBL-14-19-"><td class="td01" id="TBL-14-19-1" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmtt-9">SLIM_COLUMNS</span> </p></td><td class="td11" id="TBL-14-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-14-19-3" style="text-align:left;">
+<!-- l. 75 --><p class="noindent"><span class="ec-lmr-9">Columns
+  of
+  the
+  slim
+  extraction</span> </p></td>
+</tr><tr id="TBL-14-20-"><td class="td01" id="TBL-14-20-1" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmtt-9">MENDELEY_COLUMNS</span> </p></td><td class="td11" id="TBL-14-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-14-20-3" style="text-align:left;">
+<!-- l. 76 --><p class="noindent"><span class="ec-lmr-9">Columns
+  read
+  by
+  the
+  2021
+  scripts</span> </p></td>
+</tr><tr id="TBL-14-21-"><td class="td01" id="TBL-14-21-1" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmtt-9">USD_PER_TIB</span> </p></td><td class="td11" id="TBL-14-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-14-21-3" style="text-align:left;">
+<!-- l. 77 --><p class="noindent"><span class="ec-lmr-9">On-demand
+  price
+  per
+  TiB</span> </p></td>
+</tr><tr id="TBL-14-22-"><td class="td01" id="TBL-14-22-1" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmtt-9">FREE_TIB_PER_MONTH</span> </p></td><td class="td11" id="TBL-14-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-14-22-3" style="text-align:left;">
+<!-- l. 78 --><p class="noindent"><span class="ec-lmr-9">Free
+  tier
+  per
+  month</span> </p></td>
+</tr><tr id="TBL-14-23-"><td class="td01" id="TBL-14-23-1" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmtt-9">ANALYSIS_GB_PER_12_DAYS</span> </p></td><td class="td11" id="TBL-14-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-14-23-3" style="text-align:left;">
+<!-- l. 79 --><p class="noindent"><span class="ec-lmr-9">Measured
+  bytes
+  of
+  one
+  analysis
+  on
+  a
+  12-day
+  slim
+  table</span> </p></td>
+</tr><tr id="TBL-14-24-"><td class="td01" id="TBL-14-24-1" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmtt-9">SLIM_TABLE_GB_PER_12_DAYS</span> </p></td><td class="td11" id="TBL-14-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-14-24-3" style="text-align:left;">
+<!-- l. 80 --><p class="noindent"><span class="ec-lmr-9">Measured
+  size
+  of
+  a
+  12-day
+  slim
+  table</span> </p></td>
+</tr>
+<tr id="TBL-14-11-"><td class="td01" colspan="3" id="TBL-14-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetlocal"><span class="titlemark"><span class="ec-lmr-9">A.6   </span></span> <a id="x14-70000A.6"></a><span class="ec-lmtt-9">gkgnet.local</span><span class="ec-lmr-9">: pandas twin</span></h3>
+<!-- l. 84 --><p class="noindent">
+<a id="x14-70001r6"></a></p>
+<!-- l. 85 --><div class="longtable"> <table class="longtable" id="TBL-15"><colgroup id="TBL-15-1g"><col id="TBL-15-1"/><col id="TBL-15-2"/><col id="TBL-15-3"/></colgroup>
+<tr id="TBL-15-1-"><td class="td01" colspan="3" id="TBL-15-1-1" style="text-align:left;"></td></tr><tr id="TBL-15-2-"><td class="td01" id="TBL-15-2-1" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-15-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-15-2-3" style="text-align:left;">
+<!-- l. 85 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-15-3-"><td class="td01" colspan="3" id="TBL-15-3-1" style="text-align:left;"></td></tr><tr id="TBL-15-5-"><td class="td01" id="TBL-15-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-15-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-15-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-15-14-"><td class="td01" id="TBL-15-14-1" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmtt-9">articles_from_gkg</span> </p></td><td class="td11" id="TBL-15-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-15-14-3" style="text-align:left;">
+<!-- l. 88 --><p class="noindent"><span class="ec-lmr-9">Article
+  frame
+  from
+  raw
+  GKG
+  2.1
+  records
+  (columns
+  DATE,
+  Themes
+  or
+  V2Themes,
+  Locations,
+  V2Tone)</span> </p></td>
+</tr><tr id="TBL-15-15-"><td class="td01" id="TBL-15-15-1" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmtt-9">annotate</span> </p></td><td class="td11" id="TBL-15-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-15-15-3" style="text-align:left;">
+<!-- l. 89 --><p class="noindent"><span class="ec-lmr-9">Add
+  k
+  (lens
+  codes
+  only),
+  sm
+  and
+  uu;
+  optionally
+  drop
+  articles
+  outside
+  the
+  lens</span> </p></td>
+</tr><tr id="TBL-15-16-"><td class="td01" id="TBL-15-16-1" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmtt-9">aggregate</span> </p></td><td class="td11" id="TBL-15-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-15-16-3" style="text-align:left;">
+<!-- l. 90 --><p class="noindent"><span class="ec-lmr-9">All
+  long-format
+  aggregates
+  (see
+  KINDS)
+  from
+  an
+  annotated
+  article
+  frame</span> </p></td>
+</tr><tr id="TBL-15-17-"><td class="td01" id="TBL-15-17-1" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmtt-9">LONG_COLUMNS</span> </p></td><td class="td11" id="TBL-15-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-15-17-3" style="text-align:left;">
+<!-- l. 91 --><p class="noindent"><span class="ec-lmr-9">Columns
+  of
+  the
+  long-format
+  tables</span> </p></td>
+</tr>
+<tr id="TBL-15-11-"><td class="td01" colspan="3" id="TBL-15-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetdatasets"><span class="titlemark"><span class="ec-lmr-9">A.7   </span></span> <a id="x14-71000A.7"></a><span class="ec-lmtt-9">gkgnet.datasets</span><span class="ec-lmr-9">: Data sets</span></h3>
+<!-- l. 95 --><p class="noindent">
+<a id="x14-71001r7"></a></p>
+<!-- l. 96 --><div class="longtable"> <table class="longtable" id="TBL-16"><colgroup id="TBL-16-1g"><col id="TBL-16-1"/><col id="TBL-16-2"/><col id="TBL-16-3"/></colgroup>
+<tr id="TBL-16-1-"><td class="td01" colspan="3" id="TBL-16-1-1" style="text-align:left;"></td></tr><tr id="TBL-16-2-"><td class="td01" id="TBL-16-2-1" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-16-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-16-2-3" style="text-align:left;">
+<!-- l. 96 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-16-3-"><td class="td01" colspan="3" id="TBL-16-3-1" style="text-align:left;"></td></tr><tr id="TBL-16-5-"><td class="td01" id="TBL-16-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-16-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-16-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-16-14-"><td class="td01" id="TBL-16-14-1" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmtt-9">monthly</span> </p></td><td class="td11" id="TBL-16-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-14-3" style="text-align:left;">
+<!-- l. 99 --><p class="noindent"><span class="ec-lmr-9">Columns:
+  month,
+  unit,
+  is_region,
+  sdg,
+  n,
+  tone,
+  n_neg</span> </p></td>
+</tr><tr id="TBL-16-15-"><td class="td01" id="TBL-16-15-1" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmtt-9">daily</span> </p></td><td class="td11" id="TBL-16-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-15-3" style="text-align:left;">
+<!-- l. 100 --><p class="noindent"><span class="ec-lmr-9">Columns:
+  date,
+  region,
+  sdg,
+  n,
+  tone,
+  n_neg
+  (sdg
+  =
+  0:
+  any
+  SDG)</span> </p></td>
+</tr><tr id="TBL-16-16-"><td class="td01" id="TBL-16-16-1" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmtt-9">sdg_sets</span> </p></td><td class="td11" id="TBL-16-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-16-3" style="text-align:left;">
+<!-- l. 101 --><p class="noindent"><span class="ec-lmr-9">Columns:
+  region,
+  mask,
+  sdgs,
+  size,
+  n,
+  tone,
+  n_neg
+  (sets
+  with
+  &gt;=
+  1000
+  articles
+  worldwide,
+  &gt;=
+  100
+  in
+  the
+  regions)</span> </p></td>
+</tr><tr id="TBL-16-17-"><td class="td01" id="TBL-16-17-1" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmtt-9">sdg_pairs</span> </p></td><td class="td11" id="TBL-16-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-17-3" style="text-align:left;">
+<!-- l. 102 --><p class="noindent"><span class="ec-lmr-9">Columns:
+  month,
+  region,
+  sdg_a,
+  sdg_b,
+  n,
+  n_supported,
+  tone</span> </p></td>
+</tr><tr id="TBL-16-18-"><td class="td01" id="TBL-16-18-1" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmtt-9">topic_nodes</span> </p></td><td class="td11" id="TBL-16-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-18-3" style="text-align:left;">
+<!-- l. 103 --><p class="noindent"><span class="ec-lmr-9">Columns:
+  code,
+  name,
+  sdgs,
+  n,
+  tone,
+  n_neg
+  for
+  every
+  World
+  Bank
+  topic
+  of
+  the
+  lens</span> </p></td>
+</tr><tr id="TBL-16-19-"><td class="td01" id="TBL-16-19-1" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmtt-9">topic_edges</span> </p></td><td class="td11" id="TBL-16-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-19-3" style="text-align:left;">
+<!-- l. 104 --><p class="noindent"><span class="ec-lmr-9">Columns:
+  source,
+  target,
+  n,
+  tone,
+  n_neg
+  (World
+  Bank
+  topics
+  of
+  SDGs
+  2,
+  3,
+  6,
+  7,
+  10,
+  13;
+  edges
+  with
+  &gt;=
+  2000
+  articles)</span> </p></td>
+</tr><tr id="TBL-16-20-"><td class="td01" id="TBL-16-20-1" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmtt-9">country_edges</span> </p></td><td class="td11" id="TBL-16-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-20-3" style="text-align:left;">
+<!-- l. 105 --><p class="noindent"><span class="ec-lmr-9">Columns:
+  source,
+  target,
+  sdg,
+  n,
+  tone,
+  n_neg</span> </p></td>
+</tr><tr id="TBL-16-21-"><td class="td01" id="TBL-16-21-1" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmtt-9">articles</span> </p></td><td class="td11" id="TBL-16-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-21-3" style="text-align:left;">
+<!-- l. 106 --><p class="noindent"><span class="ec-lmr-9">Article-level
+  sample
+  (2026-11-25):
+  d,
+  tone,
+  k,
+  cs
+  (+
+  sm,
+  uu
+  with
+  annotate)</span> </p></td>
+</tr><tr id="TBL-16-22-"><td class="td01" id="TBL-16-22-1" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmtt-9">sample_reference</span> </p></td><td class="td11" id="TBL-16-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-22-3" style="text-align:left;">
+<!-- l. 107 --><p class="noindent"><span class="ec-lmr-9">BigQuery
+  aggregates
+  of
+  articles
+  (all
+  thresholds
+  =
+  1),
+  for
+  equivalence
+  tests</span> </p></td>
+</tr><tr id="TBL-16-23-"><td class="td01" id="TBL-16-23-1" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmtt-9">reproduction_2019</span> </p></td><td class="td11" id="TBL-16-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-23-3" style="text-align:left;">
+<!-- l. 108 --><p class="noindent"><span class="ec-lmr-9">Published
+  2019
+  country
+  totals
+  of
+  the
+  2021
+  package
+  next
+  to
+  a
+  12-day
+  re-extraction</span> </p></td>
+</tr><tr id="TBL-16-24-"><td class="td01" id="TBL-16-24-1" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmtt-9">long_table</span> </p></td><td class="td11" id="TBL-16-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-24-3" style="text-align:left;">
+<!-- l. 109 --><p class="noindent"><span class="ec-lmr-9">The
+  raw
+  long-format
+  tables
+  (kind,
+  p,
+  a,
+  b,
+  c,
+  n,
+  m,
+  x)
+  as
+  exported
+  from
+  BigQuery</span> </p></td>
+</tr><tr id="TBL-16-25-"><td class="td01" id="TBL-16-25-1" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmtt-9">manifest</span> </p></td><td class="td11" id="TBL-16-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-25-3" style="text-align:left;">
+<!-- l. 110 --><p class="noindent"><span class="ec-lmr-9">Provenance
+  of
+  the
+  bundled
+  data:
+  window,
+  executed
+  SQL,
+  row
+  counts,
+  checksums,
+  scan
+  costs,
+  validation</span> </p></td>
+</tr><tr id="TBL-16-26-"><td class="td01" id="TBL-16-26-1" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmtt-9">sdg_label</span> </p></td><td class="td11" id="TBL-16-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-16-26-3" style="text-align:left;">
+<!-- l. 111 --><p class="noindent"><span class="ec-lmr-9">"SDG
+  6
+  Clean
+  water
+  and
+  sanitation"
+  (or
+  "SDG
+  6"
+  with
+  short=True)</span> </p></td>
+</tr><tr id="TBL-16-27-"><td class="td01" id="TBL-16-27-1" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmtt-9">REGIONS</span> </p></td><td class="td11" id="TBL-16-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-16-27-3" style="text-align:left;">
+<!-- l. 112 --><p class="noindent"><span class="ec-lmr-9">Regions
+  of
+  the
+  bundled
+  data</span> </p></td>
+</tr>
+<tr id="TBL-16-11-"><td class="td01" colspan="3" id="TBL-16-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnettimeseries"><span class="titlemark"><span class="ec-lmr-9">A.8   </span></span> <a id="x14-72000A.8"></a><span class="ec-lmtt-9">gkgnet.timeseries</span><span class="ec-lmr-9">: Attention over time</span></h3>
+<!-- l. 116 --><p class="noindent">
+<a id="x14-72001r8"></a></p>
+<!-- l. 117 --><div class="longtable"> <table class="longtable" id="TBL-17"><colgroup id="TBL-17-1g"><col id="TBL-17-1"/><col id="TBL-17-2"/><col id="TBL-17-3"/></colgroup>
+<tr id="TBL-17-1-"><td class="td01" colspan="3" id="TBL-17-1-1" style="text-align:left;"></td></tr><tr id="TBL-17-2-"><td class="td01" id="TBL-17-2-1" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-17-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-17-2-3" style="text-align:left;">
+<!-- l. 117 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-17-3-"><td class="td01" colspan="3" id="TBL-17-3-1" style="text-align:left;"></td></tr><tr id="TBL-17-5-"><td class="td01" id="TBL-17-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-17-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-17-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-17-14-"><td class="td01" id="TBL-17-14-1" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmtt-9">shares</span> </p></td><td class="td11" id="TBL-17-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-14-3" style="text-align:left;">
+<!-- l. 120 --><p class="noindent"><span class="ec-lmr-9">Date
+  x
+  group
+  table
+  of
+  the
+  share
+  of
+  lens
+  articles
+  that
+  mention
+  each
+  group</span> </p></td>
+</tr><tr id="TBL-17-15-"><td class="td01" id="TBL-17-15-1" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmtt-9">weekday_profile</span> </p></td><td class="td11" id="TBL-17-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-15-3" style="text-align:left;">
+<!-- l. 121 --><p class="noindent"><span class="ec-lmr-9">Mean
+  weekday
+  profile
+  of
+  a
+  daily
+  series,
+  normalised
+  to
+  mean
+  1
+  (Monday
+  =
+  0)</span> </p></td>
+</tr><tr id="TBL-17-16-"><td class="td01" id="TBL-17-16-1" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmtt-9">weekday_adjust</span> </p></td><td class="td11" id="TBL-17-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-16-3" style="text-align:left;">
+<!-- l. 122 --><p class="noindent"><span class="ec-lmr-9">Divide
+  by
+  the
+  mean
+  weekday
+  profile
+  (multiplicative
+  seasonal
+  index,
+  mean
+  1)</span> </p></td>
+</tr><tr id="TBL-17-17-"><td class="td01" id="TBL-17-17-1" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmtt-9">anomalies</span> </p></td><td class="td11" id="TBL-17-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-17-3" style="text-align:left;">
+<!-- l. 123 --><p class="noindent"><span class="ec-lmr-9">Robust
+  z-scores
+  against
+  the
+  trailing
+  window
+  (excluding
+  the
+  day
+  itself)</span> </p></td>
+</tr><tr id="TBL-17-18-"><td class="td01" id="TBL-17-18-1" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmtt-9">granger</span> </p></td><td class="td11" id="TBL-17-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-18-3" style="text-align:left;">
+<!-- l. 124 --><p class="noindent"><span class="ec-lmr-9">Does
+  the
+  past
+  of
+  x
+  improve
+  the
+  prediction
+  of
+  y
+  beyond
+  y’s
+  own
+  past?</span> </p></td>
+</tr><tr id="TBL-17-19-"><td class="td01" id="TBL-17-19-1" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmtt-9">lead_lag</span> </p></td><td class="td11" id="TBL-17-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-19-3" style="text-align:left;">
+<!-- l. 125 --><p class="noindent"><span class="ec-lmr-9">Pairwise
+  Granger
+  tests
+  on
+  differenced
+  log
+  shares;
+  columns
+  cause,
+  effect,
+  lag,
+  F,
+  p,
+  q</span> </p></td>
+</tr><tr id="TBL-17-20-"><td class="td01" id="TBL-17-20-1" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"><span class="ec-lmtt-9">bh</span> </p></td><td class="td11" id="TBL-17-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-20-3" style="text-align:left;">
+<!-- l. 126 --><p class="noindent"><span class="ec-lmr-9">Benjamini-Hochberg
+  adjusted
+  p-values</span> </p></td>
+</tr><tr id="TBL-17-21-"><td class="td01" id="TBL-17-21-1" style="text-align:left;">
+<!-- l. 127 --><p class="noindent"><span class="ec-lmtt-9">cross_correlation</span> </p></td><td class="td11" id="TBL-17-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-17-21-3" style="text-align:left;">
+<!-- l. 127 --><p class="noindent"><span class="ec-lmr-9">corr(x_{t-k},
+  y_t)
+  for
+  k
+  =
+  -maxlag..maxlag
+  on
+  differenced
+  log
+  values
+  (k
+  &gt;
+  0:
+  x
+  leads)</span> </p></td>
+</tr>
+<tr id="TBL-17-11-"><td class="td01" colspan="3" id="TBL-17-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetinterlink"><span class="titlemark"><span class="ec-lmr-9">A.9   </span></span> <a id="x14-73000A.9"></a><span class="ec-lmtt-9">gkgnet.interlink</span><span class="ec-lmr-9">: Interlinkages</span></h3>
+<!-- l. 131 --><p class="noindent">
+<a id="x14-73001r9"></a></p>
+<!-- l. 132 --><div class="longtable"> <table class="longtable" id="TBL-18"><colgroup id="TBL-18-1g"><col id="TBL-18-1"/><col id="TBL-18-2"/><col id="TBL-18-3"/></colgroup>
+<tr id="TBL-18-1-"><td class="td01" colspan="3" id="TBL-18-1-1" style="text-align:left;"></td></tr><tr id="TBL-18-2-"><td class="td01" id="TBL-18-2-1" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-18-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-18-2-3" style="text-align:left;">
+<!-- l. 132 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-18-3-"><td class="td01" colspan="3" id="TBL-18-3-1" style="text-align:left;"></td></tr><tr id="TBL-18-5-"><td class="td01" id="TBL-18-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-18-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-18-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-18-14-"><td class="td01" id="TBL-18-14-1" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmtt-9">pair_table</span> </p></td><td class="td11" id="TBL-18-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-18-14-3" style="text-align:left;">
+<!-- l. 135 --><p class="noindent"><span class="ec-lmr-9">Association
+  measures
+  for
+  every
+  SDG
+  pair
+  in
+  region
+  over
+  months
+  (default:
+  all)</span> </p></td>
+</tr><tr id="TBL-18-15-"><td class="td01" id="TBL-18-15-1" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmtt-9">matrix</span> </p></td><td class="td11" id="TBL-18-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-18-15-3" style="text-align:left;">
+<!-- l. 136 --><p class="noindent"><span class="ec-lmr-9">Symmetric
+  group
+  x
+  group
+  matrix
+  of
+  one
+  column
+  of
+  pair_table</span> </p></td>
+</tr><tr id="TBL-18-16-"><td class="td01" id="TBL-18-16-1" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmtt-9">emerging</span> </p></td><td class="td11" id="TBL-18-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-18-16-3" style="text-align:left;">
+<!-- l. 137 --><p class="noindent"><span class="ec-lmr-9">Pairs
+  whose
+  co-occurrence
+  rate
+  in
+  month
+  departs
+  from
+  a
+  baseline
+  period</span> </p></td>
+</tr><tr id="TBL-18-17-"><td class="td01" id="TBL-18-17-1" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmtt-9">contrast</span> </p></td><td class="td11" id="TBL-18-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-18-17-3" style="text-align:left;">
+<!-- l. 138 --><p class="noindent"><span class="ec-lmr-9">Difference
+  of
+  an
+  association
+  measure
+  between
+  two
+  regions
+  (e.g.
+  HU
+  vs
+  EU27)</span> </p></td>
+</tr><tr id="TBL-18-18-"><td class="td01" id="TBL-18-18-1" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmtt-9">g2</span> </p></td><td class="td11" id="TBL-18-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-18-18-3" style="text-align:left;">
+<!-- l. 139 --><p class="noindent"><span class="ec-lmr-9">Dunning’s
+  log-likelihood
+  ratio
+  for
+  2x2
+  tables
+  (vectorised)</span> </p></td>
+</tr><tr id="TBL-18-19-"><td class="td01" id="TBL-18-19-1" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmtt-9">all_pairs</span> </p></td><td class="td11" id="TBL-18-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-18-19-3" style="text-align:left;">
+<!-- l. 140 --><p class="noindent"><span class="ec-lmr-9">All
+  unordered
+  pairs
+  of
+  groups
+  (136
+  pairs
+  for
+  the
+  17
+  goals)</span> </p></td>
+</tr>
+<tr id="TBL-18-11-"><td class="td01" colspan="3" id="TBL-18-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetmultilayer"><span class="titlemark"><span class="ec-lmr-9">A.10   </span></span> <a id="x14-74000A.10"></a><span class="ec-lmtt-9">gkgnet.multilayer</span><span class="ec-lmr-9">: Countries and layers</span></h3>
+<!-- l. 144 --><p class="noindent">
+<a id="x14-74001r10"></a>
+</p>
+<!-- l. 145 --><div class="longtable"> <table class="longtable" id="TBL-19"><colgroup id="TBL-19-1g"><col id="TBL-19-1"/><col id="TBL-19-2"/><col id="TBL-19-3"/></colgroup>
+<tr id="TBL-19-1-"><td class="td01" colspan="3" id="TBL-19-1-1" style="text-align:left;"></td></tr><tr id="TBL-19-2-"><td class="td01" id="TBL-19-2-1" style="text-align:left;">
+<!-- l. 145 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-19-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-19-2-3" style="text-align:left;">
+<!-- l. 145 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-19-3-"><td class="td01" colspan="3" id="TBL-19-3-1" style="text-align:left;"></td></tr><tr id="TBL-19-5-"><td class="td01" id="TBL-19-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-19-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-19-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-19-14-"><td class="td01" id="TBL-19-14-1" style="text-align:left;">
+<!-- l. 148 --><p class="noindent"><span class="ec-lmtt-9">profiles</span> </p></td><td class="td11" id="TBL-19-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-14-3" style="text-align:left;">
+<!-- l. 148 --><p class="noindent"><span class="ec-lmr-9">Unit
+  x
+  goal
+  matrix
+  of
+  shares
+  s_ug
+  =
+  n_ug
+  /
+  n_u
+  for
+  units
+  with
+  at
+  least
+  min_articles</span> </p></td>
+</tr><tr id="TBL-19-15-"><td class="td01" id="TBL-19-15-1" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmtt-9">relative_attention</span> </p></td><td class="td11" id="TBL-19-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-15-3" style="text-align:left;">
+<!-- l. 149 --><p class="noindent"><span class="ec-lmr-9">Balassa-type
+  relative
+  attention
+  RAI_ug
+  =
+  s_ug
+  /
+  s_reference,g
+  (&gt;
+  1:
+  over-represented)</span> </p></td>
+</tr><tr id="TBL-19-16-"><td class="td01" id="TBL-19-16-1" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmtt-9">similarity</span> </p></td><td class="td11" id="TBL-19-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-16-3" style="text-align:left;">
+<!-- l. 150 --><p class="noindent"><span class="ec-lmr-9">Unit
+  x
+  unit
+  similarity
+  of
+  goal
+  profiles
+  (profiles
+  centred
+  on
+  the
+  column
+  means
+  by
+  default)</span> </p></td>
+</tr><tr id="TBL-19-17-"><td class="td01" id="TBL-19-17-1" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmtt-9">knn_graph</span> </p></td><td class="td11" id="TBL-19-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-17-3" style="text-align:left;">
+<!-- l. 151 --><p class="noindent"><span class="ec-lmr-9">Graph
+  linking
+  every
+  unit
+  to
+  its
+  k
+  most
+  similar
+  units
+  (edge
+  weight
+  =
+  similarity)</span> </p></td>
+</tr><tr id="TBL-19-18-"><td class="td01" id="TBL-19-18-1" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"><span class="ec-lmtt-9">layers</span> </p></td><td class="td11" id="TBL-19-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-18-3" style="text-align:left;">
+<!-- l. 152 --><p class="noindent"><span class="ec-lmr-9">One
+  country
+  co-mention
+  graph
+  per
+  goal
+  (0
+  =
+  all
+  lens
+  articles)
+  from
+  country_edges</span> </p></td>
+</tr><tr id="TBL-19-19-"><td class="td01" id="TBL-19-19-1" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmtt-9">layer_overlap</span> </p></td><td class="td11" id="TBL-19-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-19-3" style="text-align:left;">
+<!-- l. 153 --><p class="noindent"><span class="ec-lmr-9">Jaccard
+  overlap
+  of
+  the
+  (strongest
+  top)
+  edge
+  sets
+  of
+  every
+  pair
+  of
+  layers</span> </p></td>
+</tr><tr id="TBL-19-20-"><td class="td01" id="TBL-19-20-1" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmtt-9">participation</span> </p></td><td class="td11" id="TBL-19-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-19-20-3" style="text-align:left;">
+<!-- l. 154 --><p class="noindent"><span class="ec-lmr-9">Multiplex
+  participation
+  coefficient
+  P_i
+  =
+  M/(M-1)
+  (1
+  -
+  sum_a
+  (s_i^a
+  /
+  o_i)^2)</span> </p></td>
+</tr>
+<tr id="TBL-19-11-"><td class="td01" colspan="3" id="TBL-19-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnethypergraph"><span class="titlemark"><span class="ec-lmr-9">A.11   </span></span> <a id="x14-75000A.11"></a><span class="ec-lmtt-9">gkgnet.hypergraph</span><span class="ec-lmr-9">: Hypergraphs</span></h3>
+<!-- l. 158 --><p class="noindent">
+<a id="x14-75001r11"></a></p>
+<!-- l. 159 --><div class="longtable"> <table class="longtable" id="TBL-20"><colgroup id="TBL-20-1g"><col id="TBL-20-1"/><col id="TBL-20-2"/><col id="TBL-20-3"/></colgroup>
+<tr id="TBL-20-1-"><td class="td01" colspan="3" id="TBL-20-1-1" style="text-align:left;"></td></tr><tr id="TBL-20-2-"><td class="td01" id="TBL-20-2-1" style="text-align:left;">
+<!-- l. 159 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-20-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-20-2-3" style="text-align:left;">
+<!-- l. 159 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-20-3-"><td class="td01" colspan="3" id="TBL-20-3-1" style="text-align:left;"></td></tr><tr id="TBL-20-5-"><td class="td01" id="TBL-20-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-20-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-20-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-20-14-"><td class="td01" id="TBL-20-14-1" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmtt-9">from_sets</span> </p></td><td class="td11" id="TBL-20-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-20-14-3" style="text-align:left;">
+<!-- l. 162 --><p class="noindent"><span class="ec-lmr-9">Weighted
+  hyperedges
+  of
+  one
+  region:
+  columns
+  sdgs,
+  size,
+  n,
+  tone,
+  largest
+  first</span> </p></td>
+</tr><tr id="TBL-20-15-"><td class="td01" id="TBL-20-15-1" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmtt-9">coverage</span> </p></td><td class="td11" id="TBL-20-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-20-15-3" style="text-align:left;">
+<!-- l. 163 --><p class="noindent"><span class="ec-lmr-9">Share
+  of
+  total
+  articles
+  represented
+  by
+  the
+  retained
+  goal
+  sets
+  of
+  region</span> </p></td>
+</tr><tr id="TBL-20-16-"><td class="td01" id="TBL-20-16-1" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><span class="ec-lmtt-9">incidence</span> </p></td><td class="td11" id="TBL-20-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-20-16-3" style="text-align:left;">
+<!-- l. 164 --><p class="noindent"><span class="ec-lmr-9">Hyperedge
+  x
+  goal
+  0/1
+  matrix
+  (rows
+  in
+  the
+  order
+  of
+  hyper)</span> </p></td>
+</tr><tr id="TBL-20-17-"><td class="td01" id="TBL-20-17-1" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmtt-9">supports</span> </p></td><td class="td11" id="TBL-20-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-20-17-3" style="text-align:left;">
+<!-- l. 165 --><p class="noindent"><span class="ec-lmr-9">Weighted
+  support
+  of
+  every
+  itemset
+  up
+  to
+  max_size
+  (share
+  of
+  articles
+  in
+  hyper)</span> </p></td>
+</tr><tr id="TBL-20-18-"><td class="td01" id="TBL-20-18-1" style="text-align:left;">
+<!-- l. 166 --><p class="noindent"><span class="ec-lmtt-9">closed</span> </p></td><td class="td11" id="TBL-20-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-20-18-3" style="text-align:left;">
+<!-- l. 166 --><p class="noindent"><span class="ec-lmr-9">Closed
+  itemsets:
+  no
+  proper
+  superset
+  has
+  the
+  same
+  support</span> </p></td>
+</tr><tr id="TBL-20-19-"><td class="td01" id="TBL-20-19-1" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"><span class="ec-lmtt-9">size_distribution</span> </p></td><td class="td11" id="TBL-20-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-20-19-3" style="text-align:left;">
+<!-- l. 167 --><p class="noindent"><span class="ec-lmr-9">Share
+  of
+  articles
+  by
+  the
+  number
+  of
+  goals
+  they
+  mention
+  (hyperedge
+  size)</span> </p></td>
+</tr><tr id="TBL-20-20-"><td class="td01" id="TBL-20-20-1" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"><span class="ec-lmtt-9">clique_expansion</span> </p></td><td class="td11" id="TBL-20-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-20-20-3" style="text-align:left;">
+<!-- l. 168 --><p class="noindent"><span class="ec-lmr-9">Pairwise
+  projection:
+  edge
+  weight
+  =
+  articles
+  whose
+  set
+  contains
+  both
+  goals</span> </p></td>
+</tr><tr id="TBL-20-21-"><td class="td01" id="TBL-20-21-1" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmtt-9">higher_order_gain</span> </p></td><td class="td11" id="TBL-20-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-20-21-3" style="text-align:left;">
+<!-- l. 169 --><p class="noindent"><span class="ec-lmr-9">Observed
+  support
+  of
+  a
+  triple
+  /
+  the
+  support
+  predicted
+  from
+  its
+  pairs
+  (Kirkwood
+  approximation)</span> </p></td>
+</tr>
+<tr id="TBL-20-11-"><td class="td01" colspan="3" id="TBL-20-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetnetwork"><span class="titlemark"><span class="ec-lmr-9">A.12   </span></span> <a id="x14-76000A.12"></a><span class="ec-lmtt-9">gkgnet.network</span><span class="ec-lmr-9">: Networks</span></h3>
+<!-- l. 173 --><p class="noindent">
+<a id="x14-76001r12"></a></p>
+<!-- l. 174 --><div class="longtable"> <table class="longtable" id="TBL-21"><colgroup id="TBL-21-1g"><col id="TBL-21-1"/><col id="TBL-21-2"/><col id="TBL-21-3"/></colgroup>
+<tr id="TBL-21-1-"><td class="td01" colspan="3" id="TBL-21-1-1" style="text-align:left;"></td></tr><tr id="TBL-21-2-"><td class="td01" id="TBL-21-2-1" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-21-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-21-2-3" style="text-align:left;">
+<!-- l. 174 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-21-3-"><td class="td01" colspan="3" id="TBL-21-3-1" style="text-align:left;"></td></tr><tr id="TBL-21-5-"><td class="td01" id="TBL-21-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-21-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-21-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-21-14-"><td class="td01" id="TBL-21-14-1" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmtt-9">add_normalisations</span> </p></td><td class="td11" id="TBL-21-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-14-3" style="text-align:left;">
+<!-- l. 177 --><p class="noindent"><span class="ec-lmr-9">Return
+  a
+  copy
+  with
+  JACCARD,
+  COSINE,
+  LIFT
+  (association
+  strength),
+  PMI,
+  CONF_MAX
+  columns</span> </p></td>
+</tr><tr id="TBL-21-15-"><td class="td01" id="TBL-21-15-1" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmtt-9">flag_implied</span> </p></td><td class="td11" id="TBL-21-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-15-3" style="text-align:left;">
+<!-- l. 178 --><p class="noindent"><span class="ec-lmr-9">Flag
+  edges
+  where
+  one
+  endpoint
+  (almost)
+  always
+  co-occurs
+  with
+  the
+  other
+  (taxonomy
+  implication)</span> </p></td>
+</tr><tr id="TBL-21-16-"><td class="td01" id="TBL-21-16-1" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmtt-9">topic_edge_table</span> </p></td><td class="td11" id="TBL-21-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-16-3" style="text-align:left;">
+<!-- l. 179 --><p class="noindent"><span class="ec-lmr-9">Topic
+  edges
+  in
+  the
+  column
+  convention
+  of
+  this
+  module,
+  with
+  the
+  topic
+  totals
+  attached</span> </p></td>
+</tr><tr id="TBL-21-17-"><td class="td01" id="TBL-21-17-1" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmtt-9">top_k_backbone</span> </p></td><td class="td11" id="TBL-21-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-17-3" style="text-align:left;">
+<!-- l. 180 --><p class="noindent"><span class="ec-lmr-9">Keep,
+  for
+  every
+  node,
+  its
+  k
+  strongest
+  edges
+  by
+  score
+  (the
+  union
+  over
+  both
+  endpoints)</span> </p></td>
+</tr><tr id="TBL-21-18-"><td class="td01" id="TBL-21-18-1" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmtt-9">disparity_filter</span> </p></td><td class="td11" id="TBL-21-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-18-3" style="text-align:left;">
+<!-- l. 181 --><p class="noindent"><span class="ec-lmr-9">Multiscale
+  backbone
+  (Serrano
+  et
+  al.
+  2009)</span> </p></td>
+</tr><tr id="TBL-21-19-"><td class="td01" id="TBL-21-19-1" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmtt-9">to_graph</span> </p></td><td class="td11" id="TBL-21-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-19-3" style="text-align:left;">
+<!-- l. 182 --><p class="noindent"><span class="ec-lmr-9">NetworkX
+  graph
+  from
+  an
+  edge
+  table,
+  keeping
+  the
+  other
+  columns
+  as
+  edge
+  attributes</span> </p></td>
+</tr><tr id="TBL-21-20-"><td class="td01" id="TBL-21-20-1" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmtt-9">export_gexf</span> </p></td><td class="td11" id="TBL-21-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-21-20-3" style="text-align:left;">
+<!-- l. 183 --><p class="noindent"><span class="ec-lmr-9">Write
+  a
+  graph
+  as
+  GEXF
+  for
+  Gephi
+  (NaN
+  and
+  infinite
+  attributes
+  become
+  0)</span> </p></td>
+</tr>
+<tr id="TBL-21-11-"><td class="td01" colspan="3" id="TBL-21-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetgeo"><span class="titlemark"><span class="ec-lmr-9">A.13   </span></span> <a id="x14-77000A.13"></a><span class="ec-lmtt-9">gkgnet.geo</span><span class="ec-lmr-9">: Geography</span></h3>
+<!-- l. 187 --><p class="noindent">
+<a id="x14-77001r13"></a></p>
+<!-- l. 188 --><div class="longtable"> <table class="longtable" id="TBL-22"><colgroup id="TBL-22-1g"><col id="TBL-22-1"/><col id="TBL-22-2"/><col id="TBL-22-3"/></colgroup>
+<tr id="TBL-22-1-"><td class="td01" colspan="3" id="TBL-22-1-1" style="text-align:left;"></td></tr><tr id="TBL-22-2-"><td class="td01" id="TBL-22-2-1" style="text-align:left;">
+<!-- l. 188 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-22-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-22-2-3" style="text-align:left;">
+<!-- l. 188 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-22-3-"><td class="td01" colspan="3" id="TBL-22-3-1" style="text-align:left;"></td></tr><tr id="TBL-22-5-"><td class="td01" id="TBL-22-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-22-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-22-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-22-14-"><td class="td01" id="TBL-22-14-1" style="text-align:left;">
+<!-- l. 191 --><p class="noindent"><span class="ec-lmtt-9">LOCATION_TYPES</span> </p></td><td class="td11" id="TBL-22-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-22-14-3" style="text-align:left;">
+<!-- l. 191 --><p class="noindent"><span class="ec-lmr-9">Location
+  types
+  of
+  the
+  GKG</span> </p></td>
+</tr><tr id="TBL-22-15-"><td class="td01" id="TBL-22-15-1" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"><span class="ec-lmtt-9">PRESETS</span> </p></td><td class="td11" id="TBL-22-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-22-15-3" style="text-align:left;">
+<!-- l. 192 --><p class="noindent"><span class="ec-lmr-9">Named
+  selections
+  of
+  location
+  types</span> </p></td>
+</tr><tr id="TBL-22-16-"><td class="td01" id="TBL-22-16-1" style="text-align:left;">
+<!-- l. 193 --><p class="noindent"><span class="ec-lmtt-9">DEFAULT_REGIONS</span> </p></td><td class="td11" id="TBL-22-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-22-16-3" style="text-align:left;">
+<!-- l. 193 --><p class="noindent"><span class="ec-lmr-9">Regions
+  of
+  the
+  case
+  studies
+  (HU,
+  V4,
+  EU27)</span> </p></td>
+</tr><tr id="TBL-22-17-"><td class="td01" id="TBL-22-17-1" style="text-align:left;">
+<!-- l. 194 --><p class="noindent"><span class="ec-lmtt-9">EU27_FIPS</span> </p></td><td class="td11" id="TBL-22-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-22-17-3" style="text-align:left;">
+<!-- l. 194 --><p class="noindent"><span class="ec-lmr-9">FIPS
+  codes
+  of
+  the
+  27
+  EU
+  member
+  states</span> </p></td>
+</tr><tr id="TBL-22-18-"><td class="td01" id="TBL-22-18-1" style="text-align:left;">
+<!-- l. 195 --><p class="noindent"><span class="ec-lmtt-9">V4_FIPS</span> </p></td><td class="td11" id="TBL-22-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-22-18-3" style="text-align:left;">
+<!-- l. 195 --><p class="noindent"><span class="ec-lmr-9">FIPS
+  codes
+  of
+  the
+  Visegrád
+  countries</span> </p></td>
+</tr><tr id="TBL-22-19-"><td class="td01" id="TBL-22-19-1" style="text-align:left;">
+<!-- l. 196 --><p class="noindent"><span class="ec-lmtt-9">resolve</span> </p></td><td class="td11" id="TBL-22-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-19-3" style="text-align:left;">
+<!-- l. 196 --><p class="noindent"><span class="ec-lmr-9">Return
+  a
+  sorted
+  tuple
+  of
+  location
+  type
+  codes
+  from
+  a
+  preset
+  name
+  or
+  an
+  iterable</span> </p></td>
+</tr><tr id="TBL-22-20-"><td class="td01" id="TBL-22-20-1" style="text-align:left;">
+<!-- l. 197 --><p class="noindent"><span class="ec-lmtt-9">countries</span> </p></td><td class="td11" id="TBL-22-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-20-3" style="text-align:left;">
+<!-- l. 197 --><p class="noindent"><span class="ec-lmr-9">Bundled
+  country
+  lookup:
+  FIPS
+  10-4
+  code,
+  ISO
+  3166-1
+  alpha-3/alpha-2,
+  English
+  name,
+  UN
+  M49
+  region</span> </p></td>
+</tr><tr id="TBL-22-21-"><td class="td01" id="TBL-22-21-1" style="text-align:left;">
+<!-- l. 198 --><p class="noindent"><span class="ec-lmtt-9">fips_name</span> </p></td><td class="td11" id="TBL-22-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-21-3" style="text-align:left;">
+<!-- l. 198 --><p class="noindent"><span class="ec-lmr-9">English
+  short
+  name
+  of
+  a
+  FIPS
+  country
+  code
+  (the
+  code
+  itself
+  if
+  unknown)</span> </p></td>
+</tr><tr id="TBL-22-22-"><td class="td01" id="TBL-22-22-1" style="text-align:left;">
+<!-- l. 199 --><p class="noindent"><span class="ec-lmtt-9">fips_iso_conflicts</span> </p></td><td class="td11" id="TBL-22-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-22-22-3" style="text-align:left;">
+<!-- l. 199 --><p class="noindent"><span class="ec-lmr-9">Return
+  ISO3
+  codes
+  that
+  several
+  FIPS
+  codes
+  map
+  to
+  (a
+  source
+  of
+  silent
+  double
+  counting)</span> </p></td>
+</tr>
+<tr id="TBL-22-11-"><td class="td01" colspan="3" id="TBL-22-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnettaxonomy"><span class="titlemark"><span class="ec-lmr-9">A.14   </span></span> <a id="x14-78000A.14"></a><span class="ec-lmtt-9">gkgnet.taxonomy</span><span class="ec-lmr-9">: Taxonomy of the 2021 package</span></h3>
+<!-- l. 203 --><p class="noindent">
+<a id="x14-78001r14"></a></p>
+<!-- l. 204 --><div class="longtable"> <table class="longtable" id="TBL-23"><colgroup id="TBL-23-1g"><col id="TBL-23-1"/><col id="TBL-23-2"/><col id="TBL-23-3"/></colgroup>
+<tr id="TBL-23-1-"><td class="td01" colspan="3" id="TBL-23-1-1" style="text-align:left;"></td></tr><tr id="TBL-23-2-"><td class="td01" id="TBL-23-2-1" style="text-align:left;">
+<!-- l. 204 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-23-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-23-2-3" style="text-align:left;">
+<!-- l. 204 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-23-3-"><td class="td01" colspan="3" id="TBL-23-3-1" style="text-align:left;"></td></tr><tr id="TBL-23-5-"><td class="td01" id="TBL-23-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-23-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-23-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-23-14-"><td class="td01" id="TBL-23-14-1" style="text-align:left;">
+<!-- l. 207 --><p class="noindent"><span class="ec-lmtt-9">load_wb_sdg</span> </p></td><td class="td11" id="TBL-23-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-14-3" style="text-align:left;">
+<!-- l. 207 --><p class="noindent"><span class="ec-lmr-9">WB-&gt;SDG
+  mapping
+  with
+  columns
+  WB_NUM,
+  SDG,
+  WB_SHORT,
+  WB_NAME,
+  WB_LVL
+  (duplicates
+  removed)</span> </p></td>
+</tr><tr id="TBL-23-15-"><td class="td01" id="TBL-23-15-1" style="text-align:left;">
+<!-- l. 208 --><p class="noindent"><span class="ec-lmtt-9">fetch_mendeley</span> </p></td><td class="td11" id="TBL-23-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-15-3" style="text-align:left;">
+<!-- l. 208 --><p class="noindent"><span class="ec-lmr-9">Download
+  one
+  file
+  of
+  the
+  Mendeley
+  dataset
+  into
+  the
+  cache
+  and
+  return
+  its
+  path</span> </p></td>
+</tr><tr id="TBL-23-16-"><td class="td01" id="TBL-23-16-1" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"><span class="ec-lmtt-9">read_table</span> </p></td><td class="td11" id="TBL-23-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-16-3" style="text-align:left;">
+<!-- l. 209 --><p class="noindent"><span class="ec-lmr-9">Read
+  a
+  Mendeley
+  CSV/TSV
+  (separator
+  sniffed)</span> </p></td>
+</tr><tr id="TBL-23-17-"><td class="td01" id="TBL-23-17-1" style="text-align:left;">
+<!-- l. 210 --><p class="noindent"><span class="ec-lmtt-9">sdg_topics</span> </p></td><td class="td11" id="TBL-23-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-17-3" style="text-align:left;">
+<!-- l. 210 --><p class="noindent"><span class="ec-lmr-9">World
+  Bank
+  topic
+  ids
+  mapped
+  to
+  goal
+  sdg</span> </p></td>
+</tr><tr id="TBL-23-18-"><td class="td01" id="TBL-23-18-1" style="text-align:left;">
+<!-- l. 211 --><p class="noindent"><span class="ec-lmtt-9">sdg_groups</span> </p></td><td class="td11" id="TBL-23-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-18-3" style="text-align:left;">
+<!-- l. 211 --><p class="noindent"><span class="ec-lmr-9">{SDG:
+  [WB
+  codes]}
+  for
+  country_group_sql</span> </p></td>
+</tr><tr id="TBL-23-19-"><td class="td01" id="TBL-23-19-1" style="text-align:left;">
+<!-- l. 212 --><p class="noindent"><span class="ec-lmtt-9">wb_labels</span> </p></td><td class="td11" id="TBL-23-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-23-19-3" style="text-align:left;">
+<!-- l. 212 --><p class="noindent"><span class="ec-lmr-9">World
+  Bank
+  topic
+  id
+  -&gt;
+  topic
+  name</span> </p></td>
+</tr><tr id="TBL-23-20-"><td class="td01" id="TBL-23-20-1" style="text-align:left;">
+<!-- l. 213 --><p class="noindent"><span class="ec-lmtt-9">MENDELEY_DATASET</span> </p></td><td class="td11" id="TBL-23-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-23-20-3" style="text-align:left;">
+<!-- l. 213 --><p class="noindent"><span class="ec-lmr-9">Identifier
+  of
+  the
+  2021
+  data
+  set
+  on
+  Mendeley
+  Data</span> </p></td>
+</tr><tr id="TBL-23-21-"><td class="td01" id="TBL-23-21-1" style="text-align:left;">
+<!-- l. 214 --><p class="noindent"><span class="ec-lmtt-9">MENDELEY_VERSION</span> </p></td><td class="td11" id="TBL-23-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-23-21-3" style="text-align:left;">
+<!-- l. 214 --><p class="noindent"><span class="ec-lmr-9">Version
+  of
+  the
+  2021
+  data
+  set</span> </p></td>
+</tr>
+<tr id="TBL-23-11-"><td class="td01" colspan="3" id="TBL-23-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetreference"><span class="titlemark"><span class="ec-lmr-9">A.15   </span></span> <a id="x14-79000A.15"></a><span class="ec-lmtt-9">gkgnet.reference</span><span class="ec-lmr-9">: Reference implementation of the 2021 analyses</span></h3>
+<!-- l. 218 --><p class="noindent">
+<a id="x14-79001r15"></a></p>
+<!-- l. 219 --><div class="longtable"> <table class="longtable" id="TBL-24"><colgroup id="TBL-24-1g"><col id="TBL-24-1"/><col id="TBL-24-2"/><col id="TBL-24-3"/></colgroup>
+<tr id="TBL-24-1-"><td class="td01" colspan="3" id="TBL-24-1-1" style="text-align:left;"></td></tr><tr id="TBL-24-2-"><td class="td01" id="TBL-24-2-1" style="text-align:left;">
+<!-- l. 219 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-24-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-24-2-3" style="text-align:left;">
+<!-- l. 219 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-24-3-"><td class="td01" colspan="3" id="TBL-24-3-1" style="text-align:left;"></td></tr><tr id="TBL-24-5-"><td class="td01" id="TBL-24-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-24-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-24-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-24-14-"><td class="td01" id="TBL-24-14-1" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"><span class="ec-lmtt-9">read_gkg_csv</span> </p></td><td class="td11" id="TBL-24-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-14-3" style="text-align:left;">
+<!-- l. 222 --><p class="noindent"><span class="ec-lmr-9">Read
+  a
+  raw
+  GKG
+  2.1
+  file
+  (tab
+  separated,
+  no
+  header;
+  .zip
+  accepted)</span> </p></td>
+</tr><tr id="TBL-24-15-"><td class="td01" id="TBL-24-15-1" style="text-align:left;">
+<!-- l. 223 --><p class="noindent"><span class="ec-lmtt-9">parse_wb</span> </p></td><td class="td11" id="TBL-24-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-15-3" style="text-align:left;">
+<!-- l. 223 --><p class="noindent"><span class="ec-lmr-9">World
+  Bank
+  topic
+  ids
+  of
+  a
+  GKG
+  Themes
+  field</span> </p></td>
+</tr><tr id="TBL-24-16-"><td class="td01" id="TBL-24-16-1" style="text-align:left;">
+<!-- l. 224 --><p class="noindent"><span class="ec-lmtt-9">parse_loc</span> </p></td><td class="td11" id="TBL-24-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-16-3" style="text-align:left;">
+<!-- l. 224 --><p class="noindent"><span class="ec-lmr-9">(type,
+  country)
+  pairs
+  of
+  a
+  GKG
+  Locations
+  field</span> </p></td>
+</tr><tr id="TBL-24-17-"><td class="td01" id="TBL-24-17-1" style="text-align:left;">
+<!-- l. 225 --><p class="noindent"><span class="ec-lmtt-9">parse_tone</span> </p></td><td class="td11" id="TBL-24-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-17-3" style="text-align:left;">
+<!-- l. 225 --><p class="noindent"><span class="ec-lmr-9">Average
+  tone
+  (first
+  value)
+  of
+  a
+  GKG
+  V2Tone
+  field</span> </p></td>
+</tr><tr id="TBL-24-18-"><td class="td01" id="TBL-24-18-1" style="text-align:left;">
+<!-- l. 226 --><p class="noindent"><span class="ec-lmtt-9">slim_from_raw</span> </p></td><td class="td11" id="TBL-24-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-18-3" style="text-align:left;">
+<!-- l. 226 --><p class="noindent"><span class="ec-lmr-9">Raw
+  GKG
+  rows
+  -&gt;
+  slim
+  records
+  (id,
+  d,
+  src,
+  tone,
+  wb,
+  loc),
+  identical
+  to
+  sql.slim_select</span> </p></td>
+</tr><tr id="TBL-24-19-"><td class="td01" id="TBL-24-19-1" style="text-align:left;">
+<!-- l. 227 --><p class="noindent"><span class="ec-lmtt-9">country_topic</span> </p></td><td class="td11" id="TBL-24-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-19-3" style="text-align:left;">
+<!-- l. 227 --><p class="noindent"><span class="ec-lmr-9">Country
+  x
+  topic
+  table
+  of
+  the
+  2021
+  package
+  (counts,
+  mean
+  tone,
+  positive
+  and
+  negative
+  counts)</span> </p></td>
+</tr><tr id="TBL-24-20-"><td class="td01" id="TBL-24-20-1" style="text-align:left;">
+<!-- l. 228 --><p class="noindent"><span class="ec-lmtt-9">country_network</span> </p></td><td class="td11" id="TBL-24-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-20-3" style="text-align:left;">
+<!-- l. 228 --><p class="noindent"><span class="ec-lmr-9">Country
+  co-mention
+  edges
+  of
+  the
+  2021
+  package
+  (weight,
+  mean
+  tone,
+  positive
+  and
+  negative
+  weights)</span> </p></td>
+</tr><tr id="TBL-24-21-"><td class="td01" id="TBL-24-21-1" style="text-align:left;">
+<!-- l. 229 --><p class="noindent"><span class="ec-lmtt-9">topic_network</span> </p></td><td class="td11" id="TBL-24-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-24-21-3" style="text-align:left;">
+<!-- l. 229 --><p class="noindent"><span class="ec-lmr-9">Topic
+  co-occurrence
+  edges
+  of
+  the
+  2021
+  package
+  with
+  topic
+  totals
+  and
+  the
+  number
+  of
+  documents</span> </p></td>
+</tr>
+<tr id="TBL-24-11-"><td class="td01" colspan="3" id="TBL-24-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetvalidate"><span class="titlemark"><span class="ec-lmr-9">A.16   </span></span> <a id="x14-80000A.16"></a><span class="ec-lmtt-9">gkgnet.validate</span><span class="ec-lmr-9">: Validation</span></h3>
+<!-- l. 233 --><p class="noindent">
+<a id="x14-80001r16"></a></p>
+<!-- l. 234 --><div class="longtable"> <table class="longtable" id="TBL-25"><colgroup id="TBL-25-1g"><col id="TBL-25-1"/><col id="TBL-25-2"/><col id="TBL-25-3"/></colgroup>
+<tr id="TBL-25-1-"><td class="td01" colspan="3" id="TBL-25-1-1" style="text-align:left;"></td></tr><tr id="TBL-25-2-"><td class="td01" id="TBL-25-2-1" style="text-align:left;">
+<!-- l. 234 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-25-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-25-2-3" style="text-align:left;">
+<!-- l. 234 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-25-3-"><td class="td01" colspan="3" id="TBL-25-3-1" style="text-align:left;"></td></tr><tr id="TBL-25-5-"><td class="td01" id="TBL-25-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-25-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-25-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-25-14-"><td class="td01" id="TBL-25-14-1" style="text-align:left;">
+<!-- l. 237 --><p class="noindent"><span class="ec-lmtt-9">compare_totals</span> </p></td><td class="td11" id="TBL-25-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-25-14-3" style="text-align:left;">
+<!-- l. 237 --><p class="noindent"><span class="ec-lmr-9">Compare
+  per-country
+  (or
+  per-topic)
+  totals</span> </p></td>
+</tr>
+<tr id="TBL-25-11-"><td class="td01" colspan="3" id="TBL-25-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="sectionHead" id="gkgnetviz"><span class="titlemark"><span class="ec-lmr-9">A.17   </span></span> <a id="x14-81000A.17"></a><span class="ec-lmtt-9">gkgnet.viz</span><span class="ec-lmr-9">: Visualization</span></h3>
+<!-- l. 241 --><p class="noindent">
+<a id="x14-81001r17"></a></p>
+<!-- l. 242 --><div class="longtable"> <table class="longtable" id="TBL-26"><colgroup id="TBL-26-1g"><col id="TBL-26-1"/><col id="TBL-26-2"/><col id="TBL-26-3"/></colgroup>
+<tr id="TBL-26-1-"><td class="td01" colspan="3" id="TBL-26-1-1" style="text-align:left;"></td></tr><tr id="TBL-26-2-"><td class="td01" id="TBL-26-2-1" style="text-align:left;">
+<!-- l. 242 --><p class="noindent"><span class="ec-lmr-9">Name</span> </p></td><td class="td11" id="TBL-26-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">Kind  </span></td><td class="td10" id="TBL-26-2-3" style="text-align:left;">
+<!-- l. 242 --><p class="noindent"><span class="ec-lmr-9">Description</span> </p></td>
+</tr><tr id="TBL-26-3-"><td class="td01" colspan="3" id="TBL-26-3-1" style="text-align:left;"></td></tr><tr id="TBL-26-5-"><td class="td01" id="TBL-26-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-26-5-2" style="text-align:left; white-space:nowrap;"> </td><td class="td10" id="TBL-26-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-26-14-"><td class="td01" id="TBL-26-14-1" style="text-align:left;">
+<!-- l. 245 --><p class="noindent"><span class="ec-lmtt-9">plot_share_heatmap</span> </p></td><td class="td11" id="TBL-26-14-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-14-3" style="text-align:left;">
+<!-- l. 245 --><p class="noindent"><span class="ec-lmr-9">Goal
+  x
+  month
+  heatmap
+  of
+  the
+  share
+  (%)
+  of
+  lens
+  articles
+  that
+  mention
+  each
+  goal</span> </p></td>
+</tr><tr id="TBL-26-15-"><td class="td01" id="TBL-26-15-1" style="text-align:left;">
+<!-- l. 246 --><p class="noindent"><span class="ec-lmtt-9">plot_weekday_profile</span> </p></td><td class="td11" id="TBL-26-15-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-15-3" style="text-align:left;">
+<!-- l. 246 --><p class="noindent"><span class="ec-lmr-9">Two
+  panels:
+  the
+  weekday
+  profile
+  of
+  the
+  article
+  volume
+  and
+  of
+  one
+  goal’s
+  share</span> </p></td>
+</tr><tr id="TBL-26-16-"><td class="td01" id="TBL-26-16-1" style="text-align:left;">
+<!-- l. 247 --><p class="noindent"><span class="ec-lmtt-9">plot_share_lines</span> </p></td><td class="td11" id="TBL-26-16-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-16-3" style="text-align:left;">
+<!-- l. 247 --><p class="noindent"><span class="ec-lmr-9">Daily
+  shares
+  of
+  selected
+  goals
+  (in
+  percent),
+  optionally
+  smoothed
+  by
+  a
+  centred
+  rolling
+  mean</span> </p></td>
+</tr><tr id="TBL-26-17-"><td class="td01" id="TBL-26-17-1" style="text-align:left;">
+<!-- l. 248 --><p class="noindent"><span class="ec-lmtt-9">plot_anomalies</span> </p></td><td class="td11" id="TBL-26-17-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-17-3" style="text-align:left;">
+<!-- l. 248 --><p class="noindent"><span class="ec-lmr-9">A
+  series
+  with
+  its
+  trailing
+  median
+  and
+  the
+  flagged
+  days
+  of
+  anomalies</span> </p></td>
+</tr><tr id="TBL-26-18-"><td class="td01" id="TBL-26-18-1" style="text-align:left;">
+<!-- l. 249 --><p class="noindent"><span class="ec-lmtt-9">plot_lead_lag</span> </p></td><td class="td11" id="TBL-26-18-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-18-3" style="text-align:left;">
+<!-- l. 249 --><p class="noindent"><span class="ec-lmr-9">Cause
+  x
+  effect
+  matrix
+  of
+  a
+  lead-lag
+  test
+  table
+  (lead_lag)</span> </p></td>
+</tr><tr id="TBL-26-19-"><td class="td01" id="TBL-26-19-1" style="text-align:left;">
+<!-- l. 250 --><p class="noindent"><span class="ec-lmtt-9">plot_cross_correlation</span> </p></td><td class="td11" id="TBL-26-19-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-19-3" style="text-align:left;">
+<!-- l. 250 --><p class="noindent"><span class="ec-lmr-9">Cross-correlation
+  by
+  lag
+  (cross_correlation);
+  positive
+  lags:
+  x
+  leads</span> </p></td>
+</tr><tr id="TBL-26-20-"><td class="td01" id="TBL-26-20-1" style="text-align:left;">
+<!-- l. 251 --><p class="noindent"><span class="ec-lmtt-9">plot_induced_share</span> </p></td><td class="td11" id="TBL-26-20-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-20-3" style="text-align:left;">
+<!-- l. 251 --><p class="noindent"><span class="ec-lmr-9">Horizontal
+  bars
+  of
+  the
+  mapping-induced
+  share
+  of
+  the
+  top
+  pairs
+  of
+  a
+  pair_table</span> </p></td>
+</tr><tr id="TBL-26-21-"><td class="td01" id="TBL-26-21-1" style="text-align:left;">
+<!-- l. 252 --><p class="noindent"><span class="ec-lmtt-9">plot_lift_comparison</span> </p></td><td class="td11" id="TBL-26-21-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-21-3" style="text-align:left;">
+<!-- l. 252 --><p class="noindent"><span class="ec-lmr-9">Lift
+  from
+  all
+  co-occurrences
+  against
+  lift
+  from
+  content-supported
+  co-occurrences
+  (log-log)</span> </p></td>
+</tr><tr id="TBL-26-22-"><td class="td01" id="TBL-26-22-1" style="text-align:left;">
+<!-- l. 253 --><p class="noindent"><span class="ec-lmtt-9">plot_matrix</span> </p></td><td class="td11" id="TBL-26-22-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-22-3" style="text-align:left;">
+<!-- l. 253 --><p class="noindent"><span class="ec-lmr-9">Symmetric
+  goal
+  x
+  goal
+  matrix
+  on
+  a
+  diverging
+  scale
+  centred
+  at
+  zero</span> </p></td>
+</tr><tr id="TBL-26-23-"><td class="td01" id="TBL-26-23-1" style="text-align:left;">
+<!-- l. 254 --><p class="noindent"><span class="ec-lmtt-9">plot_goal_network</span> </p></td><td class="td11" id="TBL-26-23-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-23-3" style="text-align:left;">
+<!-- l. 254 --><p class="noindent"><span class="ec-lmr-9">Circular
+  goal
+  network:
+  an
+  edge
+  for
+  every
+  pair
+  with
+  value
+  &gt;=
+  threshold</span> </p></td>
+</tr><tr id="TBL-26-24-"><td class="td01" id="TBL-26-24-1" style="text-align:left;">
+<!-- l. 255 --><p class="noindent"><span class="ec-lmtt-9">plot_emerging</span> </p></td><td class="td11" id="TBL-26-24-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-24-3" style="text-align:left;">
+<!-- l. 255 --><p class="noindent"><span class="ec-lmr-9">Pairs
+  with
+  the
+  largest
+  rise
+  of
+  the
+  co-occurrence
+  rate
+  (emerging)</span> </p></td>
+</tr><tr id="TBL-26-25-"><td class="td01" id="TBL-26-25-1" style="text-align:left;">
+<!-- l. 256 --><p class="noindent"><span class="ec-lmtt-9">plot_contrast</span> </p></td><td class="td11" id="TBL-26-25-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-25-3" style="text-align:left;">
+<!-- l. 256 --><p class="noindent"><span class="ec-lmr-9">The
+  pairs
+  with
+  the
+  largest
+  positive
+  and
+  negative
+  differences
+  of
+  contrast</span> </p></td>
+</tr><tr id="TBL-26-26-"><td class="td01" id="TBL-26-26-1" style="text-align:left;">
+<!-- l. 257 --><p class="noindent"><span class="ec-lmtt-9">plot_relative_attention</span> </p></td><td class="td11" id="TBL-26-26-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-26-3" style="text-align:left;">
+<!-- l. 257 --><p class="noindent"><span class="ec-lmr-9">Grouped
+  bars
+  of
+  the
+  relative
+  attention
+  index
+  on
+  a
+  log2
+  scale</span> </p></td>
+</tr><tr id="TBL-26-27-"><td class="td01" id="TBL-26-27-1" style="text-align:left;">
+<!-- l. 258 --><p class="noindent"><span class="ec-lmtt-9">plot_similar_units</span> </p></td><td class="td11" id="TBL-26-27-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-27-3" style="text-align:left;">
+<!-- l. 258 --><p class="noindent"><span class="ec-lmr-9">The
+  top
+  units
+  whose
+  goal
+  profiles
+  are
+  most
+  similar
+  to
+  unit</span> </p></td>
+</tr><tr id="TBL-26-28-"><td class="td01" id="TBL-26-28-1" style="text-align:left;">
+<!-- l. 259 --><p class="noindent"><span class="ec-lmtt-9">plot_layer_overlap</span> </p></td><td class="td11" id="TBL-26-28-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-28-3" style="text-align:left;">
+<!-- l. 259 --><p class="noindent"><span class="ec-lmr-9">Layer
+  x
+  layer
+  overlap
+  matrix
+  (layer_overlap)</span> </p></td>
+</tr><tr id="TBL-26-29-"><td class="td01" id="TBL-26-29-1" style="text-align:left;">
+<!-- l. 260 --><p class="noindent"><span class="ec-lmtt-9">plot_participation</span> </p></td><td class="td11" id="TBL-26-29-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-29-3" style="text-align:left;">
+<!-- l. 260 --><p class="noindent"><span class="ec-lmr-9">Histogram
+  of
+  the
+  multiplex
+  participation
+  coefficients
+  with
+  selected
+  countries
+  marked</span> </p></td>
+</tr><tr id="TBL-26-30-"><td class="td01" id="TBL-26-30-1" style="text-align:left;">
+<!-- l. 261 --><p class="noindent"><span class="ec-lmtt-9">plot_set_sizes</span> </p></td><td class="td11" id="TBL-26-30-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-30-3" style="text-align:left;">
+<!-- l. 261 --><p class="noindent"><span class="ec-lmr-9">Share
+  of
+  articles
+  by
+  the
+  number
+  of
+  goals
+  they
+  mention
+  (size_distribution)</span> </p></td>
+</tr><tr id="TBL-26-31-"><td class="td01" id="TBL-26-31-1" style="text-align:left;">
+<!-- l. 262 --><p class="noindent"><span class="ec-lmtt-9">plot_itemsets</span> </p></td><td class="td11" id="TBL-26-31-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-31-3" style="text-align:left;">
+<!-- l. 262 --><p class="noindent"><span class="ec-lmr-9">Supports
+  of
+  the
+  top
+  itemsets
+  (supports
+  or
+  closed)
+  as
+  bars</span> </p></td>
+</tr><tr id="TBL-26-32-"><td class="td01" id="TBL-26-32-1" style="text-align:left;">
+<!-- l. 263 --><p class="noindent"><span class="ec-lmtt-9">plot_higher_order_gain</span> </p></td><td class="td11" id="TBL-26-32-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-32-3" style="text-align:left;">
+<!-- l. 263 --><p class="noindent"><span class="ec-lmr-9">Observed
+  /
+  pairwise-predicted
+  support
+  of
+  goal
+  triples
+  (Kirkwood
+  approximation)</span> </p></td>
+</tr><tr id="TBL-26-33-"><td class="td01" id="TBL-26-33-1" style="text-align:left;">
+<!-- l. 264 --><p class="noindent"><span class="ec-lmtt-9">plot_confidence</span> </p></td><td class="td11" id="TBL-26-33-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-33-3" style="text-align:left;">
+<!-- l. 264 --><p class="noindent"><span class="ec-lmr-9">Distribution
+  of
+  the
+  maximal
+  confidence
+  of
+  topic
+  edges,
+  weighted
+  by
+  edge
+  weight</span> </p></td>
+</tr><tr id="TBL-26-34-"><td class="td01" id="TBL-26-34-1" style="text-align:left;">
+<!-- l. 265 --><p class="noindent"><span class="ec-lmtt-9">plot_topic_backbone</span> </p></td><td class="td11" id="TBL-26-34-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-34-3" style="text-align:left;">
+<!-- l. 265 --><p class="noindent"><span class="ec-lmr-9">Draw
+  a
+  topic
+  backbone
+  (NetworkX
+  graph)
+  with
+  node
+  size
+  by
+  article
+  count</span> </p></td>
+</tr><tr id="TBL-26-35-"><td class="td01" id="TBL-26-35-1" style="text-align:left;">
+<!-- l. 266 --><p class="noindent"><span class="ec-lmtt-9">plot_lens_breadth</span> </p></td><td class="td11" id="TBL-26-35-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-35-3" style="text-align:left;">
+<!-- l. 266 --><p class="noindent"><span class="ec-lmr-9">Number
+  of
+  codes
+  per
+  group
+  of
+  a
+  lens,
+  split
+  into
+  codes
+  owned
+  by
+  one
+  group
+  and
+  shared
+  codes</span> </p></td>
+</tr><tr id="TBL-26-36-"><td class="td01" id="TBL-26-36-1" style="text-align:left;">
+<!-- l. 267 --><p class="noindent"><span class="ec-lmtt-9">plot_column_costs</span> </p></td><td class="td11" id="TBL-26-36-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-36-3" style="text-align:left;">
+<!-- l. 267 --><p class="noindent"><span class="ec-lmr-9">Bytes
+  billed
+  per
+  GKG
+  column
+  for
+  one
+  year
+  (log
+  scale);
+  the
+  columns
+  the
+  lens
+  pipeline
+  reads
+  are
+  marked</span> </p></td>
+</tr><tr id="TBL-26-37-"><td class="td01" id="TBL-26-37-1" style="text-align:left;">
+<!-- l. 268 --><p class="noindent"><span class="ec-lmtt-9">plot_cost_scenarios</span> </p></td><td class="td11" id="TBL-26-37-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-37-3" style="text-align:left;">
+<!-- l. 268 --><p class="noindent"><span class="ec-lmr-9">Bars
+  of
+  the
+  bytes
+  scanned
+  by
+  alternative
+  designs
+  (scenario_table)</span> </p></td>
+</tr><tr id="TBL-26-38-"><td class="td01" id="TBL-26-38-1" style="text-align:left;">
+<!-- l. 269 --><p class="noindent"><span class="ec-lmtt-9">plot_equivalence</span> </p></td><td class="td11" id="TBL-26-38-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-38-3" style="text-align:left;">
+<!-- l. 269 --><p class="noindent"><span class="ec-lmr-9">Counts
+  from
+  the
+  pandas
+  twin
+  against
+  the
+  BigQuery
+  reference
+  (log-log);
+  exact
+  agreement
+  lies
+  on
+  the
+  diagonal</span> </p></td>
+</tr><tr id="TBL-26-39-"><td class="td01" id="TBL-26-39-1" style="text-align:left;">
+<!-- l. 270 --><p class="noindent"><span class="ec-lmtt-9">sdg_label</span> </p></td><td class="td11" id="TBL-26-39-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-39-3" style="text-align:left;">
+<!-- l. 270 --><p class="noindent"><span class="ec-lmr-9">"6
+  Clean
+  water
+  and
+  sanitation",
+  shortened
+  with
+  an
+  ellipsis
+  to
+  width
+  characters</span> </p></td>
+</tr><tr id="TBL-26-40-"><td class="td01" id="TBL-26-40-1" style="text-align:left;">
+<!-- l. 271 --><p class="noindent"><span class="ec-lmtt-9">finish</span> </p></td><td class="td11" id="TBL-26-40-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-40-3" style="text-align:left;">
+<!-- l. 271 --><p class="noindent"><span class="ec-lmr-9">Common
+  finish:
+  light
+  grid
+  on
+  one
+  axis,
+  left-aligned
+  title,
+  recessive
+  spines</span> </p></td>
+</tr><tr id="TBL-26-41-"><td class="td01" id="TBL-26-41-1" style="text-align:left;">
+<!-- l. 272 --><p class="noindent"><span class="ec-lmtt-9">despine</span> </p></td><td class="td11" id="TBL-26-41-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">function  </span></td><td class="td10" id="TBL-26-41-3" style="text-align:left;">
+<!-- l. 272 --><p class="noindent"><span class="ec-lmr-9">Hide
+  the
+  spines
+  not
+  listed
+  in
+  keep
+  and
+  use
+  a
+  recessive
+  grey
+  for
+  the
+  others</span> </p></td>
+</tr><tr id="TBL-26-42-"><td class="td01" id="TBL-26-42-1" style="text-align:left;">
+<!-- l. 273 --><p class="noindent"><span class="ec-lmtt-9">BRAND</span> </p></td><td class="td11" id="TBL-26-42-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-26-42-3" style="text-align:left;">
+<!-- l. 273 --><p class="noindent"><span class="ec-lmr-9">Pannon
+  blue,
+  the
+  structure
+  colour</span> </p></td>
+</tr><tr id="TBL-26-43-"><td class="td01" id="TBL-26-43-1" style="text-align:left;">
+<!-- l. 274 --><p class="noindent"><span class="ec-lmtt-9">NAVY</span> </p></td><td class="td11" id="TBL-26-43-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-26-43-3" style="text-align:left;">
+<!-- l. 274 --><p class="noindent"><span class="ec-lmr-9">Dark
+  background
+  colour</span> </p></td>
+</tr><tr id="TBL-26-44-"><td class="td01" id="TBL-26-44-1" style="text-align:left;">
+<!-- l. 275 --><p class="noindent"><span class="ec-lmtt-9">INK</span> </p></td><td class="td11" id="TBL-26-44-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-26-44-3" style="text-align:left;">
+<!-- l. 275 --><p class="noindent"><span class="ec-lmr-9">Text
+  colour</span> </p></td>
+</tr><tr id="TBL-26-45-"><td class="td01" id="TBL-26-45-1" style="text-align:left;">
+<!-- l. 276 --><p class="noindent"><span class="ec-lmtt-9">GRAY</span> </p></td><td class="td11" id="TBL-26-45-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-26-45-3" style="text-align:left;">
+<!-- l. 276 --><p class="noindent"><span class="ec-lmr-9">Recessive
+  grey</span> </p></td>
+</tr><tr id="TBL-26-46-"><td class="td01" id="TBL-26-46-1" style="text-align:left;">
+<!-- l. 277 --><p class="noindent"><span class="ec-lmtt-9">VERM</span> </p></td><td class="td11" id="TBL-26-46-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-26-46-3" style="text-align:left;">
+<!-- l. 277 --><p class="noindent"><span class="ec-lmr-9">Vermilion
+  accent</span> </p></td>
+</tr><tr id="TBL-26-47-"><td class="td01" id="TBL-26-47-1" style="text-align:left;">
+<!-- l. 278 --><p class="noindent"><span class="ec-lmtt-9">BRAND_SEQ</span> </p></td><td class="td11" id="TBL-26-47-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-26-47-3" style="text-align:left;">
+<!-- l. 278 --><p class="noindent"><span class="ec-lmr-9">Sequential
+  colour
+  map
+  (white
+  to
+  navy)</span> </p></td>
+</tr><tr id="TBL-26-48-"><td class="td01" id="TBL-26-48-1" style="text-align:left;">
+<!-- l. 279 --><p class="noindent"><span class="ec-lmtt-9">DIVERGING</span> </p></td><td class="td11" id="TBL-26-48-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-26-48-3" style="text-align:left;">
+<!-- l. 279 --><p class="noindent"><span class="ec-lmr-9">Diverging
+  colour
+  map
+  (vermilion
+  –
+  white
+  –
+  blue)</span> </p></td>
+</tr><tr id="TBL-26-49-"><td class="td01" id="TBL-26-49-1" style="text-align:left;">
+<!-- l. 280 --><p class="noindent"><span class="ec-lmtt-9">OKABE_ITO</span> </p></td><td class="td11" id="TBL-26-49-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-26-49-3" style="text-align:left;">
+<!-- l. 280 --><p class="noindent"><span class="ec-lmr-9">Okabe–Ito
+  categorical
+  palette</span> </p></td>
+</tr><tr id="TBL-26-50-"><td class="td01" id="TBL-26-50-1" style="text-align:left;">
+<!-- l. 281 --><p class="noindent"><span class="ec-lmtt-9">CATEGORICAL</span> </p></td><td class="td11" id="TBL-26-50-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-26-50-3" style="text-align:left;">
+<!-- l. 281 --><p class="noindent"><span class="ec-lmr-9">Okabe–Ito
+  palette
+  extended
+  to
+  16
+  colours</span> </p></td>
+</tr><tr id="TBL-26-51-"><td class="td01" id="TBL-26-51-1" style="text-align:left;">
+<!-- l. 282 --><p class="noindent"><span class="ec-lmtt-9">REGION_COLORS</span> </p></td><td class="td11" id="TBL-26-51-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-26-51-3" style="text-align:left;">
+<!-- l. 282 --><p class="noindent"><span class="ec-lmr-9">Colours
+  of
+  the
+  case-study
+  units</span> </p></td>
+</tr><tr id="TBL-26-52-"><td class="td01" id="TBL-26-52-1" style="text-align:left;">
+<!-- l. 283 --><p class="noindent"><span class="ec-lmtt-9">SDG_COLORS</span> </p></td><td class="td11" id="TBL-26-52-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-26-52-3" style="text-align:left;">
+<!-- l. 283 --><p class="noindent"><span class="ec-lmr-9">Official
+  colours
+  of
+  the
+  17
+  goals</span> </p></td>
+</tr><tr id="TBL-26-53-"><td class="td01" id="TBL-26-53-1" style="text-align:left;">
+<!-- l. 284 --><p class="noindent"><span class="ec-lmtt-9">SDG_LINE_COLORS</span> </p></td><td class="td11" id="TBL-26-53-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-9">constant  </span></td><td class="td10" id="TBL-26-53-3" style="text-align:left;">
+<!-- l. 284 --><p class="noindent"><span class="ec-lmr-9">Darker
+  variants
+  of
+  four
+  goal
+  colours
+  for
+  thin
+  lines</span> </p></td>
+</tr>
+<tr id="TBL-26-11-"><td class="td01" colspan="3" id="TBL-26-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webap1.html"></a> </p>
+<nav class='pager'><a class='prev' href='11-validity-reproduction-and-limits.html'><small>Previous</small>Validity, reproduction and limits</a><a class='next' href='b-the-example-gallery.html'><small>Next</small>The example gallery</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x14-65000A.1'>A.1 gkgnet : Core objects</a></li><li><a href='#x14-66000A.2'>A.2 gkgnet.lens : Lenses</a></li><li><a href='#x14-67000A.3'>A.3 gkgnet.sql : SQL builders</a></li><li><a href='#x14-68000A.4'>A.4 gkgnet.bq : BigQuery session</a></li><li><a href='#x14-69000A.5'>A.5 gkgnet.costs : Cost model</a></li><li><a href='#x14-70000A.6'>A.6 gkgnet.local : pandas twin</a></li><li><a href='#x14-71000A.7'>A.7 gkgnet.datasets : Data sets</a></li><li><a href='#x14-72000A.8'>A.8 gkgnet.timeseries : Attention over time</a></li><li><a href='#x14-73000A.9'>A.9 gkgnet.interlink : Interlinkages</a></li><li><a href='#x14-74000A.10'>A.10 gkgnet.multilayer : Countries and layers</a></li><li><a href='#x14-75000A.11'>A.11 gkgnet.hypergraph : Hypergraphs</a></li><li><a href='#x14-76000A.12'>A.12 gkgnet.network : Networks</a></li><li><a href='#x14-77000A.13'>A.13 gkgnet.geo : Geography</a></li><li><a href='#x14-78000A.14'>A.14 gkgnet.taxonomy : Taxonomy of the 2021 package</a></li><li><a href='#x14-79000A.15'>A.15 gkgnet.reference : Reference implementation of the 2021 analyses</a></li><li><a href='#x14-80000A.16'>A.16 gkgnet.validate : Validation</a></li><li><a href='#x14-81000A.17'>A.17 gkgnet.viz : Visualization</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 the authors, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../gkgnet-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">gkgnet</a> (MIT) · <code>pip install gkgnet</code></footer>
+</body>
+</html>

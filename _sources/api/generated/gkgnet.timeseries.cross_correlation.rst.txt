@@ -1,0 +1,12 @@
+﻿gkgnet.timeseries.cross\_correlation
+====================================
+
+.. currentmodule:: gkgnet.timeseries
+
+.. autofunction:: cross_correlation
+
+.. include:: gkgnet.timeseries.cross_correlation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

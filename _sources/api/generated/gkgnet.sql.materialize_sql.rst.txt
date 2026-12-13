@@ -1,0 +1,12 @@
+﻿gkgnet.sql.materialize\_sql
+===========================
+
+.. currentmodule:: gkgnet.sql
+
+.. autofunction:: materialize_sql
+
+.. include:: gkgnet.sql.materialize_sql.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

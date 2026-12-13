@@ -1,0 +1,12 @@
+﻿gkgnet.multilayer.profiles
+==========================
+
+.. currentmodule:: gkgnet.multilayer
+
+.. autofunction:: profiles
+
+.. include:: gkgnet.multilayer.profiles.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

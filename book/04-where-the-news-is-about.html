@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>4 Where the news is about: locations and regions · Networks of News Attention in Python</title>
+<meta name="description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor, Gergely Honti, Viktor Sebestyén" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/gkgnet/book/04-where-the-news-is-about.html" />
+<meta property="og:title" content="4 Where the news is about: locations and regions · Networks of News Attention in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/gkgnet/book/04-where-the-news-is-about.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/gkgnet/book/cover.png" />
+<meta property="og:description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Networks of News Attention in Python</b><small>Monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph. The gkgnet toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../gkgnet-book.pdf'>PDF</a><a href='../gkgnet-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-news-attention-as-a-sustainability.html'><span class='num'>1</span>News attention as a sustainability signal</a></li><li><a href='02-the-global-knowledge-graph-on.html'><span class='num'>2</span>The Global Knowledge Graph on BigQuery</a></li><li><a href='03-lenses-from-thousands-of-themes.html'><span class='num'>3</span>Lenses: from thousands of themes to a few goals</a></li><li class='current'><a href='04-where-the-news-is-about.html'><span class='num'>4</span>Where the news is about: locations and regions</a></li><li><a href='05-the-pipeline-one-scan-compact.html'><span class='num'>5</span>The pipeline: one scan, compact tables, verified aggregates</a></li><li><a href='06-attention-over-time.html'><span class='num'>6</span>Attention over time</a></li><li><a href='07-interlinkages-between-the-goals.html'><span class='num'>7</span>Interlinkages between the goals</a></li><li><a href='08-countries-and-layers.html'><span class='num'>8</span>Countries and layers</a></li><li><a href='09-beyond-pairs-goal-combinations-as.html'><span class='num'>9</span>Beyond pairs: goal combinations as hypergraphs</a></li><li><a href='10-topic-networks-and-taxonomy-implied.html'><span class='num'>10</span>Topic networks and taxonomy-implied edges</a></li><li><a href='11-validity-reproduction-and-limits.html'><span class='num'>11</span>Validity, reproduction and limits</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="chapterHead" id="where-the-news-is-about-locations-and-regions"><span class="titlemark">Chapter 4</span><br/> <a id="x6-250004"></a>Where the news is about: locations and regions</h2>
+<div class="box roadmap">
+<!-- l. 4 --><p class="indent">   Country statistics depend on what counts as a mention of a country. This
+chapter describes the location types of the Global Knowledge Graph, measures
+how strongly the choice between them changes the results – for one choice the
+United States disappears from the data –, explains the country codes, which
+differ from the ISO standard in treacherous ways, and defines the regions of the
+case studies.
+</p>
+</div>
+<h3 class="sectionHead" id="location-types"><span class="titlemark">4.1   </span> <a id="x6-260004.1"></a>Location types</h3>
+<!-- l. 9 --><p class="noindent">Each location block of the GKG starts with a type code (fig. <a href="#a-location-block-of-the-gkg">4.1</a>): 1 country, 2
+US state, 3 US city or landmark, 4 city or landmark outside the United States, 5
+first-order administrative division outside the United States [<a id="x6-26001"></a><a id="page.63"></a><a href="#X0-gdelt2015gkg">13</a>]. The third field
+is the FIPS code of the country. An article about a flood in Szeged carries a
+type-4 block with the country code HU, and perhaps a type-1 block for
+Hungary.
+</p>
+<figure class="figure">
+<!-- l. 12 --><p class="noindent" id="a-location-block-of-the-gkg"><img alt="Figure 4.1" src="main_web7x.svg"/>
+<a id="x6-26002r1"></a>
+</p>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Figure 4.1. </span></span><span class="content"><span class="ec-lmr-10">A location block of the </span><span class="ec-lmtt-10">Locations </span><span class="ec-lmr-10">column (fields separated by </span><span class="ec-lmtt-10">#</span><span class="ec-lmr-10">; the
+coordinates and the feature identifier are illustrative). </span><span class="ec-lmtt-10">gkgnet </span><span class="ec-lmr-10">keeps the type and
+the FIPS country code.</span>
+</span></figcaption><!-- tex4ht:label?: x6-26002r1  -->
+</figure>
+<!-- l. 34 --><p class="indent">   The 2021 scripts kept type 4 only. Because US cities are type 3, this choice
+assigns almost no article to the United States. Table <a href="#location-types-and-country-statistics">4.1</a> shows the effect on a
+twelve-day sample of 2019 (the 15th of every month), computed from
+one compact table with the location-type presets of the package. Using
+every type finds 254 countries and 961 093 article mentions of the United
+States; type 4 alone finds 235 countries and 5 mentions of the United
+States, and the total number of country mentions falls to a third. Our
+reproduction of the published 2019 country table succeeded only with all five
+types (section <a href="11-validity-reproduction-and-limits.html#reproducing-the-tables">11.1</a>); another published table matches the city types
+3 and 4 up to a constant factor. <span class="ec-lmtt-10x-x-109">gkgnet </span>therefore treats the selection
+as an explicit parameter with named presets; the bundled data use all
+types.
+</p>
+<div class="table">
+<!-- l. 36 --><p class="indent"> </p><figure class="float" id="x6-26003r1"><span id="location-types-and-country-statistics"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table 4.1.  </span></span><span class="content"><span class="ec-lmr-10">Country  statistics  of  a  twelve-day  sample  of  2019  (articles  with  a
+World Bank topic) under different location-type selections: number of countries, all
+country mentions, and mentions of the United States and of Hungary.</span> </span></figcaption><!-- tex4ht:label?: x6-26003r1  -->
+<div class="tabular">
+<table class="tabular" id="TBL-3"><colgroup id="TBL-3-1g"><col id="TBL-3-1"/><col id="TBL-3-2"/><col id="TBL-3-3"/><col id="TBL-3-4"/><col id="TBL-3-5"/><col id="TBL-3-6"/></colgroup><tr id="TBL-3-1-"><td class="td01" id="TBL-3-1-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">Types  </span></td><td class="td11" id="TBL-3-1-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmr-10">preset                   </span></td><td class="td11" id="TBL-3-1-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">countries  </span></td><td class="td11" id="TBL-3-1-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">mentions  </span></td><td class="td11" id="TBL-3-1-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">US  </span></td><td class="td10" id="TBL-3-1-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">HU</span></td>
+</tr><tr id="TBL-3-2-"><td class="td01" id="TBL-3-2-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">1–5      </span></td><td class="td11" id="TBL-3-2-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">all              </span></td><td class="td11" id="TBL-3-2-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">254  </span></td><td class="td11" id="TBL-3-2-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">6 072 153  </span></td><td class="td11" id="TBL-3-2-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">961 093  </span></td><td class="td10" id="TBL-3-2-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">23 830</span></td></tr><tr id="TBL-3-3-"><td class="td01" id="TBL-3-3-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">1, 4, 5 </span></td><td class="td11" id="TBL-3-3-2" style="text-align:left; white-space:nowrap;"> </td><td class="td11" id="TBL-3-3-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">254 </span></td><td class="td11" id="TBL-3-3-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">5 640 279 </span></td><td class="td11" id="TBL-3-3-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">529 219 </span></td><td class="td10" id="TBL-3-3-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">23 830</span></td>
+</tr><tr id="TBL-3-4-"><td class="td01" id="TBL-3-4-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">2–5      </span></td><td class="td11" id="TBL-3-4-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">subnational      </span></td><td class="td11" id="TBL-3-4-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">235  </span></td><td class="td11" id="TBL-3-4-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2 827 964  </span></td><td class="td11" id="TBL-3-4-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">701 750  </span></td><td class="td10" id="TBL-3-4-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">8 608</span></td>
+</tr><tr id="TBL-3-5-"><td class="td01" id="TBL-3-5-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">3, 4      </span></td><td class="td11" id="TBL-3-5-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">city             </span></td><td class="td11" id="TBL-3-5-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">235  </span></td><td class="td11" id="TBL-3-5-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2 614 025  </span></td><td class="td11" id="TBL-3-5-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">520 977  </span></td><td class="td10" id="TBL-3-5-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">8 526</span></td>
+</tr><tr id="TBL-3-6-"><td class="td01" id="TBL-3-6-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">1         </span></td><td class="td11" id="TBL-3-6-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">country          </span></td><td class="td11" id="TBL-3-6-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">248  </span></td><td class="td11" id="TBL-3-6-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">4 727 323  </span></td><td class="td11" id="TBL-3-6-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">529 218  </span></td><td class="td10" id="TBL-3-6-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">19 776</span></td>
+</tr><tr id="TBL-3-7-"><td class="td01" id="TBL-3-7-1" style="text-align:left; white-space:nowrap;"><span class="ec-lmr-10">4         </span></td><td class="td11" id="TBL-3-7-2" style="text-align:left; white-space:nowrap;"> <span class="ec-lmtt-10">mendeley_scripts </span></td><td class="td11" id="TBL-3-7-3" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">235  </span></td><td class="td11" id="TBL-3-7-4" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">2 093 053  </span></td><td class="td11" id="TBL-3-7-5" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">5  </span></td><td class="td10" id="TBL-3-7-6" style="text-align:right; white-space:nowrap;"> <span class="ec-lmr-10">8 526</span></td>
+</tr></table> </div>
+</figure>
+</div>
+<h3 class="sectionHead" id="country-codes"><span class="titlemark">4.2   </span> <a id="x6-270004.2"></a>Country codes</h3>
+<!-- l. 50 --><p class="noindent">The GKG uses FIPS 10-4 codes, not ISO 3166. The two systems differ in many
+places, often with codes that exist in both: Germany is GM, Czechia EZ, Slovakia
+LO, Austria AU, Australia AS, and RS is Russia, not Serbia (RI). A silent join
+with ISO codes therefore produces plausible but wrong country statistics. <span class="ec-lmtt-10x-x-109">gkgnet</span>
+ships a lookup of FIPS, ISO alpha-2 and alpha-3 codes, English names and UN
+regions (<span class="ec-lmtt-10x-x-109">geo.countries()</span>), built from the open <span class="ec-lmtt-10x-x-109">country-codes </span>data
+package and the NOAA list of FIPS codes; <span class="ec-lmtt-10x-x-109">geo.fips_iso_conflicts </span>flags
+ISO codes to which several FIPS codes map, a source of silent double
+counting. In the bundled data 0.6 % of country mentions use codes absent
+from both sources (mainly RB, OS and OC); they are kept under their
+code.
+</p>
+<div class="box hintbox">
+<!-- l. 52 --><p class="noindent"><span class="ec-lmbx-10x-x-109">Never join GKG countries on ISO codes</span>
+</p><!-- l. 53 --><p class="indent">   Convert FIPS codes with <span class="ec-lmtt-10x-x-109">geo.countries() </span>before joining news statistics
+with indicator data, and check the result on a few codes that differ between the
+systems (AU, AS, GM, RS, EZ, LO). A join that “works” without errors is not
+evidence of a correct join.
+</p>
+</div>
+<h3 class="sectionHead" id="regions"><span class="titlemark">4.3   </span> <a id="x6-280004.3"></a>Regions</h3>
+<!-- l. 58 --><p class="noindent">An article belongs to a region when it mentions at least one member country.
+The case studies use four regions: the whole world, Hungary, the Visegrád
+Group (HU, PL, EZ, LO) and the 27 member states of the European
+Union. Regions are counted per article, not as a sum over countries, so an
+article mentioning Poland and Slovakia counts once for the V4. Over the
+twelve complete months the regions held 74.7 million (world), 20.2 million
+                                                                     
+
+                                                                     
+(EU27), 2.11 million (V4) and 0.61 million (Hungary) SDG-coded articles.
+Further regions are dictionaries of FIPS codes passed to the aggregation
+(chapter <a href="05-the-pipeline-one-scan-compact.html#the-pipeline-one-scan-compact-tables-verified-aggregates">5</a>).
+</p>
+<!-- l. 60 --><pre class="lstinputlisting" id="listing-8"><span class="label"><a id="x6-28001r47"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">geo</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">DEFAULT_REGIONS</span></span><span style="color:#000000"><span class="ec-lmtt-9">[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">V4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">],</span></span><span style="color:#000000"> <span class="ec-lmtt-9">[geo.fips_name(c)</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">for</span></span><span style="color:#000000"> <span class="ec-lmtt-9">c</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">in</span></span><span style="color:#000000"> <span class="ec-lmtt-9">(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">LO</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">EZ</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">GM</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">AU</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">AS</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">RS</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">])</span></span> 
+<span class="label"><a id="x6-28002r48"></a></span><span style="color:#000000"><span class="ec-lmtt-9">months</span></span><span style="color:#000000"> <span class="ec-lmtt-9">=</span> </span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sorted</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">ds</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">monthly</span></span><span style="color:#000000"><span class="ec-lmtt-9">(</span></span><span style="color:#000000"><span class="ec-lmtt-9">complete_only</span></span><span style="color:#000000"><span class="ec-lmtt-9">=</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">True</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">month</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">unique</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span> 
+<span class="label"><a id="x6-28003r49"></a></span><span style="color:#000000"><span class="ec-lmtt-9">units</span></span><span style="color:#000000"> <span class="ec-lmtt-9">= monthly[monthly.month.isin(months) &amp; (monthly.sdg == 0)].groupby(</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">unit</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">n</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">sum</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span> 
+<span class="label"><a id="x6-28004r50"></a></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">print</span></span><span style="color:#000000"><span class="ec-lmtt-9">((</span></span><span style="color:#000000"><span class="ec-lmtt-9">units</span></span><span style="color:#000000"><span class="ec-lmtt-9">[[</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">WORLD</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">EU27</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">V4</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">,</span></span><span style="color:#000000"> </span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#008662"><span class="ec-lmtt-9">HU</span></span><span style="color:#008662"><span class="ec-lmtt-9">"</span></span><span style="color:#000000"><span class="ec-lmtt-9">]]</span></span><span style="color:#000000"> <span class="ec-lmtt-9">/ 1e6).</span></span><span style="color:#285780"><span class="ec-lmtk-10x-x-90">round</span></span><span style="color:#000000"><span class="ec-lmtt-9">(2)</span></span><span style="color:#000000"><span class="ec-lmtt-9">.</span></span><span style="color:#000000"><span class="ec-lmtt-9">to_dict</span></span><span style="color:#000000"><span class="ec-lmtt-9">()</span></span><span style="color:#000000"><span class="ec-lmtt-9">)</span></span><span style="color:#000000">     </span><span style="color:#6B7785"><span class="ec-lmtti-10x-x-90">#</span></span><span style="color:#6B7785"> <span class="ec-lmtti-10x-x-90">million articles</span></span>
+   </pre><p>
+   Mentions are not subjects. An article may mention a country in passing, and
+large news markets mention themselves more often. Counts are therefore best
+read as shares and compared within a unit over time, or through relative indices
+such as the relative attention of chapter <a href="08-countries-and-layers.html#countries-and-layers">8</a>.
+   </p><div class="box summarybox">
+<!-- l. 64 --><p class="noindent"><span class="ec-lmbx-10x-x-109">In a nutshell: Geography of the news</span>
+</p><!-- l. 65 --><p class="indent">   A country is mentioned through location blocks of five types; the selection is
+a parameter with named presets (<span class="ec-lmtt-10x-x-109">all</span>, <span class="ec-lmtt-10x-x-109">country</span>, <span class="ec-lmtt-10x-x-109">city</span>, <span class="ec-lmtt-10x-x-109">subnational</span>,
+<span class="ec-lmtt-10x-x-109">mendeley_scripts</span>), and the choice changes country statistics by a factor of
+three – for type 4 alone the United States all but disappears. Country codes are
+FIPS 10-4, not ISO 3166; convert them before any join. Regions count an article
+once if it mentions any member. In <span class="ec-lmtt-10x-x-109">gkgnet</span>: <span class="ec-lmtt-10x-x-109">geo.resolve</span>, <span class="ec-lmtt-10x-x-109">geo.PRESETS</span>,
+<span class="ec-lmtt-10x-x-109">geo.countries</span>, <span class="ec-lmtt-10x-x-109">geo.fips_name</span>, <span class="ec-lmtt-10x-x-109">geo.DEFAULT_REGIONS</span>.
+</p>
+</div>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webch4.html"></a> </p>
+<nav class='pager'><a class='prev' href='03-lenses-from-thousands-of-themes.html'><small>Previous</small>Lenses: from thousands of themes to a few goals</a><a class='next' href='05-the-pipeline-one-scan-compact.html'><small>Next</small>The pipeline: one scan, compact tables, verified aggregates</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x6-260004.1'>4.1 Location types</a></li><li><a href='#x6-270004.2'>4.2 Country codes</a></li><li><a href='#x6-280004.3'>4.3 Regions</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 the authors, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../gkgnet-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">gkgnet</a> (MIT) · <code>pip install gkgnet</code></footer>
+</body>
+</html>

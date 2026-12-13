@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_emerging
+=========================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_emerging
+
+.. include:: gkgnet.viz.plot_emerging.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

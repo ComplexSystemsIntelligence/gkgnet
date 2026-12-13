@@ -1,0 +1,12 @@
+﻿gkgnet.timeseries.shares
+========================
+
+.. currentmodule:: gkgnet.timeseries
+
+.. autofunction:: shares
+
+.. include:: gkgnet.timeseries.shares.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

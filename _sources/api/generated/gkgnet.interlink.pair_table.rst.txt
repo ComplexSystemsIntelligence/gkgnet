@@ -1,0 +1,12 @@
+﻿gkgnet.interlink.pair\_table
+============================
+
+.. currentmodule:: gkgnet.interlink
+
+.. autofunction:: pair_table
+
+.. include:: gkgnet.interlink.pair_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_share\_heatmap
+===============================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_share_heatmap
+
+.. include:: gkgnet.viz.plot_share_heatmap.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

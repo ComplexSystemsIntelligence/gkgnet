@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>C Method index and migration · Networks of News Attention in Python</title>
+<meta name="description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor, Gergely Honti, Viktor Sebestyén" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/gkgnet/book/c-method-index-and-migration.html" />
+<meta property="og:title" content="C Method index and migration · Networks of News Attention in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/gkgnet/book/c-method-index-and-migration.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/gkgnet/book/cover.png" />
+<meta property="og:description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Networks of News Attention in Python</b><small>Monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph. The gkgnet toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../gkgnet-book.pdf'>PDF</a><a href='../gkgnet-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-news-attention-as-a-sustainability.html'><span class='num'>1</span>News attention as a sustainability signal</a></li><li><a href='02-the-global-knowledge-graph-on.html'><span class='num'>2</span>The Global Knowledge Graph on BigQuery</a></li><li><a href='03-lenses-from-thousands-of-themes.html'><span class='num'>3</span>Lenses: from thousands of themes to a few goals</a></li><li><a href='04-where-the-news-is-about.html'><span class='num'>4</span>Where the news is about: locations and regions</a></li><li><a href='05-the-pipeline-one-scan-compact.html'><span class='num'>5</span>The pipeline: one scan, compact tables, verified aggregates</a></li><li><a href='06-attention-over-time.html'><span class='num'>6</span>Attention over time</a></li><li><a href='07-interlinkages-between-the-goals.html'><span class='num'>7</span>Interlinkages between the goals</a></li><li><a href='08-countries-and-layers.html'><span class='num'>8</span>Countries and layers</a></li><li><a href='09-beyond-pairs-goal-combinations-as.html'><span class='num'>9</span>Beyond pairs: goal combinations as hypergraphs</a></li><li><a href='10-topic-networks-and-taxonomy-implied.html'><span class='num'>10</span>Topic networks and taxonomy-implied edges</a></li><li><a href='11-validity-reproduction-and-limits.html'><span class='num'>11</span>Validity, reproduction and limits</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li class='current'><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="appendixHead" id="method-index-and-migration"><span class="titlemark">Appendix C</span><br/> <a id="x16-91000C"></a>Method index and migration</h2>
+<!-- l. 3 --><p class="noindent">This appendix lists the methods of the book with their functions in <span class="ec-lmtt-10x-x-109">gkgnet </span>and
+their origins, and explains how to move from the 2021 scripts to the package.
+<span class="ec-lmri-10x-x-109">Group </span>marks methods and data developed by the authors at the University of
+Pannonia, <span class="ec-lmri-10x-x-109">new </span>methods introduced in this book; the others implement methods
+of the literature.
+<a id="x16-91001r1"></a></p> <!-- l. 7 --><div class="longtable"> <table class="longtable" id="TBL-35"><colgroup id="TBL-35-1g"><col id="TBL-35-1"/><col id="TBL-35-2"/><col id="TBL-35-3"/></colgroup>
+<tr id="TBL-35-1-"><td class="td01" colspan="3" id="TBL-35-1-1" style="text-align:left;"></td></tr><tr id="TBL-35-2-"><td class="td01" id="TBL-35-2-1" style="text-align:left;">
+<!-- l. 7 --><p class="noindent"><span class="ec-lmr-10">Method</span> </p></td><td class="td11" id="TBL-35-2-2" style="text-align:left;">
+<!-- l. 7 --><p class="noindent"><span class="ec-lmr-10">API</span> </p></td><td class="td10" id="TBL-35-2-3" style="text-align:left;">
+<!-- l. 7 --><p class="noindent"><span class="ec-lmr-10">Origin</span> </p></td>
+</tr><tr id="TBL-35-3-"><td class="td01" colspan="3" id="TBL-35-3-1" style="text-align:left;"></td></tr><tr id="TBL-35-5-"><td class="td01" id="TBL-35-5-1" style="text-align:left;"> </td><td class="td11" id="TBL-35-5-2" style="text-align:left;"> </td><td class="td10" id="TBL-35-5-3" style="text-align:left;">
+</td></tr>
+<tr id="TBL-35-14-"><td class="td01" colspan="3" id="TBL-35-14-1" style="text-align:left;"><div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">Data and extraction</span></div>
+</td></tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-15-"><td class="td01" id="TBL-35-15-1" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">World
+Bank
+–
+SDG
+mapping
+of
+1120
+topics
+(group)</span> </p></td><td class="td11" id="TBL-35-15-2" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmtt-10">sdg_lens</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">wb_sdg_mapping</span> </p></td><td class="td10" id="TBL-35-15-3" style="text-align:left;">
+<!-- l. 11 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91002"></a><a id="page.305"></a><a href="#X0-honti2021dib"><span class="ec-lmr-10">1</span></a><span class="ec-lmr-10">,</span>
+<a id="x16-91003"></a><a href="#X0-honti2021mendeley"><span class="ec-lmr-10">16</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-16-"><td class="td01" id="TBL-35-16-1" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmr-10">SDG
+news
+statistics
+and
+networks
+from
+the
+GKG
+(group)</span> </p></td><td class="td11" id="TBL-35-16-2" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmtt-10">reference</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">sql.country_topic_sql</span> </p></td><td class="td10" id="TBL-35-16-3" style="text-align:left;">
+<!-- l. 12 --><p class="noindent"><span class="ec-lmr-10">[</span><a href="#X0-honti2021dib"><span class="ec-lmr-10">1</span></a><span class="ec-lmr-10">,</span>
+<a id="x16-91004"></a><a href="#X0-czvetko2021heliyon"><span class="ec-lmr-10">2</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-17-"><td class="td01" id="TBL-35-17-1" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">Global
+Knowledge
+Graph
+2.1</span> </p></td><td class="td11" id="TBL-35-17-2" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmtt-10">sql.GKG_TABLE</span> </p></td><td class="td10" id="TBL-35-17-3" style="text-align:left;">
+<!-- l. 13 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91005"></a><a href="#X0-leetaru2013gdelt"><span class="ec-lmr-10">12</span></a><span class="ec-lmr-10">,</span>
+<a id="x16-91006"></a><a href="#X0-gdelt2015gkg"><span class="ec-lmr-10">13</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-18-"><td class="td01" id="TBL-35-18-1" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmr-10">Lenses,
+bitmask
+encoding,
+mapping-induced
+co-occurrence
+(new)</span> </p></td><td class="td11" id="TBL-35-18-2" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmtt-10">Lens</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">custom_lens</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">Lens.article</span> </p></td><td class="td10" id="TBL-35-18-3" style="text-align:left;">
+<!-- l. 14 --><p class="noindent"><span class="ec-lmr-10">chapter </span><a href="03-lenses-from-thousands-of-themes.html#lenses-from-thousands-of-themes-to-a-few-goals"><span class="ec-lmr-10">3</span></a> </p></td>
+</tr><tr id="TBL-35-19-"><td class="td01" id="TBL-35-19-1" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">One-scan
+extraction
+into
+clustered
+compact
+tables
+(new)</span> </p></td><td class="td11" id="TBL-35-19-2" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmtt-10">sql.lens_materialize_sql</span> </p> </td><td class="td10" id="TBL-35-19-3" style="text-align:left;">
+<!-- l. 15 --><p class="noindent"><span class="ec-lmr-10">chapter </span><a href="05-the-pipeline-one-scan-compact.html#the-pipeline-one-scan-compact-tables-verified-aggregates"><span class="ec-lmr-10">5</span></a> </p></td>
+</tr><tr id="TBL-35-20-"><td class="td01" id="TBL-35-20-1" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmr-10">Two-stage
+aggregation
+by
+bitmask
+(new)</span> </p></td><td class="td11" id="TBL-35-20-2" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmtt-10">sql.lens_aggregate_sql</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">local.aggregate</span> </p></td><td class="td10" id="TBL-35-20-3" style="text-align:left;">
+<!-- l. 16 --><p class="noindent"><span class="ec-lmr-10">chapter </span><a href="05-the-pipeline-one-scan-compact.html#the-pipeline-one-scan-compact-tables-verified-aggregates"><span class="ec-lmr-10">5</span></a> </p></td>
+</tr><tr id="TBL-35-21-"><td class="td01" id="TBL-35-21-1" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmr-10">Cost
+guard
+and
+cost
+model
+(new)</span> </p></td><td class="td11" id="TBL-35-21-2" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmtt-10">bq.GKGSession</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">costs</span> </p></td><td class="td10" id="TBL-35-21-3" style="text-align:left;">
+<!-- l. 17 --><p class="noindent"><span class="ec-lmr-10">chapter </span><a href="02-the-global-knowledge-graph-on.html#the-global-knowledge-graph-on-bigquery"><span class="ec-lmr-10">2</span></a><span class="ec-lmr-10">,
+  [</span><a id="x16-91007"></a><a href="#X0-bigquerypricing"><span class="ec-lmr-10">14</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-22-"><td class="td01" id="TBL-35-22-1" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmr-10">Location-type
+presets,
+FIPS
+lookup
+(new)</span> </p></td><td class="td11" id="TBL-35-22-2" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmtt-10">geo.PRESETS</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">geo.countries</span> </p></td><td class="td10" id="TBL-35-22-3" style="text-align:left;">
+<!-- l. 18 --><p class="noindent"><span class="ec-lmr-10">chapter </span><a href="04-where-the-news-is-about.html#where-the-news-is-about-locations-and-regions"><span class="ec-lmr-10">4</span></a> </p></td>
+</tr><tr class="vspace" style="font-size:4.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-23-"><td class="td01" colspan="3" id="TBL-35-23-1" style="text-align:left;"><div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">Attention over time</span></div>
+</td></tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-24-"><td class="td01" id="TBL-35-24-1" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-10">Shares
+and
+multiplicative
+weekday
+adjustment</span> </p></td><td class="td11" id="TBL-35-24-2" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmtt-10">shares</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">weekday_adjust</span> </p></td><td class="td10" id="TBL-35-24-3" style="text-align:left;">
+<!-- l. 20 --><p class="noindent"><span class="ec-lmr-10">classical
+  seasonal
+  indices</span> </p></td>
+</tr><tr id="TBL-35-25-"><td class="td01" id="TBL-35-25-1" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmr-10">Robust
+anomalies
+(median,
+MAD,
+trailing
+window)</span> </p></td><td class="td11" id="TBL-35-25-2" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmtt-10">anomalies</span> </p></td><td class="td10" id="TBL-35-25-3" style="text-align:left;">
+<!-- l. 21 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91008"></a><a href="#X0-hampel1974"><span class="ec-lmr-10">20</span></a><span class="ec-lmr-10">,</span>
+<a id="x16-91009"></a><a href="#X0-rousseeuw1993"><span class="ec-lmr-10">21</span></a><span class="ec-lmr-10">,</span>
+<a id="x16-91010"></a><a href="#X0-leys2013"><span class="ec-lmr-10">22</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-26-"><td class="td01" id="TBL-35-26-1" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-10">Granger-type
+lead–lag
+tests
+with
+BIC
+lags</span> </p></td><td class="td11" id="TBL-35-26-2" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmtt-10">granger</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">lead_lag</span> </p></td><td class="td10" id="TBL-35-26-3" style="text-align:left;">
+<!-- l. 22 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91011"></a><a href="#X0-granger1969"><span class="ec-lmr-10">23</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-27-"><td class="td01" id="TBL-35-27-1" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmr-10">False
+discovery
+rate
+control</span> </p></td><td class="td11" id="TBL-35-27-2" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmtt-10">bh</span> </p></td><td class="td10" id="TBL-35-27-3" style="text-align:left;">
+<!-- l. 23 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91012"></a><a href="#X0-benjamini1995"><span class="ec-lmr-10">24</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr class="vspace" style="font-size:4.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-28-"><td class="td01" colspan="3" id="TBL-35-28-1" style="text-align:left;"><div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">Interlinkages</span></div>
+</td></tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-29-"><td class="td01" id="TBL-35-29-1" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">Lift
+(association
+strength),
+Jaccard</span> </p></td><td class="td11" id="TBL-35-29-2" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmtt-10">pair_table</span> </p></td><td class="td10" id="TBL-35-29-3" style="text-align:left;">
+<!-- l. 25 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91013"></a><a href="#X0-vaneck2009jasist"><span class="ec-lmr-10">25</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-30-"><td class="td01" id="TBL-35-30-1" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-10">Normalised
+PMI</span> </p></td><td class="td11" id="TBL-35-30-2" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmtt-10">pair_table
+ </span><span class="ec-lmr-10">(</span><span class="ec-lmtt-10">npmi</span><span class="ec-lmr-10">)</span> </p></td><td class="td10" id="TBL-35-30-3" style="text-align:left;">
+<!-- l. 26 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91014"></a><a href="#X0-bouma2009npmi"><span class="ec-lmr-10">26</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-31-"><td class="td01" id="TBL-35-31-1" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">Log-likelihood
+ratio</span>
+<!-- l. 27 --><math display="inline"><mi>G</mi><mn>2</mn></math> </p></td><td class="td11" id="TBL-35-31-2" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmtt-10">g2</span> </p></td><td class="td10" id="TBL-35-31-3" style="text-align:left;">
+<!-- l. 27 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91015"></a><a href="#X0-dunning1993"><span class="ec-lmr-10">27</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-32-"><td class="td01" id="TBL-35-32-1" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">Content-supported
+measures,
+induced
+share
+(new)</span> </p></td><td class="td11" id="TBL-35-32-2" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmtt-10">pair_table
+ </span><span class="ec-lmr-10">(</span><span class="ec-lmtt-10">*_sup</span><span class="ec-lmr-10">)</span> </p></td><td class="td10" id="TBL-35-32-3" style="text-align:left;">
+<!-- l. 28 --><p class="noindent"><span class="ec-lmr-10">chapter </span><a href="07-interlinkages-between-the-goals.html#interlinkages-between-the-goals"><span class="ec-lmr-10">7</span></a> </p></td>
+</tr><tr id="TBL-35-33-"><td class="td01" id="TBL-35-33-1" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">Regional
+contrasts,
+emerging
+pairs</span> </p></td><td class="td11" id="TBL-35-33-2" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmtt-10">contrast</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">emerging</span> </p></td><td class="td10" id="TBL-35-33-3" style="text-align:left;">
+<!-- l. 29 --><p class="noindent"><span class="ec-lmr-10">two-proportion
+  test</span> </p></td>
+</tr><tr class="vspace" style="font-size:4.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-34-"><td class="td01" colspan="3" id="TBL-35-34-1" style="text-align:left;"><div class="multicolumn" style="text-align:left; white-space:nowrap;"><span class="ec-lmbx-10">Countries, hypergraphs, topics</span></div>
+</td></tr><tr class="vspace" style="font-size:2.0pt"><td> </td><td> </td><td> </td></tr><tr id="TBL-35-35-"><td class="td01" id="TBL-35-35-1" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-10">Relative
+attention
+(Balassa
+index)</span> </p></td><td class="td11" id="TBL-35-35-2" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmtt-10">relative_attention</span> </p></td><td class="td10" id="TBL-35-35-3" style="text-align:left;">
+<!-- l. 31 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91016"></a><a href="#X0-balassa1965"><span class="ec-lmr-10">28</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-36-"><td class="td01" id="TBL-35-36-1" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-10">Multilayer
+networks
+of
+the
+goals
+(group)</span> </p></td><td class="td11" id="TBL-35-36-2" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmtt-10">multilayer.layers</span> </p></td><td class="td10" id="TBL-35-36-3" style="text-align:left;">
+<!-- l. 32 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91017"></a><a href="#X0-sebestyen2019jem"><span class="ec-lmr-10">8</span></a><span class="ec-lmr-10">,</span>
+<a id="x16-91018"></a><a href="#X0-sebestyen2019dib"><span class="ec-lmr-10">9</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-37-"><td class="td01" id="TBL-35-37-1" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmr-10">Multiplex
+participation
+coefficient</span> </p></td><td class="td11" id="TBL-35-37-2" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmtt-10">participation</span> </p></td><td class="td10" id="TBL-35-37-3" style="text-align:left;">
+<!-- l. 33 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91019"></a><a href="#X0-battiston2014pre"><span class="ec-lmr-10">29</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-38-"><td class="td01" id="TBL-35-38-1" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-10">Hypergraphs
+of
+goal
+sets</span> </p></td><td class="td11" id="TBL-35-38-2" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmtt-10">hypergraph</span> </p></td><td class="td10" id="TBL-35-38-3" style="text-align:left;">
+<!-- l. 34 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91020"></a><a href="#X0-battiston2020physrep"><span class="ec-lmr-10">30</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-39-"><td class="td01" id="TBL-35-39-1" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-10">Frequent
+and
+closed
+itemsets</span> </p></td><td class="td11" id="TBL-35-39-2" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmtt-10">supports</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">closed</span> </p></td><td class="td10" id="TBL-35-39-3" style="text-align:left;">
+<!-- l. 35 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91021"></a><a href="#X0-agrawal1994"><span class="ec-lmr-10">31</span></a><span class="ec-lmr-10">,</span>
+<a id="x16-91022"></a><a href="#X0-pasquier1999"><span class="ec-lmr-10">32</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-40-"><td class="td01" id="TBL-35-40-1" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-10">Higher-order
+gain
+(Kirkwood
+superposition,
+new
+use)</span> </p></td><td class="td11" id="TBL-35-40-2" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmtt-10">higher_order_gain</span> </p></td><td class="td10" id="TBL-35-40-3" style="text-align:left;">
+<!-- l. 36 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91023"></a><a href="#X0-kirkwood1935"><span class="ec-lmr-10">33</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-41-"><td class="td01" id="TBL-35-41-1" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">Taxonomy-implied
+edges
+by
+maximal
+confidence
+(new)</span> </p></td><td class="td11" id="TBL-35-41-2" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmtt-10">network.flag_implied</span> </p></td><td class="td10" id="TBL-35-41-3" style="text-align:left;">
+<!-- l. 37 --><p class="noindent"><span class="ec-lmr-10">chapter </span><a href="10-topic-networks-and-taxonomy-implied.html#topic-networks-and-taxonomyimplied-edges"><span class="ec-lmr-10">10</span></a> </p></td>
+</tr><tr id="TBL-35-42-"><td class="td01" id="TBL-35-42-1" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-10">Disparity
+filter
+backbone</span> </p></td><td class="td11" id="TBL-35-42-2" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmtt-10">network.disparity_filter</span> </p> </td><td class="td10" id="TBL-35-42-3" style="text-align:left;">
+<!-- l. 38 --><p class="noindent"><span class="ec-lmr-10">[</span><a id="x16-91024"></a><a href="#X0-serrano2009pnas"><span class="ec-lmr-10">34</span></a><span class="ec-lmr-10">]</span> </p></td>
+</tr><tr id="TBL-35-43-"><td class="td01" id="TBL-35-43-1" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">Top-</span><!-- l. 39 --><math display="inline"><mi>k</mi></math>
+<span class="ec-lmr-10">cosine
+backbone</span> </p></td><td class="td11" id="TBL-35-43-2" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmtt-10">network.top_k_backbone</span> </p></td><td class="td10" id="TBL-35-43-3" style="text-align:left;">
+<!-- l. 39 --><p class="noindent"><span class="ec-lmr-10">chapter </span><a href="10-topic-networks-and-taxonomy-implied.html#topic-networks-and-taxonomyimplied-edges"><span class="ec-lmr-10">10</span></a> </p></td>
+</tr>
+<tr id="TBL-35-11-"><td class="td01" colspan="3" id="TBL-35-11-1" style="text-align:left;"></td></tr>
+</table></div>
+<h3 class="likesectionHead" id="migration-from-the-scripts"> <a id="x16-92000"></a>Migration from the 2021 scripts</h3>
+<p id="migration-from-the-scripts1"><a id="Q1-16-186"></a>
+<!-- l. 45 --></p><p class="noindent">The 2021 data package [<a id="x16-92001"></a><a id="page.309"></a><a href="#X0-honti2021dib">1</a>, <a id="x16-92002"></a><a href="#X0-honti2021mendeley">16</a>] consists of the World Bank – SDG mapping,
+BigQuery scripts for the year 2019 and the resulting tables of country–topic
+counts; the accompanying articles analysed country and topic networks in Gephi.
+Table <a href="#the-scripts-and-their-counterparts-in-gkgnet">C.2</a> maps them to the package. Three differences matter in practice. First,
+every fixed choice of the scripts is a parameter: the period, the topic set (a lens of
+up to 62 groups instead of one goal per run), the location types (the preset
+<span class="ec-lmtt-10x-x-109">mendeley_scripts </span>reproduces type 4 alone) and the tone thresholds. Second, the
+scripts scanned the public table once per analysis; the package scans it once in
+total and computes every analysis from the compact table, which reduces the
+bytes scanned by one to two orders of magnitude (section <a href="02-the-global-knowledge-graph-on.html#designs-and-their-cost">2.3</a>). Third, pair
+statistics come in two versions, from all and from content-supported
+co-occurrence, and topic networks carry a flag for taxonomy-implied
+edges.
+</p>
+<div class="table">
+<!-- l. 47 --><p class="indent"> </p><figure class="float" id="x16-92003r2"><span id="the-scripts-and-their-counterparts-in-gkgnet"></span>
+<figcaption class="caption"><span class="id"><span class="ec-lmbx-10">Table C.2. </span></span><span class="content"><span class="ec-lmr-10">The 2021 scripts and their counterparts in </span><span class="ec-lmtt-10">gkgnet</span><span class="ec-lmr-10">.</span> </span></figcaption><!-- tex4ht:label?: x16-92003r2  -->
+<table class="tabular" id="TBL-38"><colgroup id="TBL-38-1g"><col id="TBL-38-1"/><col id="TBL-38-2"/></colgroup><tr id="TBL-38-1-"><td class="td01" id="TBL-38-1-1" style="text-align:left;"><!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">2021
+package</span> </p></td><td class="td10" id="TBL-38-1-2" style="text-align:left;"> <!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">gkgnet</span> </p></td>
+</tr><tr id="TBL-38-2-"><td class="td01" id="TBL-38-2-1" style="text-align:left;"><!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">mapping
+</span><span class="ec-lmtt-10">world_bank_to_sdg.csv</span> </p></td><td class="td10" id="TBL-38-2-2" style="text-align:left;"> <!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">sdg_lens()
+ </span><span class="ec-lmr-10">(bundled,
+  duplicates
+  removed),
+  </span><span class="ec-lmtt-10">taxonomy.load_wb_sdg
+ </span><span class="ec-lmr-10">(from
+  Mendeley
+  Data)</span> </p></td>
+</tr><tr id="TBL-38-3-"><td class="td01" id="TBL-38-3-1" style="text-align:left;"><!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">year
+2019,
+fixed
+in
+the
+SQL</span> </p></td><td class="td10" id="TBL-38-3-2" style="text-align:left;"> <!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">start</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">end
+ </span><span class="ec-lmr-10">or
+  </span><span class="ec-lmtt-10">days
+ </span><span class="ec-lmr-10">of
+  every
+  builder;
+  </span><span class="ec-lmtt-10">sql.sample_days
+ </span><span class="ec-lmr-10">for
+  systematic
+  samples</span> </p></td>
+</tr><tr id="TBL-38-4-"><td class="td01" id="TBL-38-4-1" style="text-align:left;"><!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">one
+goal
+(topic
+set)
+per
+run</span> </p></td><td class="td10" id="TBL-38-4-2" style="text-align:left;"> <!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">one
+  lens
+  with
+  all
+  groups
+  per
+  scan;
+  </span><span class="ec-lmtt-10">custom_lens
+ </span><span class="ec-lmr-10">for
+  other
+  mappings</span> </p></td>
+</tr><tr id="TBL-38-5-"><td class="td01" id="TBL-38-5-1" style="text-align:left;"><!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">location
+type
+4
+only</span> </p></td><td class="td10" id="TBL-38-5-2" style="text-align:left;"> <!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">loc_types
+ </span><span class="ec-lmr-10">(default
+  </span><span class="ec-lmtt-10">"all"</span><span class="ec-lmr-10">;
+  </span><span class="ec-lmtt-10">"mendeley_scripts"
+ </span><span class="ec-lmr-10">reproduces
+  the
+  scripts)</span> </p></td>
+</tr><tr id="TBL-38-6-"><td class="td01" id="TBL-38-6-1" style="text-align:left;"><!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">country–topic
+table</span> </p></td><td class="td10" id="TBL-38-6-2" style="text-align:left;"> <!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">sql.country_topic_sql
+ </span><span class="ec-lmr-10">on
+  a
+  slim
+  table,
+  </span><span class="ec-lmtt-10">reference.country_topic
+ </span><span class="ec-lmr-10">in
+  pandas;
+  the
+  kind
+  </span><span class="ec-lmtt-10">cm
+ </span><span class="ec-lmr-10">of
+  the
+  lens
+  pipeline</span> </p></td>
+</tr><tr id="TBL-38-7-"><td class="td01" id="TBL-38-7-1" style="text-align:left;"><!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">country
+network
+for
+Gephi</span> </p></td><td class="td10" id="TBL-38-7-2" style="text-align:left;"> <!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">sql.country_network_sql</span><span class="ec-lmr-10">,
+  the
+  kind
+  </span><span class="ec-lmtt-10">ce</span><span class="ec-lmr-10">;
+  </span><span class="ec-lmtt-10">network.export_gexf</span> </p></td>
+</tr><tr id="TBL-38-8-"><td class="td01" id="TBL-38-8-1" style="text-align:left;"><!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">topic
+network
+for
+Gephi</span> </p></td><td class="td10" id="TBL-38-8-2" style="text-align:left;"> <!-- l. 60 --><p class="noindent"><span class="ec-lmtt-10">sql.topic_network_sql</span><span class="ec-lmr-10">,
+  the
+  kinds
+  </span><span class="ec-lmtt-10">tn
+ </span><span class="ec-lmr-10">and
+  </span><span class="ec-lmtt-10">te</span><span class="ec-lmr-10">;
+  </span><span class="ec-lmtt-10">network.flag_implied</span> </p></td>
+</tr><tr id="TBL-38-9-"><td class="td01" id="TBL-38-9-1" style="text-align:left;"><!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">positive
+and
+negative
+news:
+tone</span>
+<!-- l. 60 --><math display="inline"><mo>&gt;</mo><mn>10</mn></math><span class="ec-lmr-10">,</span>
+<!-- l. 60 --><math display="inline"><mo>&lt;</mo><mo>−</mo><mn>10</mn></math> </p></td><td class="td10" id="TBL-38-9-2" style="text-align:left;"> <!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">parameters
+  </span><span class="ec-lmtt-10">pos</span><span class="ec-lmr-10">,
+  </span><span class="ec-lmtt-10">neg</span><span class="ec-lmr-10">;
+  the
+  lens
+  pipeline
+  counts
+  articles
+  with
+  negative
+  tone</span> </p></td>
+</tr><tr id="TBL-38-10-"><td class="td01" id="TBL-38-10-1" style="text-align:left;"><!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">version-2
+columns
+and
+document
+URL</span> </p></td><td class="td10" id="TBL-38-10-2" style="text-align:left;"> <!-- l. 60 --><p class="noindent"><span class="ec-lmr-10">version-1
+  columns
+  by
+  default;
+  </span><span class="ec-lmtt-10">keep_url
+ </span><span class="ec-lmr-10">and
+  </span><span class="ec-lmtt-10">keep_source
+ </span><span class="ec-lmr-10">of
+  </span><span class="ec-lmtt-10">sql.slim_select</span> </p></td>
+</tr></table>
+</figure>
+</div>
+<!-- l. 41 -->
+<!-- l. 41 --><p class="indent"> <a id="tailmain_webap3.html"></a> </p>
+<nav class='pager'><a class='prev' href='b-the-example-gallery.html'><small>Previous</small>The example gallery</a><a class='next' href='bibliography.html'><small>Next</small>Bibliography</a></nav>
+</main>
+<aside class="right"><nav class='onpage' aria-label='On this page'><p class='toc-title'>On this page</p><ul><li><a href='#x16-92000'>Migration from the 2021 scripts</a></li></ul></nav></aside>
+</div>
+<footer class='foot'>© 2026 the authors, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../gkgnet-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">gkgnet</a> (MIT) · <code>pip install gkgnet</code></footer>
+</body>
+</html>

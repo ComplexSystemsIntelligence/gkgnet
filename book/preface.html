@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Preface · Networks of News Attention in Python</title>
+<meta name="description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<meta name="author" content="János Abonyi, Tímea Czvetkó, Attila Ficsor, Gergely Honti, Viktor Sebestyén" />
+<link rel="canonical" href="https://complexsystemsintelligence.github.io/gkgnet/book/preface.html" />
+<meta property="og:title" content="Preface · Networks of News Attention in Python" />
+<meta property="og:type" content="book" />
+<meta property="og:url" content="https://complexsystemsintelligence.github.io/gkgnet/book/preface.html" />
+<meta property="og:image" content="https://complexsystemsintelligence.github.io/gkgnet/book/cover.png" />
+<meta property="og:description" content="Open-access book on measuring news attention to the Sustainable Development Goals with the GDELT Global Knowledge Graph on Google BigQuery and the gkgnet Python toolbox: cost-aware extraction, lenses, mapping-aware goal interlinkages, attention time series, multilayer country comparison, hypergraphs of goal combinations and topic backbones, with runnable examples on twelve months of bundled data." />
+<link rel="icon" href="../_static/favicon.png" />
+<link rel="stylesheet" href="main_web.css" />
+<link rel="stylesheet" href="web.css" />
+</head>
+<body class="">
+<header class='topbar'><a class='brand' href='index.html'><img src='logo.svg' alt='' width='34' height='34' /><span><b>Networks of News Attention in Python</b><small>Monitoring the Sustainable Development Goals with the GDELT Global Knowledge Graph. The gkgnet toolbox</small></span></a><nav class='toplinks'><a href='../'>Documentation</a><a href='../auto_examples/index.html' target="_blank" rel="noopener">Examples</a><a href='../gkgnet-book.pdf'>PDF</a><a href='../gkgnet-book.epub'>EPUB</a><a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">GitHub</a><a class='hub' href='https://complexsystemsintelligence.github.io/#textbooks'>All textbooks</a></nav></header>
+<div class="layout">
+<aside class="left"><nav class='toc' aria-label='Contents'><p class='toc-title'>Contents</p><ol><li class='current'><a href='preface.html'><span class='num'></span>Preface</a></li><li><a href='01-news-attention-as-a-sustainability.html'><span class='num'>1</span>News attention as a sustainability signal</a></li><li><a href='02-the-global-knowledge-graph-on.html'><span class='num'>2</span>The Global Knowledge Graph on BigQuery</a></li><li><a href='03-lenses-from-thousands-of-themes.html'><span class='num'>3</span>Lenses: from thousands of themes to a few goals</a></li><li><a href='04-where-the-news-is-about.html'><span class='num'>4</span>Where the news is about: locations and regions</a></li><li><a href='05-the-pipeline-one-scan-compact.html'><span class='num'>5</span>The pipeline: one scan, compact tables, verified aggregates</a></li><li><a href='06-attention-over-time.html'><span class='num'>6</span>Attention over time</a></li><li><a href='07-interlinkages-between-the-goals.html'><span class='num'>7</span>Interlinkages between the goals</a></li><li><a href='08-countries-and-layers.html'><span class='num'>8</span>Countries and layers</a></li><li><a href='09-beyond-pairs-goal-combinations-as.html'><span class='num'>9</span>Beyond pairs: goal combinations as hypergraphs</a></li><li><a href='10-topic-networks-and-taxonomy-implied.html'><span class='num'>10</span>Topic networks and taxonomy-implied edges</a></li><li><a href='11-validity-reproduction-and-limits.html'><span class='num'>11</span>Validity, reproduction and limits</a></li><li><a href='a-api-reference.html'><span class='num'>A</span>API reference</a></li><li><a href='b-the-example-gallery.html'><span class='num'>B</span>The example gallery</a></li><li><a href='c-method-index-and-migration.html'><span class='num'>C</span>Method index and migration</a></li><li><a href='bibliography.html'><span class='num'></span>Bibliography</a></li></ol></nav></aside>
+<main class="content">
+
+<!-- l. 1 -->
+<h2 class="likechapterHead" id="preface"> <a id="x2-1000"></a>Preface</h2>
+<p id="preface1"><a id="Q1-2-2"></a>
+<!-- l. 5 --></p><p class="noindent">In 2021 we published a data article and a small set of BigQuery scripts
+that turned the GDELT Global Knowledge Graph into statistics and
+networks about the seventeen Sustainable Development Goals [<a id="x2-1001"></a><a id="page.6"></a><a href="#X0-honti2021dib">1</a>, <a id="x2-1002"></a><a href="#X0-czvetko2021heliyon">2</a>].
+The idea was simple. The world’s online news is tagged every fifteen
+minutes with themes from the World Bank topical taxonomy; experts can
+map these themes to the goals; and the resulting counts show which
+sustainability problems receive attention, where, and together with which other
+problems.
+</p><!-- l. 7 --><p class="indent">   Five years later the same idea is easier to use and harder to use well. Easier,
+because the Global Knowledge Graph is still updated within the hour and
+BigQuery scans a year of it in seconds. Harder, because the scripts were tied to
+one year, one goal and one set of choices, and because several of those choices
+turned out to matter more than we had realised: which location types count as a
+mention of a country, how co-occurrence created by the mapping itself inflates
+goal–goal links, and how much of a topic network merely restates the taxonomy.
+This book documents <span class="ec-lmtt-10x-x-109">gkgnet</span>, the Python package that replaces the
+scripts, and it is also an account of what we learned while rebuilding
+them.
+   
+</p>
+<!-- l. 9 --><p class="noindent"><span class="paragraphHead" id="what-the-package-does"> <a id="x2-2000"></a><span class="ec-lmbx-10x-x-109">What the package does.</span></span>
+<span class="ec-lmtt-10x-x-109">gkgnet </span>scans the public table once, keeps for every article only what an
+analysis needs – the date, the tone, the codes of a <span class="ec-lmri-10x-x-109">lens </span>such as the SDG mapping,
+and the countries mentioned – and computes all further statistics from that
+compact record in the user’s own BigQuery project. The same computations exist
+in pandas, and the two implementations are checked against each other on real
+data. On top of these tables the package offers interlinkage measures that
+                                                                     
+
+                                                                     
+separate content from artefacts of the mapping, attention time series, country
+profiles and multilayer networks, a hypergraph view of goal combinations and
+topic backbones.
+   
+</p>
+<!-- l. 11 --><p class="noindent"><span class="paragraphHead" id="the-data-in-this-book"> <a id="x2-3000"></a><span class="ec-lmbx-10x-x-109">The data in this book.</span></span>
+   Every figure and number comes from the data bundled with the package: 79.9
+million SDG-coded articles published between 1 November 2025 and 28
+November 2026, extracted on 29 November 2026 within the free tier of a
+BigQuery sandbox. The case studies follow the water–energy–food–climate nexus
+(SDG 6, 7, 2 and 13), look out to health (SDG 3) and inequality (SDG 10), and
+compare Hungary with the Visegrád Group, the European Union and the
+world.
+   
+</p>
+<!-- l. 13 --><p class="noindent"><span class="paragraphHead" id="how-to-read-it"> <a id="x2-4000"></a><span class="ec-lmbx-10x-x-109">How to read it.</span></span>
+   Chapters 1 to 5 explain the data source, the cost model, lenses, geography
+and the extraction pipeline; read them before running your own queries.
+Chapters 6 to 10 each introduce one family of methods and apply it to the
+bundled data. Chapter <a href="11-validity-reproduction-and-limits.html#validity-reproduction-and-limits">11</a> collects the validation work, including the
+reproduction of the 2021 tables and the places where it fails. Every chapter opens
+with a short roadmap, concepts are drawn as diagrams, algorithms are stated in
+numbered boxes and every method section closes with a summary. All code
+shown in the book is taken from the example scripts of the package, and every
+figure of a computed result is produced by one of them (chapter <a href="b-the-example-gallery.html#the-example-gallery">B</a>); the scripts
+run unchanged as Jupyter notebooks from the online gallery. Chapter <a href="a-api-reference.html#api-reference">A</a> lists the
+public functions, chapter <a href="c-method-index-and-migration.html#method-index-and-migration">C</a> the origin of every method and the correspondence
+with the 2021 scripts.
+   
+</p>
+<!-- l. 15 --><p class="noindent"><span class="paragraphHead" id="acknowledgements"> <a id="x2-5000"></a><span class="ec-lmbx-10x-x-109">Acknowledgements.</span></span>
+   This work was supported by the National Research, Development and
+Innovation Office of Hungary (NKFIH) through the OTKA 143482 project. We
+thank the GDELT Project for keeping the Global Knowledge Graph open, and
+                                                                     
+
+                                                                     
+the World Bank for its topical taxonomy.
+</p><!-- l. 18 --><p class="noindent"><span class="ec-lmri-10x-x-109">Veszprém, November 2026                                                      The
+authors</span>
+</p>
+<!-- l. 1 -->
+<!-- l. 1 --><p class="indent"> <a id="tailmain_webli1.html"></a> </p>
+<nav class='pager'><a class='prev' href='index.html'><small>Previous</small>Title page</a><a class='next' href='01-news-attention-as-a-sustainability.html'><small>Next</small>News attention as a sustainability signal</a></nav>
+</main>
+<aside class="right"></aside>
+</div>
+<footer class='foot'>© 2026 the authors, University of Pannonia · licensed under <a href='https://creativecommons.org/licenses/by/4.0/' target="_blank" rel="noopener">CC BY 4.0</a> · web edition of the book, generated from the same LaTeX source as the <a href='../gkgnet-book.pdf'>PDF</a> · software: <a href='https://github.com/ComplexSystemsIntelligence/gkgnet' target="_blank" rel="noopener">gkgnet</a> (MIT) · <code>pip install gkgnet</code></footer>
+</body>
+</html>

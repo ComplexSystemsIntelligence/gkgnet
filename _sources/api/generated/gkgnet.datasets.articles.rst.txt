@@ -1,0 +1,12 @@
+﻿gkgnet.datasets.articles
+========================
+
+.. currentmodule:: gkgnet.datasets
+
+.. autofunction:: articles
+
+.. include:: gkgnet.datasets.articles.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

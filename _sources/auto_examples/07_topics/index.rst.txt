@@ -1,0 +1,66 @@
+
+
+.. _sphx_glr_auto_examples_07_topics:
+
+Topic networks: taxonomy-implied edges and backbones
+----------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="GDELT tags parent topics together with their children: an article tagged with Sanitation Technologies is almost always tagged with Sanitation and Water Supply and Sanitation as well. For an edge between topics a and b, the maximal confidence w / min(n_a, n_b) is close to one when one topic (almost) always implies the other. Such edges restate the taxonomy, not the news.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_topics/images/thumb/sphx_glr_plot_01_implied_edges_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_topics/plot_01_implied_edges`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">Taxonomy-implied edges</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="After the implied edges are set aside, the remaining co-occurrence counts are normalised by the cosine measure w / sqrt(n_a n_b) and every topic keeps its two strongest links. The result is a small, readable network of the problems and solutions that the water news connects.">
+
+.. only:: html
+
+  .. image:: /auto_examples/07_topics/images/thumb/sphx_glr_plot_02_topic_backbone_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/07_topics/plot_02_topic_backbone`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">A readable backbone of the water topics</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/07_topics/plot_01_implied_edges
+   /auto_examples/07_topics/plot_02_topic_backbone
+

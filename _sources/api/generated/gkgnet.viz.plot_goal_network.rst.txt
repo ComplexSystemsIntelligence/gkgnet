@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_goal\_network
+==============================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_goal_network
+
+.. include:: gkgnet.viz.plot_goal_network.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

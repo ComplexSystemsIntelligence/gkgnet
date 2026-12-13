@@ -1,0 +1,12 @@
+﻿gkgnet.timeseries.granger
+=========================
+
+.. currentmodule:: gkgnet.timeseries
+
+.. autofunction:: granger
+
+.. include:: gkgnet.timeseries.granger.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

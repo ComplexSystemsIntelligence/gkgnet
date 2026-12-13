@@ -1,0 +1,12 @@
+﻿gkgnet.costs.usd
+================
+
+.. currentmodule:: gkgnet.costs
+
+.. autofunction:: usd
+
+.. include:: gkgnet.costs.usd.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

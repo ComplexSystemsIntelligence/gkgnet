@@ -1,0 +1,12 @@
+﻿gkgnet.geo.fips\_name
+=====================
+
+.. currentmodule:: gkgnet.geo
+
+.. autofunction:: fips_name
+
+.. include:: gkgnet.geo.fips_name.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
