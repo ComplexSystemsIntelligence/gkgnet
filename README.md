@@ -21,6 +21,8 @@ backbones. Every BigQuery computation has a pandas twin, verified against BigQue
 real data, and twelve months of SDG news attention — 79.9 million articles, 1 November
 2025 to 28 November 2026 — ship with the package.
 
+How does gkgnet compare with other tools for the GDELT Global Knowledge Graph? See [choosing a package](https://complexsystemsintelligence.github.io/gkgnet/choosing.html).
+
 | Module | Contents |
 |---|---|
 | `gkgnet.lens` | lenses of up to 62 groups over World Bank topics or GDELT themes; bitmask encoding of articles (`sm`, `uu`); mapping-induced and content-supported co-occurrence; the bundled SDG lens and `custom_lens` |

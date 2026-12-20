@@ -45,6 +45,10 @@ Repository = "https://github.com/ComplexSystemsIntelligence/gkgnet"
 Issues = "https://github.com/ComplexSystemsIntelligence/gkgnet/issues"
 Changelog = "https://github.com/ComplexSystemsIntelligence/gkgnet/blob/main/CHANGELOG.md"
 "Book (PDF)" = "https://complexsystemsintelligence.github.io/gkgnet/gkgnet-book.pdf"
+"Book (online)" = "https://complexsystemsintelligence.github.io/gkgnet/book/"
+Citation = "https://complexsystemsintelligence.github.io/gkgnet/citing.html"
+DOI = "https://doi.org/10.5281/zenodo.24648014"
+"Choosing a package" = "https://complexsystemsintelligence.github.io/gkgnet/choosing.html"
 
 [tool.setuptools.packages.find]
 where = ["src"]
