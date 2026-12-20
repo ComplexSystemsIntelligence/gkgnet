@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_lead\_lag
+==========================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_lead_lag
+
+.. include:: gkgnet.viz.plot_lead_lag.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿gkgnet.network.add\_normalisations
+==================================
+
+.. currentmodule:: gkgnet.network
+
+.. autofunction:: add_normalisations
+
+.. include:: gkgnet.network.add_normalisations.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

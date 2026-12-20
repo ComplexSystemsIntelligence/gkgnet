@@ -1,0 +1,12 @@
+﻿gkgnet.reference.parse\_tone
+============================
+
+.. currentmodule:: gkgnet.reference
+
+.. autofunction:: parse_tone
+
+.. include:: gkgnet.reference.parse_tone.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

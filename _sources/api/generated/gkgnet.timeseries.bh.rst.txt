@@ -1,0 +1,12 @@
+﻿gkgnet.timeseries.bh
+====================
+
+.. currentmodule:: gkgnet.timeseries
+
+.. autofunction:: bh
+
+.. include:: gkgnet.timeseries.bh.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

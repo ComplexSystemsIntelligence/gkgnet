@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_weekday\_profile
+=================================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_weekday_profile
+
+.. include:: gkgnet.viz.plot_weekday_profile.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

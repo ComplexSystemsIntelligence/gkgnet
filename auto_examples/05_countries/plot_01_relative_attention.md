@@ -1,0 +1,72 @@
+> The goal profile of a unit is the vector of shares of its SDG-coded articles that mention each goal.
+
+Source: https://complexsystemsintelligence.github.io/gkgnet/auto_examples/05_countries/plot_01_relative_attention.html
+
+# Relative attention: which goals does the news about a country emphasise?
+
+The goal profile of a unit is the vector of shares of its SDG-coded articles that mention each goal. Dividing by the world profile gives a Balassa-type relative attention index: above one, the goal is over-represented in the news about the unit.
+
+## Hungary, the V4 and the EU27
+
+```Python
+import matplotlib.pyplot as plt
+import numpy as np
+
+from gkgnet import datasets as ds
+from gkgnet import multilayer, viz
+
+months = sorted([ds.monthly](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.datasets.monthly.html#gkgnet.datasets.monthly)(complete_only=True).month.unique())
+P = [multilayer.profiles](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.multilayer.profiles.html#gkgnet.multilayer.profiles)([ds.monthly](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.datasets.monthly.html#gkgnet.datasets.monthly)(), months=months, min_articles=50000)
+R = [multilayer.relative_attention](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.multilayer.relative_attention.html#gkgnet.multilayer.relative_attention)(P, reference="WORLD")
+print(len(P), "units with at least 50,000 articles")
+print(R.loc["HU"].sort_values().round(2).iloc[[0, 1, 2, -3, -2, -1]].to_dict())
+[viz.plot_relative_attention](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.viz.plot_relative_attention.html#gkgnet.viz.plot_relative_attention)(R, ["HU", "V4", "EU27"],
+                            title="Over- and under-represented goals in news about HU, V4 and EU27")
+
+```
+
+![Over- and under-represented goals in news about HU, V4 and EU27](https://complexsystemsintelligence.github.io/gkgnet/_images/sphx_glr_plot_01_relative_attention_001.png)
+
+```
+154 units with at least 50,000 articles
+{5: 0.65, 3: 0.69, 2: 0.74, 13: 1.18, 17: 1.27, 7: 1.46}
+
+<Axes: title={'left': 'Over- and under-represented goals in news about HU, V4 and EU27'}, xlabel='log2 relative attention (share in unit / share in reference)'>
+
+```
+
+## Parameter study: the minimum size of a unit
+
+Small units have noisy profiles. The spread of the energy index (SDG 7) over all units shrinks as the size threshold grows, while Hungary’s value stays put.
+
+```Python
+ths = [5000, 10000, 20000, 50000, 100000, 200000, 500000]
+fig, ax = [plt.subplots](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots)(figsize=(5.4, 2.9))
+lo, med, hi, n = , , , 
+for t in ths:
+    r = [multilayer.relative_attention](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.multilayer.relative_attention.html#gkgnet.multilayer.relative_attention)([multilayer.profiles](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.multilayer.profiles.html#gkgnet.multilayer.profiles)([ds.monthly](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.datasets.monthly.html#gkgnet.datasets.monthly)(), months=months, min_articles=t))[7]
+    r = r.drop(index=[u for u in ("WORLD", "EU27", "V4") if u in r.index])
+    lo.append([np.percentile](https://numpy.org/doc/stable/reference/generated/numpy.percentile.html#numpy.percentile)(r, 10)), med.append(r.median()), hi.append([np.percentile](https://numpy.org/doc/stable/reference/generated/numpy.percentile.html#numpy.percentile)(r, 90)), n.append(len(r))
+ax.fill_between(ths, lo, hi, color=[viz.BRAND](https://complexsystemsintelligence.github.io/gkgnet/api/viz.html#gkgnet.viz.BRAND), alpha=0.15, lw=0, label="10th-90th percentile of countries")
+ax.plot(ths, med, color=[viz.BRAND](https://complexsystemsintelligence.github.io/gkgnet/api/viz.html#gkgnet.viz.BRAND), lw=1.4, label="median country")
+ax.axhline(R.loc["HU", 7], color=[viz.REGION_COLORS](https://complexsystemsintelligence.github.io/gkgnet/api/viz.html#gkgnet.viz.REGION_COLORS)["V4"], lw=1.2, ls="--", label=f"Hungary ({R.loc['HU', 7]:.2f})")
+ax.set_xscale("log")
+ax.set_xlabel("minimum SDG-coded articles of a country (12 months)", fontsize=8)
+ax.set_ylabel("relative attention, SDG 7", fontsize=8)
+ax.legend(frameon=False, fontsize=7, loc="lower left")
+[viz.finish](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.viz.finish.html#gkgnet.viz.finish)(ax, grid="both")
+print(dict(zip(ths, n)))
+[plt.show](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show)()
+
+```
+
+![plot 01 relative attention](https://complexsystemsintelligence.github.io/gkgnet/_images/sphx_glr_plot_01_relative_attention_002.png)
+
+```
+{5000: 225, 10000: 205, 20000: 186, 50000: 151, 100000: 120, 200000: 86, 500000: 52}
+
+```
+
+**Total running time of the script:** (0 minutes 0.335 seconds)
+
+[Gallery generated by Sphinx-Gallery](https://sphinx-gallery.github.io)

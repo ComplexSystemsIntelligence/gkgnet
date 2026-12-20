@@ -1,0 +1,12 @@
+﻿gkgnet.reference.parse\_wb
+==========================
+
+.. currentmodule:: gkgnet.reference
+
+.. autofunction:: parse_wb
+
+.. include:: gkgnet.reference.parse_wb.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

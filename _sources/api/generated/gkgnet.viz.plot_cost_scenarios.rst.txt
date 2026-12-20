@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_cost\_scenarios
+================================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_cost_scenarios
+
+.. include:: gkgnet.viz.plot_cost_scenarios.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

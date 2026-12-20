@@ -1,0 +1,12 @@
+﻿gkgnet.multilayer.participation
+===============================
+
+.. currentmodule:: gkgnet.multilayer
+
+.. autofunction:: participation
+
+.. include:: gkgnet.multilayer.participation.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

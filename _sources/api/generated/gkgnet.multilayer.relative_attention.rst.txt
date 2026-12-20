@@ -1,0 +1,12 @@
+﻿gkgnet.multilayer.relative\_attention
+=====================================
+
+.. currentmodule:: gkgnet.multilayer
+
+.. autofunction:: relative_attention
+
+.. include:: gkgnet.multilayer.relative_attention.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

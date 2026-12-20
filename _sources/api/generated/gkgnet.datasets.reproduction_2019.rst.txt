@@ -1,0 +1,12 @@
+﻿gkgnet.datasets.reproduction\_2019
+==================================
+
+.. currentmodule:: gkgnet.datasets
+
+.. autofunction:: reproduction_2019
+
+.. include:: gkgnet.datasets.reproduction_2019.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

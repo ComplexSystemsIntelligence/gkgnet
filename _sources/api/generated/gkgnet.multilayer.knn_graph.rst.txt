@@ -1,0 +1,12 @@
+﻿gkgnet.multilayer.knn\_graph
+============================
+
+.. currentmodule:: gkgnet.multilayer
+
+.. autofunction:: knn_graph
+
+.. include:: gkgnet.multilayer.knn_graph.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

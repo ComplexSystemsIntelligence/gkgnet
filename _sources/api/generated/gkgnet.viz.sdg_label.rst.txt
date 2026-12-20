@@ -1,0 +1,12 @@
+﻿gkgnet.viz.sdg\_label
+=====================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: sdg_label
+
+.. include:: gkgnet.viz.sdg_label.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

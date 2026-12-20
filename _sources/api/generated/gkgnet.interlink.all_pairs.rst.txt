@@ -1,0 +1,12 @@
+﻿gkgnet.interlink.all\_pairs
+===========================
+
+.. currentmodule:: gkgnet.interlink
+
+.. autofunction:: all_pairs
+
+.. include:: gkgnet.interlink.all_pairs.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

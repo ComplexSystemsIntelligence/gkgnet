@@ -1,0 +1,12 @@
+﻿gkgnet.multilayer.layers
+========================
+
+.. currentmodule:: gkgnet.multilayer
+
+.. autofunction:: layers
+
+.. include:: gkgnet.multilayer.layers.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

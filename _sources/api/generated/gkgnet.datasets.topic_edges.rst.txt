@@ -1,0 +1,12 @@
+﻿gkgnet.datasets.topic\_edges
+============================
+
+.. currentmodule:: gkgnet.datasets
+
+.. autofunction:: topic_edges
+
+.. include:: gkgnet.datasets.topic_edges.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

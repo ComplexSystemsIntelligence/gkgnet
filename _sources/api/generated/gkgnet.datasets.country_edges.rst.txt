@@ -1,0 +1,12 @@
+﻿gkgnet.datasets.country\_edges
+==============================
+
+.. currentmodule:: gkgnet.datasets
+
+.. autofunction:: country_edges
+
+.. include:: gkgnet.datasets.country_edges.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

@@ -1,0 +1,12 @@
+﻿gkgnet.costs.scenario\_table
+============================
+
+.. currentmodule:: gkgnet.costs
+
+.. autofunction:: scenario_table
+
+.. include:: gkgnet.costs.scenario_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

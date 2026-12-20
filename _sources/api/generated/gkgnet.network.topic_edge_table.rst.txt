@@ -1,0 +1,12 @@
+﻿gkgnet.network.topic\_edge\_table
+=================================
+
+.. currentmodule:: gkgnet.network
+
+.. autofunction:: topic_edge_table
+
+.. include:: gkgnet.network.topic_edge_table.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

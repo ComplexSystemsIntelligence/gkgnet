@@ -1,0 +1,84 @@
+
+
+.. _sphx_glr_auto_examples_02_bigquery:
+
+BigQuery: cost model, SQL builders and the pandas twin
+------------------------------------------------------
+
+
+.. raw:: html
+
+  <div id='sg-tag-list' class='sphx-glr-tag-list'></div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbnails">
+
+.. thumbnail-parent-div-open
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="BigQuery bills the bytes of the columns a query reads in the partitions it touches -- not the rows that survive the filters. The cost of a design is therefore decided by its column set and by how often it scans the public table. The numbers come from free dry runs on the public table gdelt-bq.gdeltv2.gkg_partitioned (2019 volumes).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_bigquery/images/thumb/sphx_glr_plot_01_cost_model_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_bigquery/plot_01_cost_model`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">What a scan of the Global Knowledge Graph costs</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="The BigQuery side of the package is a set of SQL builders. lens_materialize_sql writes one query that scans the public table once and stores a compact table (date, tone, lens codes, countries and the two bitmasks) in your project; lens_aggregate_sql computes every statistic from that table in a two-stage design. Building SQL needs no Google account -- running it does (see gkgnet.bq.GKGSession).">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_bigquery/images/thumb/sphx_glr_plot_02_sql_builders_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_bigquery/plot_02_sql_builders`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">SQL builders: one scan, compact tables, long aggregates</div>
+    </div>
+
+
+.. raw:: html
+
+    <div class="sphx-glr-thumbcontainer" tooltip="gkgnet.local implements the definitions of the BigQuery pipeline in pandas. It runs on raw GKG files, on article samples and in the tests. The bundled sample (a deterministic 10 % of the SDG-coded articles of 25 November 2026) was aggregated in BigQuery with all thresholds set to one; recomputing the aggregates locally must give exactly the same rows.">
+
+.. only:: html
+
+  .. image:: /auto_examples/02_bigquery/images/thumb/sphx_glr_plot_03_pandas_twin_thumb.png
+    :alt:
+
+  :doc:`/auto_examples/02_bigquery/plot_03_pandas_twin`
+
+.. raw:: html
+
+      <div class="sphx-glr-thumbnail-title">The pandas twin and how large a sample must be</div>
+    </div>
+
+
+.. thumbnail-parent-div-close
+
+.. raw:: html
+
+    </div>
+
+
+.. toctree::
+   :hidden:
+
+   /auto_examples/02_bigquery/plot_01_cost_model
+   /auto_examples/02_bigquery/plot_02_sql_builders
+   /auto_examples/02_bigquery/plot_03_pandas_twin
+

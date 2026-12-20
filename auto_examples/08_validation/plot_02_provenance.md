@@ -1,0 +1,89 @@
+> Every bundled table comes with a manifest: the source table and window, the lens and the checksum of its mapping, the thresholds of the aggregation, the bytes scanned, SHA-256 checksums of the files and the results of the…
+
+Source: https://complexsystemsintelligence.github.io/gkgnet/auto_examples/08_validation/plot_02_provenance.html
+
+# Provenance of the bundled data
+
+Every bundled table comes with a manifest: the source table and window, the lens and the checksum of its mapping, the thresholds of the aggregation, the bytes scanned, SHA-256 checksums of the files and the results of the validation runs. The executed SQL is shipped with the package.
+
+## The manifest and the checksums
+
+```Python
+import hashlib
+from importlib import resources
+
+import matplotlib.pyplot as plt
+import numpy as np
+
+from gkgnet import datasets as ds
+from gkgnet import viz
+man = [ds.manifest](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.datasets.manifest.html#gkgnet.datasets.manifest)()
+print(man["source"]["table"], man["source"]["window"], man["cost"]["extraction_gb_processed"], "GB scanned")
+for name, meta in man["files"].items():
+    data = ([resources.files](https://docs.python.org/3/library/importlib.resources.html#importlib.resources.files)("gkgnet") / "data" / name).read_bytes()
+    print(name, "checksum ok" if [hashlib.sha256](https://docs.python.org/3/library/hashlib.html#hashlib.sha256)(data).hexdigest() == meta["sha256"] else "MODIFIED")
+print(sorted(p.name for p in ([resources.files](https://docs.python.org/3/library/importlib.resources.html#importlib.resources.files)("gkgnet") / "data" / "sql").iterdir()))
+
+```
+
+```
+gdelt-bq.gdeltv2.gkg_partitioned ['2025-11-01', '2026-11-28'] 79.0 GB scanned
+sdg_2511_2611_e1.csv.gz checksum ok
+sdg_2511_2611_e2.csv.gz checksum ok
+sdg_articles_20261125.csv.gz checksum ok
+['aggregate_e1.sql', 'aggregate_e2.sql', 'executed_e1.sql', 'executed_e2.sql', 'extract.sql']
+
+```
+
+## Completeness of the window
+
+Daily SDG-coded articles worldwide: no gaps, and the weekly rhythm throughout.
+
+```Python
+d = [ds.daily](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.datasets.daily.html#gkgnet.datasets.daily)()
+w = d[(d.region == "WORLD") & (d.sdg == 0)].set_index("date").n
+fig, ax = [plt.subplots](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots)(figsize=(7.6, 2.4))
+ax.plot(w.index, w.values / 1e3, color="#B9C7D6", lw=0.7, label="daily")
+ax.plot(w.index, w.rolling(7, center=True).mean() / 1e3, color=[viz.BRAND](https://complexsystemsintelligence.github.io/gkgnet/api/viz.html#gkgnet.viz.BRAND), lw=1.6, label="7-day mean")
+ax.legend(frameon=False, fontsize=7.5, ncol=2, loc="lower left")
+ax.set_ylabel("thousand articles per day", fontsize=8)
+[viz.finish](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.viz.finish.html#gkgnet.viz.finish)(ax, grid="y")
+print(len(w), "days, from", w.index.min().date(), "to", w.index.max().date(), "; smallest day:", int(w.min()))
+
+```
+
+![plot 02 provenance](https://complexsystemsintelligence.github.io/gkgnet/_images/sphx_glr_plot_02_provenance_001.png)
+
+```
+393 days, from 2025-11-01 to 2026-11-28 ; smallest day: 110122
+
+```
+
+## Parameter study: the threshold of the goal sets
+
+The goal-set table keeps sets with at least 1000 articles worldwide. Raising the threshold further shows how quickly the coverage of the articles would fall.
+
+```Python
+H = [ds.sdg_sets](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.datasets.sdg_sets.html#gkgnet.datasets.sdg_sets)()
+H = H[H.region == "WORLD"]
+total = man["compact_table"]["articles"]
+ths = [np.array](https://numpy.org/doc/stable/reference/generated/numpy.array.html#numpy.array)([1e3, 3e3, 1e4, 3e4, 1e5, 3e5, 1e6])
+cov = [100 * H.n[H.n >= t].sum() / total for t in ths]
+nset = [(H.n >= t).sum() for t in ths]
+fig, ax = [plt.subplots](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.subplots.html#matplotlib.pyplot.subplots)(figsize=(5.0, 2.8))
+ax.plot(ths, cov, marker="o", ms=4, color=[viz.BRAND](https://complexsystemsintelligence.github.io/gkgnet/api/viz.html#gkgnet.viz.BRAND))
+for t, c, k in zip(ths, cov, nset):
+    ax.annotate(f"{k} sets", (t, c), xytext=(3, 4), textcoords="offset points", fontsize=6.5)
+ax.set_xscale("log")
+ax.set_xlabel("minimum articles per goal set (12 months, worldwide)", fontsize=8)
+ax.set_ylabel("% of articles covered", fontsize=8)
+[viz.finish](https://complexsystemsintelligence.github.io/gkgnet/api/generated/gkgnet.viz.finish.html#gkgnet.viz.finish)(ax, grid="both")
+[plt.show](https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.show.html#matplotlib.pyplot.show)()
+
+```
+
+![plot 02 provenance](https://complexsystemsintelligence.github.io/gkgnet/_images/sphx_glr_plot_02_provenance_002.png)
+
+**Total running time of the script:** (0 minutes 0.183 seconds)
+
+[Gallery generated by Sphinx-Gallery](https://sphinx-gallery.github.io)

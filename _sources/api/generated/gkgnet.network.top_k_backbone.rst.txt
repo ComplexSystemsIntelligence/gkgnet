@@ -1,0 +1,12 @@
+﻿gkgnet.network.top\_k\_backbone
+===============================
+
+.. currentmodule:: gkgnet.network
+
+.. autofunction:: top_k_backbone
+
+.. include:: gkgnet.network.top_k_backbone.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

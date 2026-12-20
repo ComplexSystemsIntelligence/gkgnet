@@ -1,0 +1,12 @@
+﻿gkgnet.sql.sample\_days
+=======================
+
+.. currentmodule:: gkgnet.sql
+
+.. autofunction:: sample_days
+
+.. include:: gkgnet.sql.sample_days.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

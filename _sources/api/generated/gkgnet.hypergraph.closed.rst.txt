@@ -1,0 +1,12 @@
+﻿gkgnet.hypergraph.closed
+========================
+
+.. currentmodule:: gkgnet.hypergraph
+
+.. autofunction:: closed
+
+.. include:: gkgnet.hypergraph.closed.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

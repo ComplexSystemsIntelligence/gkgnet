@@ -1,0 +1,12 @@
+﻿gkgnet.multilayer.similarity
+============================
+
+.. currentmodule:: gkgnet.multilayer
+
+.. autofunction:: similarity
+
+.. include:: gkgnet.multilayer.similarity.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

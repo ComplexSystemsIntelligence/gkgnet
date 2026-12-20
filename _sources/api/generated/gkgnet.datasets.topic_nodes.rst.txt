@@ -1,0 +1,12 @@
+﻿gkgnet.datasets.topic\_nodes
+============================
+
+.. currentmodule:: gkgnet.datasets
+
+.. autofunction:: topic_nodes
+
+.. include:: gkgnet.datasets.topic_nodes.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

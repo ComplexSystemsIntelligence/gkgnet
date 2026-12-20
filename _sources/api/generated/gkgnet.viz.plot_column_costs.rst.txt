@@ -1,0 +1,12 @@
+﻿gkgnet.viz.plot\_column\_costs
+==============================
+
+.. currentmodule:: gkgnet.viz
+
+.. autofunction:: plot_column_costs
+
+.. include:: gkgnet.viz.plot_column_costs.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>

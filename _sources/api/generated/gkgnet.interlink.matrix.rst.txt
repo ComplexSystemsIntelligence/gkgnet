@@ -1,0 +1,12 @@
+﻿gkgnet.interlink.matrix
+=======================
+
+.. currentmodule:: gkgnet.interlink
+
+.. autofunction:: matrix
+
+.. include:: gkgnet.interlink.matrix.examples
+
+.. raw:: html
+
+    <div class="clearer"></div>
